@@ -41,7 +41,7 @@
 
   <p class="read-band">
     <b>How to read this page.</b> The Overview band is the aggregate across every school in view.
-    The School and Programme tabs break the same measures down and show each rate against the
+    The School and Courses tabs break the same measures down and show each rate against the
     aggregate. Filters apply to every tab, click a table header to sort, and every table exports
     to CSV. Rates built on fewer than 30 enrollments are labelled low confidence.
   </p>
@@ -113,7 +113,7 @@
           <div class="card-head">
             <div>
               <h2 class="card-title">Credential pathway</h2>
-              <p class="card-sub">Students who passed at least 1, 2 or 3 programmes</p>
+              <p class="card-sub">Students who passed at least 1, 2 or 3 courses</p>
             </div>
           </div>
           <div class="chart" id="chart-funnel"></div>
@@ -135,8 +135,8 @@
         <section class="card span7">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Programme pass rate against the aggregate</h2>
-              <p class="card-sub">Programmes with at least 30 enrollments; the dashed line is all schools</p>
+              <h2 class="card-title">Course pass rate against the aggregate</h2>
+              <p class="card-sub">Courses with at least 30 enrollments; the dashed line is all schools</p>
             </div>
           </div>
           <div class="chart tall" id="chart-programmes"></div>
@@ -144,7 +144,7 @@
         <section class="card span5">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Exam present by programme</h2>
+              <h2 class="card-title">Exam present by course</h2>
               <p class="card-sub">Share of enrollments carrying a proctored exam grade</p>
             </div>
           </div>
@@ -153,7 +153,7 @@
         <section class="card span12">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Pass rate by programme and school</h2>
+              <h2 class="card-title">Pass rate by course and school</h2>
               <p class="card-sub">Hover a cell for enrollments and grade averages; an empty cell means the school does not offer it</p>
             </div>
           </div>
@@ -162,8 +162,8 @@
         <section class="card span12">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Pass rate by programme and learner type</h2>
-              <p class="card-sub">The four largest programmes; cells under 3 enrollments are left blank</p>
+              <h2 class="card-title">Pass rate by course and learner type</h2>
+              <p class="card-sub">The four largest courses; cells under 3 enrollments are left blank</p>
             </div>
           </div>
           <div class="chart" id="chart-programme-learner"></div>
@@ -171,8 +171,8 @@
         <section class="card span12">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Programme performance</h2>
-              <p class="card-sub">Click a column header to sort. "Sample" flags programmes below 30 enrollments.</p>
+              <h2 class="card-title">Course performance</h2>
+              <p class="card-sub">Click a column header to sort. "Sample" flags courses below 30 enrollments.</p>
             </div>
             <button class="btn btn-sm" id="btn-export-programmes" type="button">Export CSV</button>
           </div>
@@ -238,7 +238,7 @@
           <div class="card-head">
             <div>
               <h2 class="card-title">Reuse</h2>
-              <p class="card-sub">How to refresh this dashboard with new terms or another programme</p>
+              <p class="card-sub">How to refresh this dashboard with new terms or another course set</p>
             </div>
             <div class="btn-row">
               <button class="btn btn-sm" id="btn-export-filtered" type="button">Export filtered rows</button>

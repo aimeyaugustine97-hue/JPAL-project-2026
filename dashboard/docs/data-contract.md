@@ -1,7 +1,7 @@
 # Data contract
 
 The dashboard reads one long table: **one row per student, course and term**. Each
-`course` is presented in the interface as a **programme**. Any tool can produce the
+`course` is presented in the interface as a **course**. Any tool can produce the
 table (Python, R, Excel, SQL); only the columns below are required, everything else
 is derived at load time.
 
@@ -11,9 +11,9 @@ is derived at load time.
 | Column | Type | Example | Notes |
 |---|---|---|---|
 | `school` | text | `School A` | partner / university. If your file has one school per sheet, add the column or name the file after the school. |
-| `student_id` | text | `A-0007` | stable identifier. Rows with the same id across programmes form one student. Ids only need to be unique **inside a school** - the same numeric id at two partners is treated as two students. |
+| `student_id` | text | `A-0007` | stable identifier. Rows with the same id across courses form one student. Ids only need to be unique **inside a school** - the same numeric id at two partners is treated as two students. |
 | `learner_type` | text | `Flipped classroom` | audience the partner targets; may be empty, which is reported as "Unspecified" |
-| `course` | text | `14.73x` | programme name or code. The leading code (`14.73x`, `102x`) is used on chart axes, the full name in tables. |
+| `course` | text | `14.73x The Challenges of Global Poverty` | full course name, optionally including its code. The complete value is displayed throughout the dashboard. |
 | `term` | text | `2021-Q1` | any label carrying a year and a term number: `2021-Q1`, `24T1`, `25Q4`, or a season. Ordering is derived automatically. |
 | `final_grade` | number or empty | `72.5` | leave empty (or `NA`) when there is no final grade |
 | `proctored_exam_grade` | number or empty | `68` | leave empty when the student did not sit the exam |

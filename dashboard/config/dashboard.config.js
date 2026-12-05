@@ -1,11 +1,11 @@
 /**
  * Dashboard configuration.
- * This is the ONLY file to edit when reusing the shell for another programme.
+ * This is the ONLY file to edit when reusing the shell for another course set.
  * The rendering code contains no school, course or term names.
  */
 window.DASHBOARD_CONFIG = {
   title: "Partnerships dashboard",
-  subtitle: "Student performance across partner universities and programmes",
+  subtitle: "Student performance across partner universities and courses",
   org: "ADEPT",
   footer: "Built from the ADEPT partner dataset. Figures are derived from the loaded data.",
 
@@ -29,7 +29,7 @@ window.DASHBOARD_CONFIG = {
   },
   labels: {
     school: "School",
-    course: "Programme",
+    course: "Course",
     term: "Term",
     learner: "Learner type"
   },
@@ -40,7 +40,7 @@ window.DASHBOARD_CONFIG = {
   specialCourses: [],
 
   // A rate built on fewer enrollments than this is labelled low confidence,
-  // so a school or programme with a handful of rows is not read as a trend.
+  // so a school or course with a handful of rows is not read as a trend.
   lowConfidenceN: 30,
 
   // Grade bands used by the distribution chart (upper bound exclusive)
@@ -54,7 +54,7 @@ window.DASHBOARD_CONFIG = {
   tabs: [
     { id: "overview", label: "Overview" },
     { id: "schools", label: "Schools" },
-    { id: "programmes", label: "Programmes" },
+    { id: "programmes", label: "Courses" },
     { id: "learners", label: "Learners" },
     { id: "methods", label: "Data & methods" }
   ],
