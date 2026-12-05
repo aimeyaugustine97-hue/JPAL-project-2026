@@ -150,7 +150,7 @@ window.DERIVE = (function () {
 
   function metrics(rows) {
     var n = rows.length, students = Object.create(null);
-    var graded = 0, passes = 0, tested = 0, specials = 0, missing = 0;
+    var graded = 0, passes = 0, tested = 0, testedPasses = 0, specials = 0, missing = 0;
     var fSum = 0, fN = 0, eSum = 0, eN = 0;
 
     for (var i = 0; i < rows.length; i++) {
@@ -161,7 +161,10 @@ window.DERIVE = (function () {
       if (r.final !== null) { graded++; fSum += r.final; }
       if (r.exam !== null) { eSum += r.exam; }
       if (r.pass) passes++;
-      if (r.exam_taken) tested++;
+      if (r.exam_taken) {
+        tested++;
+        if (r.pass) testedPasses++;
+      }
       if (r.special) specials++;
       if (r.final === null) missing++;
     }
@@ -174,11 +177,12 @@ window.DERIVE = (function () {
       missing: missing,
       passes: passes,
       tested: tested,
+      testedPasses: testedPasses,
       specials: specials,
       passRate: n ? passes / n : null,
       gradedRate: n ? graded / n : null,
       takeup: n ? tested / n : null,
-      passRateTested: tested ? passes / tested : null,
+      passRateTested: tested ? testedPasses / tested : null,
       avgFinal: fN ? fSum / fN : null,
       avgExam: eN ? eSum / eN : null
     };

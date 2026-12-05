@@ -290,6 +290,7 @@ window.CHARTS = (function () {
     opt.grid = { left: 4, right: 42, top: 14, bottom: 4, containLabel: true };
     opt.tooltip = tip(p, "item");
     opt.tooltip.valueFormatter = function (v) { return Number(v).toFixed(1) + "%"; };
+    if (o.tooltipFormatter) opt.tooltip.formatter = o.tooltipFormatter;
     opt.xAxis = axisY(p, { min: 0, max: 100, formatter: "{value}%" });
     opt.yAxis = {
       type: "category",
@@ -309,7 +310,7 @@ window.CHARTS = (function () {
       },
       label: {
         show: true, position: "right", color: p.ink2, fontSize: 11,
-        formatter: function (d) { return Number(d.value).toFixed(0) + "%"; }
+        formatter: o.labelFormatter || function (d) { return Number(d.value).toFixed(0) + "%"; }
       }
     };
     /* Optional reference line, used to compare programmes with the aggregate. */

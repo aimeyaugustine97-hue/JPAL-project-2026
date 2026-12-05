@@ -271,7 +271,7 @@
         foot: "average exam " + DF.num(m.avgExam, 1) },
       { id: "tested", label: "Pass rate of those tested",
         value: m.passRateTested === null ? null : m.passRateTested * 100, fmt: asPct,
-        foot: DF.int(m.passes) + " passes in total" }
+        foot: DF.int(m.testedPasses) + " passes among exam takers" }
     ];
 
     cards.forEach(function (c) { host.appendChild(kpi(c)); });
@@ -543,10 +543,9 @@
     { key: "students", label: "Students", format: DF.int },
     { key: "n", label: "Enrollments", format: DF.int },
     { key: "passRate", label: "Pass rate", bar: true, format: asRatio },
-    { key: "passDelta", label: "Vs all schools", format: function (v) { return DF.signedPct(v); } },
-    { key: "takeup", label: "Exam present", bar: true, format: asRatio },
-    { key: "avgFinal", label: "Avg final", format: asNum },
-    { key: "avgExam", label: "Avg exam", format: asNum },
+    { key: "missedExamCount", label: "Missed exams", format: DF.int },
+    { key: "missedExamRate", label: "Missed exam share", bar: true, format: asRatio },
+    { key: "passRateTested", label: "Pass rate among exam takers", bar: true, format: asRatio },
     { key: "delta", label: "Change vs prev. term", format: function (v) { return DF.signedPct(v); } },
     { key: "confidence", label: "Sample" }
   ];
@@ -578,10 +577,11 @@
 
   function schoolRows(rows) {
     var deltas = {};
-    D.termDeltas(rows, "school", lowConfidence()).forEach(function (d) { deltas[d.key] = d.delta; });
+    D.termDeltas(rows, "school", lowConfidence()).forEach(function (d) { deltas[d.key] = d; });
     var aggregate = D.metrics(rows);
     var nMin = lowConfidence();
     return D.groupMetrics(rows, "school").map(function (g) {
+      var d = deltas[g.key] || {};
       return {
         school: g.key,
         students: g.m.students,
@@ -590,9 +590,16 @@
         passDelta: (aggregate.passRate === null || g.m.passRate === null)
           ? null : g.m.passRate - aggregate.passRate,
         takeup: g.m.takeup,
+        missedExamCount: g.m.n - g.m.tested,
+        missedExamRate: g.m.n ? 1 - g.m.takeup : null,
+        passRateTested: g.m.passRateTested,
         avgFinal: g.m.avgFinal,
         avgExam: g.m.avgExam,
-        delta: deltas[g.key],
+        delta: d.delta === undefined ? null : d.delta,
+        lastTerm: d.lastTerm || null,
+        prevTerm: d.prevTerm || null,
+        lastN: d.lastN === undefined ? null : d.lastN,
+        prevN: d.prevN === undefined ? null : d.prevN,
         confidence: g.m.n >= nMin ? "OK" : "Low (n=" + g.m.n + ")"
       };
     });
@@ -641,67 +648,54 @@
 
   function renderSchoolsTab(rows) {
     var p = theme();
-    var schools = D.distinct(rows, "school");
-    var bands = (CFG.bands || []).map(function (b) { return b.label; });
+    var list = schoolRows(rows).sort(function (a, b) { return b.n - a.n; });
+    var labels = list.map(function (r) { return r.school + " (n=" + DF.int(r.n) + ")"; });
+    var colors = list.map(function (_, i) { return DF.colorAt(state.theme, i); });
 
-    var matrix = schools.map(function (s) {
-      var counts = bands.map(function () { return 0; });
-      for (var i = 0; i < rows.length; i++) {
-        var r = rows[i];
-        if (r.school !== s || !r.band) continue;
-        var bi = bands.indexOf(r.band);
-        if (bi >= 0) counts[bi]++;
+    mount("chart-school-pass-rate", list.length ? C.hbars({
+      p: p,
+      labels: labels,
+      values: list.map(function (r) { return r.passRate === null ? 0 : +(r.passRate * 100).toFixed(1); }),
+      colors: colors
+    }) : null);
+
+    mount("chart-school-missed-exams", list.length ? C.hbars({
+      p: p,
+      labels: labels,
+      values: list.map(function (r) { return r.missedExamRate === null ? 0 : +(r.missedExamRate * 100).toFixed(1); }),
+      colors: colors,
+      labelFormatter: function (d) {
+        var r = list[d.dataIndex];
+        return DF.int(r.missedExamCount) + " · " + DF.pct(r.missedExamRate, 1);
+      },
+      tooltipFormatter: function (d) {
+        var r = list[d.dataIndex];
+        return "<b>" + r.school + "</b><br/>Missed proctored exam: " + DF.int(r.missedExamCount) +
+          " of " + DF.int(r.n) + " enrollments (" + DF.pct(r.missedExamRate, 1) + ")";
       }
-      var total = counts.reduce(function (a, b) { return a + b; }, 0) || 1;
-      return counts.map(function (c) { return +(c / total * 100).toFixed(1); });
-    });
-
-    mount("chart-dist", schools.length ? C.distribution({
-      p: p,
-      categories: schools,
-      bands: bands,
-      matrix: matrix,
-      colors: schools.map(function (_, i) { return DF.colorAt(state.theme, i); })
     }) : null);
 
-    var passPts = [], failPts = [];
-    for (var i = 0; i < rows.length; i++) {
-      var r = rows[i];
-      if (r.special || r.final === null || r.exam === null) continue;
-      (r.pass ? passPts : failPts).push([r.exam, r.final]);
-    }
-    mount("chart-scatter", (passPts.length + failPts.length) ? C.scatter({
+    mount("chart-school-tested-pass-rate", list.length ? C.hbars({
       p: p,
-      passMark: CFG.passMark,
-      weight: CFG.examWeight,
-      groups: [
-        { name: "Passed", points: passPts, color: p.ok },
-        { name: "Failed", points: failPts, color: p.danger }
-      ]
+      labels: labels,
+      values: list.map(function (r) { return r.passRateTested === null ? 0 : +(r.passRateTested * 100).toFixed(1); }),
+      colors: colors,
+      tooltipFormatter: function (d) {
+        var r = list[d.dataIndex];
+        return "<b>" + r.school + "</b><br/>Pass rate among exam takers: " +
+          DF.pct(r.passRateTested, 1) + "<br/>Exam takers: " + DF.int(r.n - r.missedExamCount) +
+          " of " + DF.int(r.n) + " enrollments";
+      }
     }) : null);
 
-    var pw = D.pathway(rows);
-    mount("chart-funnel", pw.total ? C.funnel({
+    var deltas = list.filter(function (r) { return r.delta !== null; });
+    mount("chart-school-term-change", deltas.length ? C.diverging({
       p: p,
-      colors: [
-        DF.colorAt(state.theme, 0),
-        DF.colorAt(state.theme, 1),
-        DF.colorAt(state.theme, 3)
-      ],
-      steps: [
-        { name: "Passed 1+ course", value: pw.ge1 },
-        { name: "Passed 2+ courses", value: pw.ge2 },
-        { name: "Passed 3+ courses", value: pw.ge3 }
-      ]
-    }) : null);
-
-    var deltas = D.termDeltas(rows, "school").filter(function (d) { return d.delta !== null; });
-    mount("chart-terms", deltas.length ? C.diverging({
-      p: p,
-      labels: deltas.map(function (d) {
-        return d.key + " (" + DF.int(d.prevN) + " to " + DF.int(d.lastN) + ")";
+      labels: deltas.map(function (r) {
+        return r.school + " · " + r.prevTerm + " → " + r.lastTerm +
+          " (n=" + DF.int(r.prevN) + " → " + DF.int(r.lastN) + ")";
       }),
-      values: deltas.map(function (d) { return +(d.delta * 100).toFixed(1); })
+      values: deltas.map(function (r) { return +(r.delta * 100).toFixed(1); })
     }) : null);
   }
 
@@ -940,11 +934,14 @@
       { label: "students", key: "students" },
       { label: "enrollments", key: "n" },
       { label: "pass_rate", key: "passRate", format: fixed(4) },
-      { label: "pass_rate_vs_all_pts", key: "passDelta", format: function (v) { return v === null || v === undefined || isNaN(v) ? "" : (v * 100).toFixed(2); } },
-      { label: "exam_present", key: "takeup", format: fixed(4) },
-      { label: "avg_final", key: "avgFinal", format: fixed(2) },
-      { label: "avg_exam", key: "avgExam", format: fixed(2) },
+      { label: "missed_proctored_exam_count", key: "missedExamCount" },
+      { label: "missed_proctored_exam_share", key: "missedExamRate", format: fixed(4) },
+      { label: "pass_rate_among_exam_takers", key: "passRateTested", format: fixed(4) },
       { label: "pass_rate_change_pts", key: "delta", format: function (v) { return v === null || isNaN(v) ? "" : (v * 100).toFixed(2); } },
+      { label: "previous_eligible_term", key: "prevTerm" },
+      { label: "previous_eligible_term_enrollments", key: "prevN" },
+      { label: "latest_eligible_term", key: "lastTerm" },
+      { label: "latest_eligible_term_enrollments", key: "lastN" },
       { label: "sample", key: "confidence" }
     ], schoolRows(filteredRows()));
   }
