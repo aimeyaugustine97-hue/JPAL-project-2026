@@ -83,12 +83,13 @@ produces the data.
 
 - **Aggregate:** unique students, enrollments, pass rate, exam presence, average
   final and exam grade, and the change against the previous term.
-- **By school:** pass rate, missed proctored-exam count and share, pass rate among
-  exam takers, and change from the prior available term with enrollment counts.
-- **By course:** nine courses aggregated across schools - volume, pass rate
-  against the aggregate on a reference line, exam presence, course x school
-  heatmap, course x learner type, and a sortable table with the change between
-  the last two available terms and their enrollment counts.
+- **By school:** enrollment share, pass rate, missed proctored-exam count and
+  share, and a before-and-after comparison of each school's two latest available
+  terms with enrollment counts.
+- **By course:** enrollment share, pass rate compared with the current overall
+  rate on a reference line, course x school heatmap, course x learner type, and
+  a sortable table with the change between the last two available terms and their
+  enrollment counts.
 - **By learner type:** pass rate per audience and exam presence per school.
 - **Decision support:** an operational watchlist for missed proctored exams,
   high-failure school-course cohorts, and school pass-rate falls of 10 points or

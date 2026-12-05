@@ -860,23 +860,23 @@
 
   function renderMethods() {
     var q = DATA.quality || {};
-    var exW = CFG.examWeight;
-    var onlineW = Math.round((1 - CFG.examWeight) * 1000) / 1000;
     var defs = [
       ["Students", "Distinct student identifiers in the selection, counted within each school: the same id at two schools is two students."],
-      ["Enrollments", "One row per student, course and term - the unit that drives every rate below."],
+      ["Enrollments", "One row per student, course and term. Enrollment counts provide the context for every percentage on the dashboard."],
       ["Course", "One named course, aggregated across every school that runs it. Use the Course filter to work on a single course."],
+      ["Enrollment share", "The school and course doughnut charts show how the current filtered enrollments are distributed. Each slice is one school or course; the centre number is the total enrollments currently in view. Slice size shows volume, not performance."],
       ["Pass rate", "Enrollments with a final grade of at least " + CFG.passMark + ", divided by all enrollments. An enrollment without a final grade counts as not passed."],
-      ["Vs all schools", "Percentage-point difference between a school's or course's pass rate and the aggregate across everything currently in view. Positive means above the group."],
-      ["Exam present", "Share of enrollments carrying a proctored exam grade. With a " + (exW * 100) + "% exam weight this is the operational lever behind pass rates, and low take-up is worth checking before reading a pass rate."],
-      ["Pass rate of those tested", "Passes divided by enrollments that have a proctored exam grade - the academic signal, isolated from take-up."],
+      ["Compared with overall", "On the course pass-rate chart, the dashed line is the overall pass rate across everything currently in view. It is a comparison point, not a target or pass threshold."],
+      ["Missed proctored exams", "Enrollments without a recorded proctored exam grade. This is a participation or data-completeness check, not a direct measure of academic performance."],
+      ["Latest pass-rate change by school", "Each school is compared with its own two latest available terms. The chart shows both pass rates and their enrollment counts, so the direction and starting point are visible. Partner term labels are not treated as equivalent across schools."],
+      ["Cohort size and low confidence", "A cohort is the group behind a result. Schools, courses, or term comparisons with fewer than " + lowConfidence() + " enrollments are labelled low confidence because a small number of results can shift the percentage sharply."],
+      ["Exam present / exam take-up", "The share of enrollments carrying a proctored exam grade. It remains available as a supporting participation measure and in exports."],
+      ["Pass rate of those tested", "Passes divided by enrollments with a recorded proctored exam grade. It is an overview diagnostic for separating participation from performance, not the main school-comparison metric."],
       ["Average final and exam grade", "Arithmetic mean over enrollments where the value is present. Missing values are excluded from the mean, never treated as zero."],
       ["Learner type not reported", "The source data did not supply a learner-type value. These enrollments remain included in totals and charts; the dashboard does not infer another category."],
       ["Grade bands", (CFG.bands || []).map(function (b) { return b.label; }).join(" / ") + "."],
-      ["Implied online score", "Reconstructed as (final - " + exW + " x exam) / " + onlineW + ". A value outside 0-100 signals a row that does not follow the stated weighting; those rows are counted rather than corrected."],
+      ["Implied online score", "Reconstructed from the configured exam and online-content weights. A value outside 0-100 signals a row that does not follow the stated weighting; those rows are counted rather than corrected."],
       ["Special grading", "Any row whose grading scheme contains \"special\" - or whose course is listed in the configuration as special - is reported separately and excluded from the exam-against-final scatter, because the weight boundaries do not apply to it."],
-      ["Change vs previous term", "Pass rate in the latest available term minus the previous one, in percentage points. Enrollment counts are shown so small cohorts can be interpreted in context."],
-      ["Low confidence", "Schools and courses with fewer than " + lowConfidence() + " enrollments are labelled. Their rate is still reported, but it is indicative only."],
       ["Watchlist", "Rule-based operational flags: missed proctored exams in a school-course-term cohort, at least three failures and a failure rate of 30% or more in a school-course cohort, and school pass-rate falls of 10 points or more between available terms. Counts are shown in every alert."],
       ["Traceability", "Rows keep their school, course and term exactly as supplied. Quality counters are shown rather than silently repaired."]
     ];
