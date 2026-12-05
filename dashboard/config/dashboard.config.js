@@ -39,8 +39,8 @@ window.DASHBOARD_CONFIG = {
   // instead: any grading_scheme containing "special" sets the flag.
   specialCourses: [],
 
-  // A rate built on fewer enrollments than this is labelled low confidence,
-  // so a school or course with a handful of rows is not read as a trend.
+  // A rate built on fewer enrollments than this is labelled low confidence.
+  // It provides context only and never hides a rate or term comparison.
   lowConfidenceN: 30,
 
   // Grade bands used by the distribution chart (upper bound exclusive)

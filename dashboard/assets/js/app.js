@@ -241,10 +241,8 @@
 
     var m = D.metrics(rows);
     var terms = D.byTerm(rows);
-    var nMin = lowConfidence();
-    var usable = terms.filter(function (t) { return t.m.n >= nMin; });
-    var last = usable[usable.length - 1];
-    var prev = usable[usable.length - 2];
+    var last = terms[terms.length - 1];
+    var prev = terms[terms.length - 2];
     var delta = (last && prev && last.m.passRate !== null && prev.m.passRate !== null)
       ? last.m.passRate - prev.m.passRate : null;
     var passTrend = terms.map(function (t) {
@@ -563,7 +561,7 @@
 
   function schoolRows(rows) {
     var deltas = {};
-    D.termDeltas(rows, "school", lowConfidence()).forEach(function (d) { deltas[d.key] = d; });
+    D.termDeltas(rows, "school", 0).forEach(function (d) { deltas[d.key] = d; });
     var aggregate = D.metrics(rows);
     var nMin = lowConfidence();
     return D.groupMetrics(rows, "school").map(function (g) {
@@ -594,7 +592,7 @@
   function programmeRows(rows) {
     var aggregate = D.metrics(rows);
     var deltas = {};
-    D.termDeltas(rows, "course", lowConfidence()).forEach(function (d) { deltas[d.key] = d; });
+    D.termDeltas(rows, "course", 0).forEach(function (d) { deltas[d.key] = d; });
     var nMin = lowConfidence();
     return D.groupMetrics(rows, "course").map(function (g) {
       var d = deltas[g.key] || {};
@@ -691,12 +689,11 @@
     var p = theme();
     var aggregate = D.metrics(rows);
     var list = programmeRows(rows);
-    var nMin = lowConfidence();
 
-    /* Ranked against the aggregate. Courses under the threshold are left
-       out of the chart (their rate is still in the table, flagged). */
+    /* Show every course with a rate. Enrollment counts and the Sample column
+       identify small cohorts without hiding their results. */
     var comparable = list.filter(function (r) {
-      return r.n >= nMin && r.passRate !== null;
+      return r.passRate !== null;
     }).sort(function (a, b) { return b.passRate - a.passRate; });
 
     mount("chart-programmes", comparable.length ? C.hbars({
@@ -924,10 +921,10 @@
       { label: "missed_proctored_exam_share", key: "missedExamRate", format: fixed(4) },
       { label: "pass_rate_among_exam_takers", key: "passRateTested", format: fixed(4) },
       { label: "pass_rate_change_pts", key: "delta", format: function (v) { return v === null || isNaN(v) ? "" : (v * 100).toFixed(2); } },
-      { label: "previous_eligible_term", key: "prevTerm" },
-      { label: "previous_eligible_term_enrollments", key: "prevN" },
-      { label: "latest_eligible_term", key: "lastTerm" },
-      { label: "latest_eligible_term_enrollments", key: "lastN" },
+      { label: "previous_term", key: "prevTerm" },
+      { label: "previous_term_enrollments", key: "prevN" },
+      { label: "latest_term", key: "lastTerm" },
+      { label: "latest_term_enrollments", key: "lastN" },
       { label: "sample", key: "confidence" }
     ], schoolRows(filteredRows()));
   }

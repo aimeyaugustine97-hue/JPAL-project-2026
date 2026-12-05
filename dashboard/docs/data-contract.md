@@ -80,6 +80,6 @@ Either:
 - Students are counted **per school**, so combining partners does not merge two
   people who happen to share an id.
 - Any rate built on fewer than `lowConfidenceN` (default 30) enrollments is labelled
-  low confidence, and a term-over-term change is only reported when both terms hold
-  at least that many enrollments.
+  low confidence. Rates and term-over-term changes remain reported with their
+  enrollment counts, including for small cohorts.
 

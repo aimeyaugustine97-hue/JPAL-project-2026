@@ -227,8 +227,8 @@ window.DERIVE = (function () {
   }
 
   /* Pass-rate change: latest term against the previous one, per group.
-     minTermRows guards against comparing a 44-enrollment term with a 10-row
-     one (or with a different partner's term) and calling it a trend. */
+     Callers can set minTermRows when needed; the dashboard uses zero and
+     shows enrollment counts plus low-confidence labels for small cohorts. */
   function termDeltas(rows, field, minTermRows) {
     var min = typeof minTermRows === "number" ? minTermRows : 0;
     return groupMetrics(rows, field).map(function (g) {
