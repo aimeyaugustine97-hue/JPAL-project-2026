@@ -25,6 +25,12 @@ window.DERIVE = (function () {
     var s = text(term);
     if (!s) return null;
     var ym = s.match(/(19|20)\d{2}/);
+    if (!ym) {
+      /* Two-digit years are common in exports: "24T1", "25Q4", "24 T2".
+         Read them as 2024, 2025, ... so the term axis still sorts. */
+      var sm = s.match(/(?:^|\D)(\d{2})\s*[tq]\s*([1-4])(?=\D|$)/i);
+      if (sm) return (2000 + parseInt(sm[1], 10)) * 10 + parseInt(sm[2], 10);
+    }
     var year = ym ? parseInt(ym[0], 10) : null;
     var rest = year !== null ? s.replace(String(year), " ") : s;
     var qm = rest.match(/(?:q|t|term|quarter|period)\s*([1-4])/i);
@@ -61,9 +67,23 @@ window.DERIVE = (function () {
     var passMark = (cfg && typeof cfg.passMark === "number") ? cfg.passMark : 50;
     var specials = ((cfg && cfg.specialCourses) || []).map(function (s) { return String(s).toLowerCase(); });
 
+    /* A file may carry marks (0-100) or proportions (0-1). Decide the scale
+       once for the whole file, so every row is read the same way, and report
+       it rather than silently guessing per row. */
+    var maxGrade = 0, sawGrade = false;
+    for (var g = 0; g < rawRows.length; g++) {
+      var gr = rawRows[g] || {};
+      var gf = toNumber(gr[F.finalGrade]);
+      var ge = toNumber(gr[F.examGrade]);
+      if (gf !== null) { sawGrade = true; if (Math.abs(gf) > maxGrade) maxGrade = Math.abs(gf); }
+      if (ge !== null) { sawGrade = true; if (Math.abs(ge) > maxGrade) maxGrade = Math.abs(ge); }
+    }
+    var scale = (sawGrade && maxGrade > 0 && maxGrade <= 1) ? 100 : 1;
+
     var quality = {
       received: rawRows.length, dropped: 0, duplicates: 0,
-      missingFinal: 0, missingExam: 0, outOfRange: 0, inconsistent: 0, special: 0
+      missingFinal: 0, missingExam: 0, outOfRange: 0, inconsistent: 0, special: 0,
+      scale: scale, rescaled: 0
     };
     var seen = Object.create(null);
     var rows = [];
@@ -83,6 +103,12 @@ window.DERIVE = (function () {
       var dupKey = [school, sid, course, term].join("|").toLowerCase();
       if (seen[dupKey]) { quality.duplicates++; continue; }
       seen[dupKey] = 1;
+
+      if (scale !== 1) {
+        if (finalG !== null) finalG = Math.round(finalG * scale * 1000) / 1000;
+        if (examG !== null) examG = Math.round(examG * scale * 1000) / 1000;
+        quality.rescaled++;
+      }
 
       if (finalG === null) quality.missingFinal++;
       if (examG === null) quality.missingExam++;
@@ -129,7 +155,9 @@ window.DERIVE = (function () {
 
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
-      students[r.student_id] = 1;
+      /* A student id is only unique inside a school: prefix it so School A's
+         "4" and School B's "4" stay two students when schools are combined. */
+      students[r.school + "|" + r.student_id] = 1;
       if (r.final !== null) { graded++; fSum += r.final; }
       if (r.exam !== null) { eSum += r.exam; }
       if (r.pass) passes++;
@@ -194,12 +222,15 @@ window.DERIVE = (function () {
     });
   }
 
-  /* Pass-rate change: latest term against the previous one, per group. */
-  function termDeltas(rows, field) {
+  /* Pass-rate change: latest term against the previous one, per group.
+     minTermRows guards against comparing a 44-enrollment term with a 10-row
+     one (or with a different partner's term) and calling it a trend. */
+  function termDeltas(rows, field, minTermRows) {
+    var min = typeof minTermRows === "number" ? minTermRows : 0;
     return groupMetrics(rows, field).map(function (g) {
-      var terms = byTerm(g.rows);
-      var last = terms[terms.length - 1];
-      var prev = terms[terms.length - 2];
+      var usable = byTerm(g.rows).filter(function (t) { return t.m.n >= min; });
+      var last = usable[usable.length - 1];
+      var prev = usable[usable.length - 2];
       var delta = (last && prev && last.m.passRate !== null && prev.m.passRate !== null)
         ? last.m.passRate - prev.m.passRate
         : null;
@@ -208,7 +239,9 @@ window.DERIVE = (function () {
         m: g.m,
         delta: delta,
         lastTerm: last ? last.label : null,
-        prevTerm: prev ? prev.label : null
+        prevTerm: prev ? prev.label : null,
+        lastN: last ? last.m.n : null,
+        prevN: prev ? prev.m.n : null
       };
     });
   }
@@ -218,7 +251,8 @@ window.DERIVE = (function () {
     var byStudent = Object.create(null);
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
-      var s = byStudent[r.student_id] || (byStudent[r.student_id] = Object.create(null));
+      var key = r.school + "|" + r.student_id;
+      var s = byStudent[key] || (byStudent[key] = Object.create(null));
       if (r.pass) s[r.course] = 1;
     }
     var ids = Object.keys(byStudent);
