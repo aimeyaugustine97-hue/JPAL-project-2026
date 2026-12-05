@@ -722,6 +722,21 @@
     var aggregate = D.metrics(rows);
     var list = programmeRows(rows);
 
+    var byVolume = list.slice().sort(function (a, b) { return b.n - a.n; });
+    mount("chart-programme-enrollment", byVolume.length ? C.doughnut({
+      p: p,
+      centerText: DF.int(aggregate.n),
+      centerSubtext: "total enrollments",
+      data: byVolume.map(function (r) {
+        return {
+          name: courseLegendLabel(r.name),
+          fullName: r.name,
+          value: r.n
+        };
+      }),
+      colors: byVolume.map(function (_, i) { return DF.colorAt(state.theme, i); })
+    }) : null);
+
     /* Show every course with a rate. Enrollment counts and the Sample column
        identify small cohorts without hiding their results. */
     var comparable = list.filter(function (r) {
@@ -737,17 +752,7 @@
       refLabel: "all schools " + DF.pct(aggregate.passRate, 1)
     }) : null);
 
-    var byTakeup = list.filter(function (r) { return r.takeup !== null; })
-      .sort(function (a, b) { return b.n - a.n; });
-    mount("chart-programme-takeup", byTakeup.length ? C.hbars({
-      p: p,
-      labels: byTakeup.map(function (r) { return r.name + " (n=" + DF.int(r.n) + ")"; }),
-      values: byTakeup.map(function (r) { return +(r.takeup * 100).toFixed(1); }),
-      colors: byTakeup.map(function (_, i) { return DF.colorAt(state.theme, i); })
-    }) : null);
-
     var schools = D.distinct(rows, "school");
-    var byVolume = list.slice().sort(function (a, b) { return b.n - a.n; });
     var cells = [];
     byVolume.forEach(function (prog, yi) {
       schools.forEach(function (s, xi) {

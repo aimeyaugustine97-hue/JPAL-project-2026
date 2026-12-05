@@ -338,6 +338,62 @@ window.CHARTS = (function () {
     return opt;
   }
 
+  /* Doughnut chart for a category's share of the current enrollment total. */
+  function doughnut(o) {
+    var p = o.p;
+    var opt = base(p);
+    opt.tooltip = tip(p, "item");
+    opt.tooltip.formatter = function (params) {
+      var label = params.data.fullName || params.name;
+      return "<b>" + label + "</b><br/>" +
+        Number(params.value).toLocaleString("en-GB") + " enrollments (" +
+        Number(params.percent).toFixed(1) + "%)";
+    };
+    opt.title = {
+      text: o.centerText,
+      subtext: o.centerSubtext,
+      left: "35%",
+      top: "39%",
+      textAlign: "center",
+      textStyle: { color: p.ink, fontSize: 24, fontWeight: 700, fontFamily: FONT },
+      subtextStyle: { color: p.muted, fontSize: 10, lineHeight: 14, fontFamily: FONT }
+    };
+    opt.legend = {
+      type: "scroll",
+      orient: "vertical",
+      right: 4,
+      top: 18,
+      bottom: 14,
+      icon: "circle",
+      itemWidth: 9,
+      itemHeight: 9,
+      itemGap: 12,
+      textStyle: { color: p.ink2, fontSize: 10.5, fontFamily: FONT },
+      formatter: function (name) {
+        var item = o.data.filter(function (d) { return d.name === name; })[0];
+        return name + "  " + Number(item.value).toLocaleString("en-GB");
+      }
+    };
+    opt.series = [{
+      type: "pie",
+      radius: ["48%", "70%"],
+      center: ["35%", "50%"],
+      avoidLabelOverlap: true,
+      itemStyle: { borderColor: p.surface, borderWidth: 2, borderRadius: 3 },
+      label: { show: false },
+      emphasis: { scale: true, scaleSize: 7 },
+      data: o.data.map(function (d, i) {
+        return {
+          name: d.name,
+          value: d.value,
+          fullName: d.fullName,
+          itemStyle: { color: o.colors[i % o.colors.length] }
+        };
+      })
+    }];
+    return opt;
+  }
+
   /* Diverging bars: a change in percentage points. */
   function diverging(o) {
     var p = o.p;
@@ -416,6 +472,7 @@ window.CHARTS = (function () {
     heatmap: heatmap,
     grouped: grouped,
     hbars: hbars,
+    doughnut: doughnut,
     diverging: diverging,
     spark: spark,
     tip: tip,
