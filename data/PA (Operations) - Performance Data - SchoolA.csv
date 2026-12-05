@@ -1,0 +1,469 @@
+Student id,Learner Type,Course,Finalgrade,ProctoredExamgrade,Term
+238,Civil Servant,JPAL 102x Designing and Running Randomized Evaluations,0.030,0.000,24T1
+106,Civil Servant,14.73x The Challenges of Global Poverty,0.263,0.000,25T1
+100,Student,14.750x Political Economy and Economic Development,0.293,0.000,24T2
+100,Student,14.100x Microeconomics,0.294,0.000,24T2
+224,Student,14.100x Microeconomics,0.294,0.000,24T2
+26,Civil Servant,14.73x The Challenges of Global Poverty,0.196,0.000,25T1
+213,Civil Servant,14.73x The Challenges of Global Poverty,0.027,0.012,25T3
+21,Student,14.310x Data Analysis for Social Scientists,0.291,0.032,25T3
+67,Civil Servant,14.73x The Challenges of Global Poverty,0.053,0.037,25T3
+226,Student,14.310x Data Analysis for Social Scientists,0.326,0.050,23T3
+40,Civil Servant,14.73x The Challenges of Global Poverty,0.125,0.179,24T1
+167,Civil Servant,14.73x The Challenges of Global Poverty,0.411,0.230,26T1
+6,Civil Servant,14.73x The Challenges of Global Poverty,0.397,0.237,24T3
+100,Student,JPAL 102x Designing and Running Randomized Evaluations,0.434,0.242,24T1
+257,Civil Servant,14.73x The Challenges of Global Poverty,0.231,0.243,25T1
+136,Civil Servant,14.73x The Challenges of Global Poverty,0.407,0.245,24T3
+102,Civil Servant,14.73x The Challenges of Global Poverty,0.466,0.246,25T1
+203,Faculty,14.100x Microeconomics,0.414,0.247,26T2
+182,Civil Servant,14.73x The Challenges of Global Poverty,0.449,0.251,26T1
+148,Civil Servant,14.73x The Challenges of Global Poverty,0.396,0.258,26T1
+285,Civil Servant,14.73x The Challenges of Global Poverty,0.476,0.260,24T3
+30,Civil Servant,14.73x The Challenges of Global Poverty,0.436,0.265,26T1
+13,Civil Servant,14.73x The Challenges of Global Poverty,0.375,0.269,24T3
+46,Civil Servant,14.73x The Challenges of Global Poverty,0.439,0.270,25T3
+24,Civil Servant,14.73x The Challenges of Global Poverty,0.482,0.274,25T1
+186,Civil Servant,14.73x The Challenges of Global Poverty,0.317,0.274,25T1
+23,Civil Servant,14.73x The Challenges of Global Poverty,0.433,0.281,25T1
+136,Civil Servant,14.310x Data Analysis for Social Scientists,0.428,0.281,24T3
+169,Civil Servant,14.73x The Challenges of Global Poverty,0.505,0.281,26T1
+126,Student,14.100x Microeconomics,0.444,0.285,24T2
+140,Civil Servant,14.73x The Challenges of Global Poverty,0.430,0.286,25T1
+251,Civil Servant,14.73x The Challenges of Global Poverty,0.494,0.289,25T3
+222,Student,14.73x The Challenges of Global Poverty,0.530,0.294,25T1
+136,Civil Servant,14.100x Microeconomics,0.454,0.295,24T3
+134,Student,14.750x Political Economy and Economic Development,0.331,0.296,24T3
+69,Student,JPAL 102x Designing and Running Randomized Evaluations,0.472,0.300,25T1
+41,Civil Servant,14.73x The Challenges of Global Poverty,0.462,0.301,24T1
+265,Student,14.73x The Challenges of Global Poverty,0.454,0.302,25T1
+276,Civil Servant,14.73x The Challenges of Global Poverty,0.399,0.303,24T1
+115,Student,14.310x Data Analysis for Social Scientists,0.395,0.308,25T1
+189,Civil Servant,14.73x The Challenges of Global Poverty,0.540,0.308,26T1
+147,Student,JPAL 102x Designing and Running Randomized Evaluations,0.603,0.309,25T1
+195,Student,14.100x Microeconomics,0.501,0.314,25T2
+208,Student,14.750x Political Economy and Economic Development,0.481,0.316,26T2
+83,Civil Servant,14.73x The Challenges of Global Poverty,0.466,0.318,26T1
+191,Civil Servant,14.73x The Challenges of Global Poverty,0.420,0.319,24T3
+195,Student,14.73x The Challenges of Global Poverty,0.521,0.319,24T3
+267,Civil Servant,14.73x The Challenges of Global Poverty,0.423,0.321,26T1
+101,Civil Servant,14.73x The Challenges of Global Poverty,0.452,0.321,26T1
+96,Civil Servant,14.73x The Challenges of Global Poverty,0.494,0.322,25T3
+233,Civil Servant,14.73x The Challenges of Global Poverty,0.544,0.323,26T1
+219,Student,JPAL 102x Designing and Running Randomized Evaluations,0.541,0.327,25T1
+272,Civil Servant,14.73x The Challenges of Global Poverty,0.519,0.327,26T1
+210,Civil Servant,14.73x The Challenges of Global Poverty,0.304,0.329,24T3
+195,Student,14.750x Political Economy and Economic Development,0.551,0.329,25T2
+122,Civil Servant,14.73x The Challenges of Global Poverty,0.478,0.331,24T3
+199,Student,14.310x Data Analysis for Social Scientists,0.592,0.334,25T1
+214,Student,14.750x Political Economy and Economic Development,0.449,0.335,24T2
+181,Civil Servant,14.73x The Challenges of Global Poverty,0.459,0.335,26T1
+214,Student,14.310x Data Analysis for Social Scientists,0.579,0.336,24T2
+111,Student,JPAL 102x Designing and Running Randomized Evaluations,0.443,0.337,24T3
+42,Student,14.100x Microeconomics,0.522,0.338,25T3
+136,Civil Servant,JPAL 102x Designing and Running Randomized Evaluations,0.422,0.338,24T3
+244,Civil Servant,14.73x The Challenges of Global Poverty,0.519,0.341,25T1
+232,Civil Servant,14.73x The Challenges of Global Poverty,0.491,0.341,25T1
+160,Civil Servant,14.73x The Challenges of Global Poverty,0.451,0.342,25T3
+149,Civil Servant,14.73x The Challenges of Global Poverty,0.288,0.343,24T1
+222,Student,14.750x Political Economy and Economic Development,0.565,0.343,25T2
+121,Civil Servant,14.73x The Challenges of Global Poverty,0.457,0.344,25T1
+28,Student,14.003x Microeconomic Theory and Public Policy,0.499,0.344,25T3
+246,Civil Servant,14.73x The Challenges of Global Poverty,0.241,0.345,24T1
+66,Civil Servant,14.100x Microeconomics,0.546,0.346,25T2
+125,Civil Servant,14.73x The Challenges of Global Poverty,0.536,0.346,24T3
+206,Civil Servant,14.73x The Challenges of Global Poverty,0.485,0.348,25T3
+223,Civil Servant,14.73x The Challenges of Global Poverty,0.420,0.348,24T3
+137,Civil Servant,14.73x The Challenges of Global Poverty,0.579,0.355,24T3
+123,Civil Servant,14.73x The Challenges of Global Poverty,0.415,0.358,26T1
+158,Civil Servant,14.73x The Challenges of Global Poverty,0.477,0.360,24T3
+107,Civil Servant,14.73x The Challenges of Global Poverty,0.539,0.365,25T1
+18,Student,14.73x The Challenges of Global Poverty,0.516,0.369,24T1
+156,Student,14.750x Political Economy and Economic Development,0.582,0.369,24T2
+222,Student,JPAL 102x Designing and Running Randomized Evaluations,0.547,0.373,25T1
+240,Faculty,14.100x Microeconomics,0.509,0.375,26T2
+138,Civil Servant,14.73x The Challenges of Global Poverty,0.529,0.377,25T1
+238,Civil Servant,14.73x The Challenges of Global Poverty,0.364,0.379,24T1
+86,Student,JPAL 102x Designing and Running Randomized Evaluations,0.542,0.380,23T3
+16,Civil Servant,14.73x The Challenges of Global Poverty,0.467,0.382,25T1
+32,Civil Servant,14.73x The Challenges of Global Poverty,0.568,0.385,24T3
+252,Civil Servant,14.73x The Challenges of Global Poverty,0.624,0.386,25T3
+154,Civil Servant,14.73x The Challenges of Global Poverty,0.597,0.386,24T1
+11,Student,14.310x Data Analysis for Social Scientists,0.549,0.386,25T1
+261,Civil Servant,14.73x The Challenges of Global Poverty,0.508,0.387,26T1
+170,Civil Servant,14.73x The Challenges of Global Poverty,0.272,0.388,24T3
+220,Student,14.310x Data Analysis for Social Scientists,0.528,0.388,24T3
+104,Civil Servant,14.73x The Challenges of Global Poverty,0.496,0.392,25T3
+201,Student,14.100x Microeconomics,0.540,0.395,26T2
+112,Civil Servant,14.73x The Challenges of Global Poverty,0.529,0.397,25T1
+164,Civil Servant,14.73x The Challenges of Global Poverty,0.550,0.398,25T3
+195,Student,JPAL 102x Designing and Running Randomized Evaluations,0.668,0.398,25T1
+178,Student,JPAL 102x Designing and Running Randomized Evaluations,0.614,0.398,26T2
+141,Civil Servant,14.73x The Challenges of Global Poverty,0.512,0.398,26T1
+260,Civil Servant,14.73x The Challenges of Global Poverty,0.362,0.400,24T3
+264,Civil Servant,14.73x The Challenges of Global Poverty,0.570,0.402,26T1
+202,Civil Servant,14.73x The Challenges of Global Poverty,0.587,0.403,25T3
+19,Student,14.73x The Challenges of Global Poverty,0.570,0.403,26T1
+131,Civil Servant,14.73x The Challenges of Global Poverty,0.439,0.403,25T1
+190,Civil Servant,14.73x The Challenges of Global Poverty,0.622,0.404,26T1
+44,Civil Servant,14.73x The Challenges of Global Poverty,0.528,0.404,26T1
+49,Student,14.003x Microeconomic Theory and Public Policy,0.526,0.407,25T2
+124,Civil Servant,14.73x The Challenges of Global Poverty,0.576,0.410,25T1
+72,Student,14.750x Political Economy and Economic Development,0.379,0.410,24T3
+90,Student,14.100x Microeconomics,0.616,0.414,26T1
+85,Civil Servant,14.73x The Challenges of Global Poverty,0.416,0.414,24T1
+28,Student,14.310x Data Analysis for Social Scientists,0.503,0.417,25T1
+36,Civil Servant,14.73x The Challenges of Global Poverty,0.511,0.418,24T3
+215,Student,14.750x Political Economy and Economic Development,0.572,0.419,26T2
+20,Student,14.310x Data Analysis for Social Scientists,0.336,0.419,25T2
+75,Student,14.310x Data Analysis for Social Scientists,0.630,0.420,25T1
+274,Civil Servant,14.73x The Challenges of Global Poverty,0.552,0.422,26T1
+282,Civil Servant,14.73x The Challenges of Global Poverty,0.532,0.422,24T1
+265,Student,14.310x Data Analysis for Social Scientists,0.570,0.423,25T1
+192,Student,JPAL 102x Designing and Running Randomized Evaluations,0.650,0.424,24T1
+226,Student,JPAL 102x Designing and Running Randomized Evaluations,0.514,0.426,24T3
+224,Student,14.100x Microeconomics,0.433,0.426,24T1
+65,Civil Servant,14.73x The Challenges of Global Poverty,0.527,0.428,25T3
+171,Student,14.100x Microeconomics,0.514,0.429,25T2
+214,Student,JPAL 102x Designing and Running Randomized Evaluations,0.672,0.431,24T1
+204,Civil Servant,14.73x The Challenges of Global Poverty,0.542,0.433,25T3
+120,Civil Servant,14.73x The Challenges of Global Poverty,0.481,0.434,24T3
+11,Student,JPAL 102x Designing and Running Randomized Evaluations,0.600,0.436,26T2
+9,Student,14.750x Political Economy and Economic Development,0.362,0.437,24T2
+28,Student,14.100x Microeconomics,0.608,0.437,25T2
+183,Student,14.73x The Challenges of Global Poverty,0.526,0.438,25T3
+111,Student,14.73x The Challenges of Global Poverty,0.551,0.438,26T1
+84,Civil Servant,14.73x The Challenges of Global Poverty,0.581,0.438,25T3
+51,Civil Servant,14.73x The Challenges of Global Poverty,0.511,0.438,25T1
+193,Civil Servant,14.73x The Challenges of Global Poverty,0.555,0.439,26T1
+183,Student,14.100x Microeconomics,0.593,0.445,25T2
+52,Civil Servant,14.73x The Challenges of Global Poverty,0.546,0.445,26T1
+47,Civil Servant,14.73x The Challenges of Global Poverty,0.569,0.447,26T1
+277,Civil Servant,14.73x The Challenges of Global Poverty,0.496,0.447,24T3
+75,Student,14.73x The Challenges of Global Poverty,0.555,0.448,25T1
+225,Civil Servant,14.73x The Challenges of Global Poverty,0.546,0.449,26T1
+247,Civil Servant,14.73x The Challenges of Global Poverty,0.532,0.449,25T3
+243,Student,14.73x The Challenges of Global Poverty,0.548,0.450,25T1
+48,Civil Servant,14.73x The Challenges of Global Poverty,0.496,0.451,24T1
+188,Student,14.73x The Challenges of Global Poverty,0.532,0.451,25T1
+256,Student,14.310x Data Analysis for Social Scientists,0.674,0.455,25T1
+192,Student,14.310x Data Analysis for Social Scientists,0.546,0.455,24T2
+277,Civil Servant,14.310x Data Analysis for Social Scientists,0.547,0.457,25T1
+115,Student,14.73x The Challenges of Global Poverty,0.586,0.458,24T3
+235,Civil Servant,14.73x The Challenges of Global Poverty,0.524,0.459,25T3
+218,Student,14.003x Microeconomic Theory and Public Policy,0.578,0.459,25T2
+237,Civil Servant,14.73x The Challenges of Global Poverty,0.554,0.460,24T1
+230,Student,14.310x Data Analysis for Social Scientists,0.564,0.461,23T3
+127,Student,14.310x Data Analysis for Social Scientists,0.626,0.461,24T2
+179,Student,14.003x Microeconomic Theory and Public Policy,0.503,0.461,24T3
+157,Civil Servant,14.73x The Challenges of Global Poverty,0.615,0.462,26T1
+97,Civil Servant,14.73x The Challenges of Global Poverty,0.333,0.464,24T1
+73,Civil Servant,14.73x The Challenges of Global Poverty,0.466,0.464,25T3
+7,Civil Servant,14.73x The Challenges of Global Poverty,0.519,0.465,25T1
+119,Civil Servant,14.73x The Challenges of Global Poverty,0.356,0.466,25T1
+100,Student,14.310x Data Analysis for Social Scientists,0.683,0.466,24T1
+218,Student,14.310x Data Analysis for Social Scientists,0.688,0.467,25T1
+258,Student,14.100x Microeconomics,0.598,0.468,25T2
+14,Civil Servant,14.73x The Challenges of Global Poverty,0.564,0.469,24T1
+280,Student,JPAL 102x Designing and Running Randomized Evaluations,0.504,0.470,24T3
+192,Student,14.73x The Challenges of Global Poverty,0.664,0.470,24T1
+129,Student,14.73x The Challenges of Global Poverty,0.514,0.471,23T3
+76,Civil Servant,14.73x The Challenges of Global Poverty,0.560,0.471,25T1
+165,Civil Servant,14.73x The Challenges of Global Poverty,0.642,0.472,26T1
+43,Student,14.310x Data Analysis for Social Scientists,0.706,0.473,26T1
+69,Student,14.009x Good Economics for Hard Times,0.634,0.474,26T1
+155,Civil Servant,14.73x The Challenges of Global Poverty,0.627,0.475,24T3
+82,Civil Servant,14.73x The Challenges of Global Poverty,0.602,0.475,26T1
+262,Civil Servant,14.73x The Challenges of Global Poverty,0.539,0.476,25T3
+89,Student,14.310x Data Analysis for Social Scientists,0.583,0.476,26T1
+162,Civil Servant,14.73x The Challenges of Global Poverty,0.595,0.477,24T1
+243,Student,14.750x Political Economy and Economic Development,0.667,0.477,24T3
+183,Student,14.750x Political Economy and Economic Development,0.601,0.480,25T2
+3,Civil Servant,14.73x The Challenges of Global Poverty,0.535,0.481,24T3
+66,Civil Servant,14.310x Data Analysis for Social Scientists,0.549,0.484,25T1
+88,Student,14.73x The Challenges of Global Poverty,0.608,0.487,24T1
+62,Student,14.73x The Challenges of Global Poverty,0.538,0.487,25T1
+142,Student,14.003x Microeconomic Theory and Public Policy,0.554,0.487,24T2
+132,Student,14.750x Political Economy and Economic Development,0.640,0.487,26T2
+222,Student,14.100x Microeconomics,0.648,0.488,26T1
+172,Civil Servant,14.73x The Challenges of Global Poverty,0.435,0.489,26T1
+249,Civil Servant,14.73x The Challenges of Global Poverty,0.620,0.490,24T3
+92,Civil Servant,14.73x The Challenges of Global Poverty,0.521,0.491,25T3
+10,Student,14.310x Data Analysis for Social Scientists,0.602,0.492,25T1
+156,Student,JPAL 102x Designing and Running Randomized Evaluations,0.609,0.494,24T1
+81,Student,14.310x Data Analysis for Social Scientists,0.499,0.494,24T3
+61,Student,JPAL 102x Designing and Running Randomized Evaluations,0.719,0.495,25T1
+227,Student,14.310x Data Analysis for Social Scientists,0.627,0.496,25T3
+4,Civil Servant,14.73x The Challenges of Global Poverty,0.580,0.496,25T1
+177,Student,JPAL 102x Designing and Running Randomized Evaluations,0.651,0.497,25T1
+254,Student,14.310x Data Analysis for Social Scientists,0.573,0.498,26T2
+129,Student,14.310x Data Analysis for Social Scientists,0.682,0.498,24T1
+150,Civil Servant,14.73x The Challenges of Global Poverty,0.661,0.500,25T3
+129,Student,JPAL 102x Designing and Running Randomized Evaluations,0.591,0.501,24T1
+69,Student,14.003x Microeconomic Theory and Public Policy,0.588,0.501,25T2
+88,Student,14.750x Political Economy and Economic Development,0.592,0.502,24T2
+37,Student,14.310x Data Analysis for Social Scientists,0.716,0.502,26T1
+15,Student,JPAL 102x Designing and Running Randomized Evaluations,0.670,0.503,24T3
+279,Civil Servant,14.73x The Challenges of Global Poverty,0.557,0.504,25T1
+194,Civil Servant,14.73x The Challenges of Global Poverty,0.589,0.504,24T1
+98,Student,14.310x Data Analysis for Social Scientists,0.592,0.505,26T2
+116,Civil Servant,14.73x The Challenges of Global Poverty,0.707,0.506,26T1
+61,Student,14.73x The Challenges of Global Poverty,0.699,0.506,25T3
+2,Civil Servant,14.73x The Challenges of Global Poverty,0.603,0.507,24T1
+113,Faculty,14.310x Data Analysis for Social Scientists,0.568,0.507,26T2
+161,Student,14.310x Data Analysis for Social Scientists,0.606,0.509,26T2
+1,Civil Servant,14.73x The Challenges of Global Poverty,0.509,0.510,24T1
+275,Civil Servant,14.73x The Challenges of Global Poverty,0.539,0.512,24T1
+280,Student,14.310x Data Analysis for Social Scientists,0.541,0.512,25T1
+11,Student,14.009x Good Economics for Hard Times,0.647,0.512,26T1
+88,Student,14.100x Microeconomics,0.596,0.513,24T3
+12,Civil Servant,14.73x The Challenges of Global Poverty,0.442,0.513,24T1
+114,Civil Servant,14.73x The Challenges of Global Poverty,0.620,0.515,26T1
+99,Civil Servant,14.73x The Challenges of Global Poverty,0.610,0.515,24T3
+111,Student,14.100x Microeconomics,0.630,0.516,26T2
+5,Student,14.100x Microeconomics,0.656,0.517,26T2
+271,Civil Servant,14.73x The Challenges of Global Poverty,0.576,0.517,24T1
+56,Student,14.310x Data Analysis for Social Scientists,0.705,0.517,26T2
+266,Student,14.310x Data Analysis for Social Scientists,0.612,0.517,25T2
+270,Civil Servant,14.73x The Challenges of Global Poverty,0.508,0.518,24T1
+156,Student,14.73x The Challenges of Global Poverty,0.571,0.519,23T3
+256,Student,14.100x Microeconomics,0.624,0.520,25T2
+241,Civil Servant,14.73x The Challenges of Global Poverty,0.605,0.520,26T1
+103,Student,14.194x Frontiers of Applied Economics,0.690,0.522,26T2
+219,Student,14.310x Data Analysis for Social Scientists,0.639,0.522,24T2
+283,Civil Servant,14.73x The Challenges of Global Poverty,0.583,0.524,25T3
+77,Civil Servant,14.73x The Challenges of Global Poverty,0.595,0.524,25T3
+17,Student,14.100x Microeconomics,0.367,0.525,23T3
+147,Student,14.009x Good Economics for Hard Times,0.675,0.526,25T1
+178,Student,14.100x Microeconomics,0.654,0.526,26T1
+166,Civil Servant,14.73x The Challenges of Global Poverty,0.633,0.528,25T3
+129,Student,14.100x Microeconomics,0.602,0.529,23T3
+153,Civil Servant,14.73x The Challenges of Global Poverty,0.587,0.530,26T1
+11,Student,14.100x Microeconomics,0.666,0.530,25T2
+136,Civil Servant,14.003x Microeconomic Theory and Public Policy,0.491,0.533,24T3
+214,Student,14.100x Microeconomics,0.694,0.533,24T1
+171,Student,14.740x Foundations of Development Policy,0.614,0.533,25T2
+234,Civil Servant,14.73x The Challenges of Global Poverty,0.644,0.534,26T1
+230,Student,14.750x Political Economy and Economic Development,0.683,0.534,24T2
+185,Civil Servant,14.73x The Challenges of Global Poverty,0.613,0.534,25T1
+34,Civil Servant,14.73x The Challenges of Global Poverty,0.529,0.535,24T1
+108,Student,14.740x Foundations of Development Policy,0.673,0.535,25T2
+25,Student,JPAL 102x Designing and Running Randomized Evaluations,0.627,0.537,25T3
+220,Student,JPAL 102x Designing and Running Randomized Evaluations,0.685,0.537,26T2
+199,Student,14.100x Microeconomics,0.606,0.538,25T2
+273,Student,JPAL 102x Designing and Running Randomized Evaluations,0.620,0.539,24T1
+268,Student,14.310x Data Analysis for Social Scientists,0.709,0.539,26T2
+18,Student,JPAL 102x Designing and Running Randomized Evaluations,0.658,0.540,23T3
+10,Student,14.003x Microeconomic Theory and Public Policy,0.568,0.541,24T3
+133,Student,14.750x Political Economy and Economic Development,0.711,0.543,24T3
+53,Student,14.750x Political Economy and Economic Development,0.716,0.544,26T2
+43,Student,14.009x Good Economics for Hard Times,0.723,0.545,26T2
+128,Student,JPAL 102x Designing and Running Randomized Evaluations,0.643,0.547,24T3
+195,Student,14.310x Data Analysis for Social Scientists,0.679,0.547,24T2
+10,Student,JPAL 102x Designing and Running Randomized Evaluations,0.694,0.547,26T2
+188,Student,14.100x Microeconomics,0.612,0.548,24T1
+130,Student,14.310x Data Analysis for Social Scientists,0.658,0.548,25T1
+61,Student,14.740x Foundations of Development Policy,0.718,0.552,25T2
+64,Student,14.310x Data Analysis for Social Scientists,0.682,0.552,26T2
+74,Civil Servant,14.73x The Challenges of Global Poverty,0.599,0.552,24T3
+71,Civil Servant,14.73x The Challenges of Global Poverty,0.591,0.553,24T1
+109,Student,14.100x Microeconomics,0.618,0.553,24T2
+59,Civil Servant,14.73x The Challenges of Global Poverty,0.683,0.554,24T3
+243,Student,JPAL 102x Designing and Running Randomized Evaluations,0.675,0.554,24T1
+86,Student,14.750x Political Economy and Economic Development,0.611,0.556,24T3
+220,Student,14.100x Microeconomics,0.669,0.556,26T1
+31,Student,14.310x Data Analysis for Social Scientists,0.575,0.556,24T2
+139,Civil Servant,14.73x The Challenges of Global Poverty,0.579,0.558,25T1
+147,Student,14.100x Microeconomics,0.653,0.559,24T1
+86,Student,14.310x Data Analysis for Social Scientists,0.752,0.560,24T2
+173,Civil Servant,14.73x The Challenges of Global Poverty,0.647,0.561,25T1
+255,Civil Servant,14.73x The Challenges of Global Poverty,0.650,0.562,25T3
+214,Student,14.73x The Challenges of Global Poverty,0.631,0.564,23T3
+284,Student,JPAL 102x Designing and Running Randomized Evaluations,0.642,0.565,26T2
+54,Student,JPAL 102x Designing and Running Randomized Evaluations,0.645,0.565,26T2
+8,Civil Servant,14.73x The Challenges of Global Poverty,0.601,0.565,25T1
+230,Student,14.73x The Challenges of Global Poverty,0.694,0.565,24T3
+239,Civil Servant,14.73x The Challenges of Global Poverty,0.609,0.566,25T1
+55,Civil Servant,14.73x The Challenges of Global Poverty,0.672,0.567,26T1
+94,Student,14.310x Data Analysis for Social Scientists,0.645,0.567,26T1
+250,Civil Servant,14.73x The Challenges of Global Poverty,0.671,0.567,24T1
+248,Civil Servant,14.73x The Challenges of Global Poverty,0.653,0.569,25T3
+163,Civil Servant,14.73x The Challenges of Global Poverty,0.577,0.571,24T3
+22,Student,JPAL 102x Designing and Running Randomized Evaluations,0.659,0.572,24T1
+10,Student,14.100x Microeconomics,0.568,0.572,25T2
+180,Civil Servant,14.73x The Challenges of Global Poverty,0.621,0.573,25T3
+28,Student,14.009x Good Economics for Hard Times,0.661,0.574,26T1
+33,Faculty,14.310x Data Analysis for Social Scientists,0.665,0.574,26T2
+126,Student,14.310x Data Analysis for Social Scientists,0.637,0.576,24T1
+134,Student,14.73x The Challenges of Global Poverty,0.746,0.577,26T1
+144,Student,14.100x Microeconomics,0.662,0.577,26T1
+243,Student,14.310x Data Analysis for Social Scientists,0.641,0.579,24T2
+98,Student,14.100x Microeconomics,0.738,0.580,26T1
+93,Student,14.73x The Challenges of Global Poverty,0.726,0.580,25T1
+221,Civil Servant,14.73x The Challenges of Global Poverty,0.687,0.581,26T1
+230,Student,14.100x Microeconomics,0.681,0.581,24T2
+175,Civil Servant,14.73x The Challenges of Global Poverty,0.738,0.581,26T1
+39,Student,14.310x Data Analysis for Social Scientists,0.627,0.582,25T3
+88,Student,JPAL 102x Designing and Running Randomized Evaluations,0.667,0.583,24T1
+111,Student,14.310x Data Analysis for Social Scientists,0.723,0.583,25T2
+176,Student,JPAL 102x Designing and Running Randomized Evaluations,0.590,0.585,25T1
+171,Student,14.73x The Challenges of Global Poverty,0.643,0.586,25T3
+243,Student,14.100x Microeconomics,0.657,0.587,24T3
+208,Student,14.100x Microeconomics,0.722,0.587,26T1
+62,Student,JPAL 102x Designing and Running Randomized Evaluations,0.710,0.589,25T3
+230,Student,JPAL 102x Designing and Running Randomized Evaluations,0.678,0.589,24T1
+174,Civil Servant,14.73x The Challenges of Global Poverty,0.760,0.591,25T1
+68,Civil Servant,14.73x The Challenges of Global Poverty,0.707,0.591,24T1
+201,Student,14.73x The Challenges of Global Poverty,0.764,0.593,26T1
+19,Student,14.100x Microeconomics,0.684,0.595,26T1
+78,Civil Servant,14.73x The Challenges of Global Poverty,0.614,0.595,25T3
+236,Civil Servant,14.73x The Challenges of Global Poverty,0.509,0.596,24T3
+53,Student,14.310x Data Analysis for Social Scientists,0.671,0.596,26T1
+39,Student,14.750x Political Economy and Economic Development,0.687,0.599,26T2
+89,Student,JPAL 102x Designing and Running Randomized Evaluations,0.652,0.599,26T2
+184,Student,14.100x Microeconomics,0.634,0.600,24T1
+35,Civil Servant,14.73x The Challenges of Global Poverty,0.630,0.601,24T1
+179,Student,14.310x Data Analysis for Social Scientists,0.691,0.602,25T1
+168,Civil Servant,14.73x The Challenges of Global Poverty,0.590,0.603,24T1
+196,Civil Servant,14.73x The Challenges of Global Poverty,0.579,0.604,26T1
+129,Student,14.750x Political Economy and Economic Development,0.644,0.604,24T2
+263,Student,14.100x Microeconomics,0.680,0.604,25T3
+109,Student,14.310x Data Analysis for Social Scientists,0.690,0.604,24T1
+45,Civil Servant,14.73x The Challenges of Global Poverty,0.643,0.608,26T1
+245,Civil Servant,14.73x The Challenges of Global Poverty,0.742,0.609,26T1
+265,Student,14.750x Political Economy and Economic Development,0.766,0.610,25T2
+145,Student,JPAL 102x Designing and Running Randomized Evaluations,0.685,0.611,25T1
+43,Student,14.100x Microeconomics,0.646,0.612,25T3
+133,Student,14.100x Microeconomics,0.674,0.613,23T3
+134,Student,14.100x Microeconomics,0.430,0.614,26T2
+10,Student,14.009x Good Economics for Hard Times,0.584,0.614,26T1
+128,Student,14.310x Data Analysis for Social Scientists,0.678,0.616,24T2
+86,Student,14.100x Microeconomics,0.694,0.616,24T1
+15,Student,14.310x Data Analysis for Social Scientists,0.701,0.616,25T2
+207,Student,14.100x Microeconomics,0.679,0.617,26T2
+91,Student,14.100x Microeconomics,0.668,0.617,24T3
+86,Student,14.73x The Challenges of Global Poverty,0.710,0.619,24T3
+66,Civil Servant,JPAL 102x Designing and Running Randomized Evaluations,0.666,0.619,25T3
+133,Student,14.73x The Challenges of Global Poverty,0.707,0.622,24T3
+58,Civil Servant,14.73x The Challenges of Global Poverty,0.635,0.625,24T1
+198,Civil Servant,14.73x The Challenges of Global Poverty,0.648,0.626,25T1
+39,Student,14.100x Microeconomics,0.670,0.628,26T1
+31,Student,JPAL 102x Designing and Running Randomized Evaluations,0.601,0.634,24T1
+79,Civil Servant,14.73x The Challenges of Global Poverty,0.622,0.636,24T1
+265,Student,JPAL 102x Designing and Running Randomized Evaluations,0.696,0.636,25T3
+147,Student,14.003x Microeconomic Theory and Public Policy,0.714,0.637,24T3
+156,Student,14.100x Microeconomics,0.759,0.639,23T3
+192,Student,14.100x Microeconomics,0.742,0.640,24T2
+171,Student,14.310x Data Analysis for Social Scientists,0.741,0.641,25T1
+18,Student,14.100x Microeconomics,0.673,0.643,23T3
+17,Student,14.73x The Challenges of Global Poverty,0.452,0.646,23T3
+197,Civil Servant,14.73x The Challenges of Global Poverty,0.488,0.647,24T3
+62,Student,14.100x Microeconomics,0.639,0.647,25T2
+132,Student,14.310x Data Analysis for Social Scientists,0.764,0.648,26T1
+201,Student,14.310x Data Analysis for Social Scientists,0.670,0.648,25T3
+159,Civil Servant,14.73x The Challenges of Global Poverty,0.691,0.649,25T1
+88,Student,14.310x Data Analysis for Social Scientists,0.740,0.650,24T2
+152,Student,14.740x Foundations of Development Policy,0.804,0.651,25T1
+134,Student,JPAL 102x Designing and Running Randomized Evaluations,0.706,0.653,25T3
+151,Civil Servant,14.73x The Challenges of Global Poverty,0.657,0.653,25T1
+69,Student,14.310x Data Analysis for Social Scientists,0.780,0.656,24T3
+110,Civil Servant,14.73x The Challenges of Global Poverty,0.734,0.656,25T1
+61,Student,14.100x Microeconomics,0.741,0.656,25T2
+205,Civil Servant,14.73x The Challenges of Global Poverty,0.724,0.658,25T3
+200,Student,14.310x Data Analysis for Social Scientists,0.628,0.659,25T3
+269,Student,JPAL 102x Designing and Running Randomized Evaluations,0.647,0.661,24T1
+103,Student,14.310x Data Analysis for Social Scientists,0.841,0.664,26T1
+212,Student,14.310x Data Analysis for Social Scientists,0.585,0.664,24T2
+93,Student,14.310x Data Analysis for Social Scientists,0.708,0.665,25T2
+103,Student,14.100x Microeconomics,0.695,0.667,26T1
+192,Student,14.750x Political Economy and Economic Development,0.655,0.668,23T3
+38,Civil Servant,14.73x The Challenges of Global Poverty,0.721,0.668,26T1
+69,Student,14.100x Microeconomics,0.728,0.669,25T3
+53,Student,14.100x Microeconomics,0.712,0.670,25T3
+95,Civil Servant,14.73x The Challenges of Global Poverty,0.674,0.671,24T3
+117,Civil Servant,14.73x The Challenges of Global Poverty,0.812,0.671,25T3
+253,Civil Servant,14.73x The Challenges of Global Poverty,0.734,0.672,24T1
+229,Student,14.310x Data Analysis for Social Scientists,0.683,0.675,25T2
+228,Student,14.310x Data Analysis for Social Scientists,0.819,0.676,25T2
+222,Student,14.310x Data Analysis for Social Scientists,0.791,0.682,24T3
+25,Student,14.310x Data Analysis for Social Scientists,0.766,0.684,25T1
+188,Student,JPAL 102x Designing and Running Randomized Evaluations,0.702,0.684,24T3
+152,Student,14.73x The Challenges of Global Poverty,0.748,0.688,24T3
+266,Student,14.003x Microeconomic Theory and Public Policy,0.821,0.689,25T3
+217,Student,14.100x Microeconomics,0.763,0.692,25T3
+152,Student,JPAL 102x Designing and Running Randomized Evaluations,0.727,0.693,24T3
+57,Student,14.100x Microeconomics,0.662,0.695,24T3
+87,Student,14.100x Microeconomics,0.740,0.695,26T2
+66,Civil Servant,14.73x The Challenges of Global Poverty,0.701,0.699,24T3
+91,Student,14.310x Data Analysis for Social Scientists,0.789,0.701,23T3
+91,Student,JPAL 102x Designing and Running Randomized Evaluations,0.803,0.702,24T1
+147,Student,14.310x Data Analysis for Social Scientists,0.793,0.705,24T2
+242,Civil Servant,14.73x The Challenges of Global Poverty,0.758,0.705,25T3
+183,Student,14.310x Data Analysis for Social Scientists,0.734,0.705,25T1
+187,Student,14.310x Data Analysis for Social Scientists,0.713,0.708,26T2
+179,Student,14.100x Microeconomics,0.496,0.708,25T3
+265,Student,14.100x Microeconomics,0.881,0.710,25T2
+62,Student,14.750x Political Economy and Economic Development,0.771,0.710,26T2
+278,Student,14.310x Data Analysis for Social Scientists,0.838,0.713,25T3
+60,Student,14.310x Data Analysis for Social Scientists,0.776,0.715,25T1
+70,Student,14.310x Data Analysis for Social Scientists,0.788,0.717,26T1
+54,Student,14.310x Data Analysis for Social Scientists,0.803,0.718,26T1
+61,Student,14.310x Data Analysis for Social Scientists,0.826,0.718,25T1
+22,Student,14.310x Data Analysis for Social Scientists,0.722,0.719,23T3
+135,Student,14.310x Data Analysis for Social Scientists,0.799,0.727,26T2
+130,Student,14.009x Good Economics for Hard Times,0.778,0.728,25T2
+134,Student,14.310x Data Analysis for Social Scientists,0.806,0.730,25T1
+188,Student,14.750x Political Economy and Economic Development,0.767,0.730,24T2
+93,Student,14.100x Microeconomics,0.856,0.730,25T3
+216,Student,14.310x Data Analysis for Social Scientists,0.771,0.742,24T3
+178,Student,14.310x Data Analysis for Social Scientists,0.791,0.745,25T3
+54,Student,14.100x Microeconomics,0.824,0.745,25T3
+75,Student,14.100x Microeconomics,0.773,0.745,25T2
+143,Student,14.100x Microeconomics,0.806,0.746,24T2
+133,Student,JPAL 102x Designing and Running Randomized Evaluations,0.740,0.747,23T3
+9,Student,14.310x Data Analysis for Social Scientists,0.698,0.750,25T1
+211,Student,14.310x Data Analysis for Social Scientists,0.829,0.750,26T2
+108,Student,14.310x Data Analysis for Social Scientists,0.793,0.751,25T1
+217,Student,14.310x Data Analysis for Social Scientists,0.860,0.752,26T2
+207,Student,14.310x Data Analysis for Social Scientists,0.831,0.757,26T1
+108,Student,14.100x Microeconomics,0.760,0.759,25T2
+231,Civil Servant,14.73x The Challenges of Global Poverty,0.835,0.766,26T1
+209,Civil Servant,14.73x The Challenges of Global Poverty,0.839,0.766,25T1
+281,Student,14.310x Data Analysis for Social Scientists,0.773,0.769,26T2
+22,Student,14.750x Political Economy and Economic Development,0.829,0.774,23T3
+188,Student,14.310x Data Analysis for Social Scientists,0.877,0.775,24T2
+19,Student,14.310x Data Analysis for Social Scientists,0.763,0.776,25T2
+22,Student,14.100x Microeconomics,0.783,0.777,23T3
+152,Student,14.310x Data Analysis for Social Scientists,0.718,0.777,24T1
+152,Student,14.100x Microeconomics,0.747,0.784,24T2
+91,Student,14.750x Political Economy and Economic Development,0.732,0.785,24T2
+215,Student,14.100x Microeconomics,0.847,0.793,26T1
+62,Student,14.310x Data Analysis for Social Scientists,0.741,0.793,24T3
+142,Student,14.310x Data Analysis for Social Scientists,0.832,0.797,24T2
+9,Student,JPAL 102x Designing and Running Randomized Evaluations,0.852,0.802,24T3
+27,Student,JPAL 102x Designing and Running Randomized Evaluations,0.781,0.804,24T3
+57,Student,14.310x Data Analysis for Social Scientists,0.811,0.812,25T2
+50,Student,14.310x Data Analysis for Social Scientists,0.858,0.814,25T3
+91,Student,14.73x The Challenges of Global Poverty,0.799,0.817,24T1
+215,Student,14.310x Data Analysis for Social Scientists,0.750,0.822,25T3
+284,Student,14.310x Data Analysis for Social Scientists,0.825,0.828,26T1
+89,Student,14.100x Microeconomics,0.780,0.842,25T3
+80,Student,14.310x Data Analysis for Social Scientists,0.854,0.843,25T2
+22,Student,14.740x Foundations of Development Policy,0.934,0.852,24T2
+133,Student,14.310x Data Analysis for Social Scientists,0.871,0.861,24T1
+143,Student,14.310x Data Analysis for Social Scientists,0.889,0.861,24T3
+208,Student,14.310x Data Analysis for Social Scientists,0.872,0.861,25T3
+105,Student,14.310x Data Analysis for Social Scientists,0.845,0.864,25T3
+105,Student,14.100x Microeconomics,0.889,0.883,26T2
+87,Student,14.310x Data Analysis for Social Scientists,0.931,0.886,26T2
+284,Student,14.100x Microeconomics,0.826,0.887,25T3
+29,Student,14.100x Microeconomics,0.940,0.894,26T2
+132,Student,14.100x Microeconomics,0.950,0.898,25T3
+50,Student,14.100x Microeconomics,0.847,0.903,26T2
+281,Student,14.100x Microeconomics,0.962,0.916,26T1
+156,Student,14.310x Data Analysis for Social Scientists,0.950,0.919,24T1
+29,Student,14.310x Data Analysis for Social Scientists,0.934,0.988,26T1
+63,Civil Servant,14.73x The Challenges of Global Poverty,0.000,Not Attempted,24T3
+118,Civil Servant,14.73x The Challenges of Global Poverty,0.144,Not Attempted,24T3
+146,Civil Servant,14.73x The Challenges of Global Poverty,0.185,Not Attempted,24T3
+259,Civil Servant,14.73x The Challenges of Global Poverty,0.045,Not Attempted,24T3

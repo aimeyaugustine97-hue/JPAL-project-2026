@@ -1,0 +1,54 @@
+Student id,Learnertype,Course,FinalGrade,ProctoredExamGrade,Term
+21,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,0.000,0.000,25Q4
+11,Master's,14.100x Microeconomics,0.000,0.000,26Q1
+4,Executive Education,14.100x Microeconomics,0.064,0.000,26Q1
+17,Master's,14.100x Microeconomics,0.000,0.000,26Q1
+14,Master's,14.310x Data Analysis for Social Scientists,0.014,0.019,26Q2
+1,Master's,14.740x Foundations of Development Policy,0.059,0.034,26Q2
+19,Master's,14.100x Microeconomics,0.026,0.037,26Q1
+7,Executive Education,14.100x Microeconomics,0.047,0.043,26Q1
+22,Master's,14.310x Data Analysis for Social Scientists,0.035,0.050,26Q2
+22,Master's,14.100x Microeconomics,0.064,0.051,26Q1
+24,Executive Education,14.73x The Challenges of Global Poverty,0.041,0.058,26Q3
+1,Master's,14.100x Microeconomics,0.444,0.351,26Q1
+6,Master's,14.100x Microeconomics,0.530,0.453,26Q1
+7,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,0.598,0.457,25Q4
+3,Master's,14.740x Foundations of Development Policy,0.610,0.483,26Q2
+10,Master's,14.100x Microeconomics,0.633,0.552,26Q1
+10,Master's,14.310x Data Analysis for Social Scientists,0.655,0.556,26Q2
+10,Master's,14.740x Foundations of Development Policy,0.609,0.591,26Q2
+15,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,0.635,0.615,25Q4
+2,Master's,14.100x Microeconomics,0.756,0.634,26Q1
+9,Master's,14.310x Data Analysis for Social Scientists,0.663,0.639,26Q2
+13,Master's,14.100x Microeconomics,0.737,0.663,26Q1
+9,Master's,14.740x Foundations of Development Policy,0.732,0.668,26Q2
+10,Master's,14.73x The Challenges of Global Poverty,0.767,0.683,26Q3
+13,Master's,14.310x Data Analysis for Social Scientists,0.789,0.685,26Q2
+20,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,0.742,0.697,25Q4
+2,Master's,14.310x Data Analysis for Social Scientists,0.806,0.738,26Q2
+9,Master's,JPAL 102x Designing and Running Randomized Evaluations,0.776,0.742,25Q4
+12,Master's,14.100x Microeconomics,0.771,0.746,26Q1
+8,Master's,14.310x Data Analysis for Social Scientists,0.768,0.753,26Q2
+14,Master's,JPAL 102x Designing and Running Randomized Evaluations,0.683,0.760,25Q4
+25,Master's,JPAL 102x Designing and Running Randomized Evaluations,0.776,0.764,25Q4
+2,Master's,14.73x The Challenges of Global Poverty,0.828,0.767,26Q3
+5,PhD,14.73x The Challenges of Global Poverty,0.887,0.768,26Q3
+23,Master's,14.73x The Challenges of Global Poverty,0.855,0.770,26Q3
+12,Master's,14.310x Data Analysis for Social Scientists,0.850,0.773,26Q2
+18,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,0.839,0.775,25Q4
+14,Master's,14.100x Microeconomics,0.878,0.794,26Q1
+13,Master's,14.740x Foundations of Development Policy,0.748,0.797,26Q2
+8,Master's,14.100x Microeconomics,0.837,0.808,26Q1
+9,Master's,14.100x Microeconomics,0.831,0.809,26Q1
+16,Master's,JPAL 102x Designing and Running Randomized Evaluations,0.906,0.841,25Q4
+12,Master's,14.73x The Challenges of Global Poverty,0.858,0.858,26Q3
+9,Master's,14.73x The Challenges of Global Poverty,0.883,0.859,26Q3
+16,Master's,14.73x The Challenges of Global Poverty,0.996,0.866,26Q3
+16,Master's,14.740x Foundations of Development Policy,0.884,0.878,26Q2
+6,Master's,14.310x Data Analysis for Social Scientists,0.777,0.906,26Q2
+16,Master's,14.100x Microeconomics,0.920,0.946,26Q1
+8,Master's,14.73x The Challenges of Global Poverty,0.997,0.946,26Q3
+16,Master's,14.310x Data Analysis for Social Scientists,0.968,0.948,26Q2
+13,Master's,14.73x The Challenges of Global Poverty,0.894,0.963,26Q3
+23,Master's,14.310x Data Analysis for Social Scientists,0.920,0.977,26Q2
+23,Master's,14.100x Microeconomics,0.911,0.989,26Q1
