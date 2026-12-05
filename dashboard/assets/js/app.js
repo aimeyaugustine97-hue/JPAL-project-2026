@@ -763,7 +763,11 @@
           var m = D.metrics(rows.filter(function (r) {
             return r.course === prog.name && r.learner_type === l;
           }));
-          return (m.n >= 3 && m.passRate !== null) ? +(m.passRate * 100).toFixed(1) : null;
+          return m.passRate === null ? null : {
+            value: +(m.passRate * 100).toFixed(1),
+            n: m.n,
+            low: m.n < lowConfidence()
+          };
         })
       };
     });
@@ -773,7 +777,22 @@
             p: p,
             categories: learners,
             series: series,
-            colors: biggest.map(function (_, i) { return DF.colorAt(state.theme, i); })
+            colors: biggest.map(function (_, i) { return DF.colorAt(state.theme, i); }),
+            labelFormatter: function (d) {
+              var point = d.data;
+              return point && point.low ? Number(point.value).toFixed(0) + "%\nLow n=" + DF.int(point.n) : "";
+            },
+            tooltipFormatter: function (params) {
+              var lines = ["<b>" + DF.escapeHtml(params[0].axisValue) + "</b>"];
+              params.forEach(function (item) {
+                var point = item.data;
+                if (!point || point.value === null || point.value === undefined) return;
+                lines.push(item.marker + " " + DF.escapeHtml(item.seriesName) + ": " +
+                  Number(point.value).toFixed(1) + "% (n=" + DF.int(point.n) + ")" +
+                  (point.low ? " <span style=\"color:#a36200\">Low n</span>" : ""));
+              });
+              return lines.join("<br/>");
+            }
           })
         : null);
 

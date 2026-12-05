@@ -259,7 +259,11 @@ window.CHARTS = (function () {
     opt.grid = { left: 4, right: 8, top: 34, bottom: 4, containLabel: true };
     opt.tooltip = tip(p, "axis");
     opt.tooltip.axisPointer = { type: "shadow" };
-    opt.tooltip.valueFormatter = function (v) { return v === null ? "\u2014" : Number(v).toFixed(1) + "%"; };
+    opt.tooltip.valueFormatter = function (v) {
+      var value = v && typeof v === "object" && v.value !== undefined ? v.value : v;
+      return value === null ? "\u2014" : Number(value).toFixed(1) + "%";
+    };
+    if (o.tooltipFormatter) opt.tooltip.formatter = o.tooltipFormatter;
     opt.legend = {
       top: 0, left: 0, itemWidth: 9, itemHeight: 9, icon: "roundRect",
       itemGap: 12, textStyle: { color: p.muted, fontSize: 11, fontFamily: FONT }
@@ -278,6 +282,10 @@ window.CHARTS = (function () {
         barMaxWidth: 22,
         itemStyle: { color: o.colors[i % o.colors.length], borderRadius: [3, 3, 0, 0] },
         emphasis: { focus: "series" },
+        label: o.labelFormatter ? {
+          show: true, position: "top", color: p.ink2, fontSize: 9.5,
+          lineHeight: 11, formatter: o.labelFormatter
+        } : undefined,
         data: s.data
       };
     });
