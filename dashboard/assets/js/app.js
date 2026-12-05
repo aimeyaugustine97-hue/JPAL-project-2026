@@ -582,6 +582,8 @@
         delta: d.delta === undefined ? null : d.delta,
         lastTerm: d.lastTerm || null,
         prevTerm: d.prevTerm || null,
+        lastPassRate: d.lastPassRate === undefined ? null : d.lastPassRate,
+        prevPassRate: d.prevPassRate === undefined ? null : d.prevPassRate,
         lastN: d.lastN === undefined ? null : d.lastN,
         prevN: d.prevN === undefined ? null : d.prevN,
         confidence: g.m.n >= nMin ? "OK" : "Low (n=" + g.m.n + ")"
@@ -679,7 +681,21 @@
         return r.school + " · " + r.prevTerm + " → " + r.lastTerm +
           " (n=" + DF.int(r.prevN) + " → " + DF.int(r.lastN) + ")";
       }),
-      values: deltas.map(function (r) { return +(r.delta * 100).toFixed(1); })
+      values: deltas.map(function (r) { return +(r.delta * 100).toFixed(1); }),
+      labelFormatter: function (d) {
+        var r = deltas[d.dataIndex];
+        var low = r.prevN < lowConfidence() || r.lastN < lowConfidence();
+        return DF.signedPct(r.delta) + (low ? " · Low n" : "");
+      },
+      tooltipFormatter: function (d) {
+        var r = deltas[d.dataIndex];
+        var low = r.prevN < lowConfidence() || r.lastN < lowConfidence();
+        return "<b>" + r.school + "</b><br/>" +
+          r.prevTerm + ": " + DF.pct(r.prevPassRate, 1) + " (n=" + DF.int(r.prevN) + ")<br/>" +
+          r.lastTerm + ": " + DF.pct(r.lastPassRate, 1) + " (n=" + DF.int(r.lastN) + ")<br/>" +
+          "Change: " + DF.signedPct(r.delta) +
+          (low ? "<br/><span style=\"color:#a36200\">Low confidence: a compared term has fewer than " + DF.int(lowConfidence()) + " enrollments.</span>" : "");
+      }
     }) : null);
   }
 

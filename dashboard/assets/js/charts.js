@@ -336,7 +336,7 @@ window.CHARTS = (function () {
     var opt = base(p);
     opt.grid = { left: 4, right: 16, top: 20, bottom: 4, containLabel: true };
     opt.tooltip = tip(p, "item");
-    opt.tooltip.formatter = function (d) {
+    opt.tooltip.formatter = o.tooltipFormatter || function (d) {
       var v = d.value;
       return "<b>" + d.name + "</b><br/>" + (v > 0 ? "+" : "") + Number(v).toFixed(1) + " pt";
     };
@@ -360,7 +360,9 @@ window.CHARTS = (function () {
       label: {
         show: true, color: p.ink2, fontSize: 11,
         position: function (params) { return params.value >= 0 ? "right" : "left"; },
-        formatter: function (d) { return (d.value > 0 ? "+" : "") + Number(d.value).toFixed(1); }
+        formatter: o.labelFormatter || function (d) {
+          return (d.value > 0 ? "+" : "") + Number(d.value).toFixed(1);
+        }
       }
     }];
     return opt;

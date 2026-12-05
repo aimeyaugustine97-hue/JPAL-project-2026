@@ -244,6 +244,8 @@ window.DERIVE = (function () {
         delta: delta,
         lastTerm: last ? last.label : null,
         prevTerm: prev ? prev.label : null,
+        lastPassRate: last ? last.m.passRate : null,
+        prevPassRate: prev ? prev.m.passRate : null,
         lastN: last ? last.m.n : null,
         prevN: prev ? prev.m.n : null
       };
