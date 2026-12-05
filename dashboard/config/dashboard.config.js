@@ -1,0 +1,69 @@
+/**
+ * Dashboard configuration.
+ * This is the ONLY file to edit when reusing the shell for another programme.
+ * The rendering code contains no school, course or term names.
+ */
+window.DASHBOARD_CONFIG = {
+  title: "Partnerships dashboard",
+  subtitle: "Student performance across partner universities",
+  org: "ADEPT",
+  footer: "Built from the ADEPT partner dataset. Figures are derived from the loaded data.",
+
+  // Business rules (documented in the Methods tab)
+  passMark: 50,
+  examWeight: 0.7,
+
+  // Column mapping: contract name -> field in each data row
+  dimensions: {
+    school: "school",
+    course: "course",
+    term: "term",
+    learner: "learner_type"
+  },
+  fields: {
+    studentId: "student_id",
+    finalGrade: "final_grade",
+    examGrade: "proctored_exam_grade",
+    gradingScheme: "grading_scheme",
+    termOrder: "term_order"
+  },
+  labels: {
+    school: "School",
+    course: "Course",
+    term: "Term",
+    learner: "Learner type"
+  },
+
+  // A course listed here is reported separately as "special grading"
+  specialCourses: ["102x"],
+
+  // Grade bands used by the distribution chart (upper bound exclusive)
+  bands: [
+    { label: "Fail (<50)", min: -Infinity, max: 50 },
+    { label: "Pass 50-69", min: 50, max: 70 },
+    { label: "Good 70-84", min: 70, max: 85 },
+    { label: "Distinction 85+", min: 85, max: Infinity }
+  ],
+
+  tabs: [
+    { id: "overview", label: "Overview" },
+    { id: "schools", label: "Schools" },
+    { id: "courses", label: "Courses" },
+    { id: "learners", label: "Learners" },
+    { id: "methods", label: "Data & methods" }
+  ],
+
+  // Column aliases accepted by the "Load CSV" / drag-and-drop importer.
+  // Keys are normalised headers (lowercase, non-alphanumerics removed).
+  csvAliases: {
+    school: ["school", "schoolname", "university", "partner", "institution", "tab"],
+    student_id: ["studentid", "student", "id", "studentidentifier", "learnerid"],
+    learner_type: ["learnertype", "learner", "type", "cohort", "learnergroup"],
+    course: ["course", "coursename", "coursecode", "module"],
+    term: ["term", "quarter", "period", "semester", "termname"],
+    final_grade: ["finalgrade", "final", "finalscore", "overallgrade"],
+    proctored_exam_grade: ["proctoredexamgrade", "examgrade", "proctoredexam", "exam", "proctoredexamscore"],
+    grading_scheme: ["gradingscheme", "grading", "scheme"],
+    term_order: ["termorder", "termsequence"]
+  }
+};

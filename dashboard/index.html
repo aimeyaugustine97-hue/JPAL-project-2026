@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partnerships dashboard</title>
+<meta name="description" content="Partner-level student performance dashboard: volume, pass rates, exam take-up and data quality.">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="drop-overlay" id="drop-overlay" aria-hidden="true">
+  <div class="drop-box">
+    <strong>Drop a CSV to load it</strong>
+    <span>school, studentid, learner type, course, term, finalgrade, proctoredexamgrade</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1 id="dash-title">Partnerships dashboard</h1>
+        <p id="dash-subtitle">Student performance across partner universities</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="stamp" id="data-stamp"></span>
+      <button class="btn" id="btn-csv" type="button">Load CSV</button>
+      <input type="file" id="file-input" accept=".csv,text/csv" hidden>
+      <button class="btn btn-icon" id="btn-theme" type="button" title="Toggle light / dark" aria-label="Toggle light / dark">&#9681;</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="filterbar" id="filterbar" aria-label="Filters"></nav>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+
+  <main id="main">
+    <section class="tabpanel" data-tab="overview">
+      <div class="kpi-row" id="kpi-row"></div>
+      <div class="grid">
+        <section class="card span8">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Volume and pass rate by term</h2>
+              <p class="card-sub">Enrollments (bars) against pass rate (line)</p>
+            </div>
+          </div>
+          <div class="chart tall" id="chart-hero"></div>
+        </section>
+        <section class="card span4">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Watchlist</h2>
+              <p class="card-sub">Auto-flagged from the current selection</p>
+            </div>
+          </div>
+          <ul class="watchlist" id="watchlist"></ul>
+        </section>
+        <section class="card span12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">School at a glance</h2>
+              <p class="card-sub">One card per partner, current selection</p>
+            </div>
+          </div>
+          <div class="school-cards" id="school-cards"></div>
+        </section>
+        <section class="card span12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">School comparison</h2>
+              <p class="card-sub">Click a column header to sort</p>
+            </div>
+            <button class="btn btn-sm" id="btn-export-schools" type="button">Export CSV</button>
+          </div>
+          <div class="table-wrap" id="table-schools"></div>
+        </section>
+      </div>
+    </section>
+    <section class="tabpanel" data-tab="schools" hidden>
+      <div class="grid">
+        <section class="card span6">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Grade distribution</h2>
+              <p class="card-sub">Share of enrollments per grade band, pass mark 50</p>
+            </div>
+          </div>
+          <div class="chart" id="chart-dist"></div>
+        </section>
+        <section class="card span6">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Exam grade against final grade</h2>
+              <p class="card-sub">Each dot is an enrollment; the exam carries 70% of the final grade</p>
+            </div>
+          </div>
+          <div class="chart" id="chart-scatter"></div>
+        </section>
+        <section class="card span7">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Credential pathway</h2>
+              <p class="card-sub">Students who passed at least 1, 2 or 3 courses</p>
+            </div>
+          </div>
+          <div class="chart" id="chart-funnel"></div>
+        </section>
+        <section class="card span5">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Term movement</h2>
+              <p class="card-sub">Pass rate change against the previous term</p>
+            </div>
+          </div>
+          <div class="chart" id="chart-terms"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="tabpanel" data-tab="courses" hidden>
+      <div class="grid">
+        <section class="card span12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Pass rate by course and school</h2>
+              <p class="card-sub">Hover a cell for volume and grade averages</p>
+            </div>
+          </div>
+          <div class="chart tall" id="chart-heatmap"></div>
+        </section>
+        <section class="card span12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Course performance</h2>
+              <p class="card-sub">Click a column header to sort</p>
+            </div>
+            <button class="btn btn-sm" id="btn-export-courses" type="button">Export CSV</button>
+          </div>
+          <div class="table-wrap" id="table-courses"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="tabpanel" data-tab="learners" hidden>
+      <div class="grid">
+        <section class="card span7">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Pass rate by learner type</h2>
+              <p class="card-sub">Comparing the audiences each partner targets</p>
+            </div>
+          </div>
+          <div class="chart" id="chart-learner"></div>
+        </section>
+        <section class="card span5">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Exam take-up</h2>
+              <p class="card-sub">Share of enrollments with a proctored exam grade</p>
+            </div>
+          </div>
+          <div class="chart" id="chart-takeup"></div>
+        </section>
+        <section class="card span12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Learner type breakdown</h2>
+              <p class="card-sub">Click a column header to sort</p>
+            </div>
+            <button class="btn btn-sm" id="btn-export-learners" type="button">Export CSV</button>
+          </div>
+          <div class="table-wrap" id="table-learners"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="tabpanel" data-tab="methods" hidden>
+      <div class="grid">
+        <section class="card span5">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Data reconciliation</h2>
+              <p class="card-sub">What happened to the rows we received</p>
+            </div>
+          </div>
+          <div class="table-wrap" id="table-quality"></div>
+        </section>
+        <section class="card span7">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Definitions and assumptions</h2>
+              <p class="card-sub">Every metric on this page, spelled out</p>
+            </div>
+          </div>
+          <dl class="defs" id="defs"></dl>
+        </section>
+        <section class="card span12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Reuse</h2>
+              <p class="card-sub">How to refresh this dashboard with new terms or another programme</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-sm" id="btn-export-filtered" type="button">Export filtered rows</button>
+            </div>
+          </div>
+          <div class="reuse" id="reuse"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="foot-text">Partnerships dashboard</span>
+    <span id="foot-count"></span>
+  </footer>
+</div>
+
+<script src="assets/vendor/echarts.min.js"></script>
+<script src="config/dashboard.config.js"></script>
+<script src="data/data.js"></script>
+<script src="assets/js/format.js"></script>
+<script src="assets/js/derive.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+/* Offline-proofing: if the vendored chart library is missing, fall back to the CDN. */
+if (!window.echarts) {
+  var s = document.createElement("script");
+  s.src = "https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js";
+  s.onload = function () { if (window.DASHBOARD_BOOT) window.DASHBOARD_BOOT(); };
+  s.onerror = function () { if (window.DASHBOARD_BOOT) window.DASHBOARD_BOOT(); };
+  document.head.appendChild(s);
+}
+</script>
+</body>
+</html>
