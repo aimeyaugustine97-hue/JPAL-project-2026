@@ -280,6 +280,7 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- charts ---------- */
 .chart { width: 100%; height: 300px; }
 .chart.tall { height: 344px; }
+.chart.learner-course-chart { height: 390px; }
 
 /* ---------- tables ---------- */
 .table-wrap { overflow-x: auto; }

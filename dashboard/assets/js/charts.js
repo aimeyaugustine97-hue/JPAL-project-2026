@@ -256,7 +256,7 @@ window.CHARTS = (function () {
     var p = o.p;
     var opt = base(p);
     opt.color = o.colors;
-    opt.grid = { left: 4, right: 8, top: 34, bottom: 4, containLabel: true };
+    opt.grid = { left: 4, right: 8, top: o.gridTop || 34, bottom: 4, containLabel: true };
     opt.tooltip = tip(p, "axis");
     opt.tooltip.axisPointer = { type: "shadow" };
     opt.tooltip.valueFormatter = function (v) {
@@ -274,7 +274,7 @@ window.CHARTS = (function () {
       opt.xAxis.axisLabel.rotate = 28;
       opt.xAxis.axisLabel.fontSize = 10;
     }
-    opt.yAxis = axisY(p, { max: 100, formatter: "{value}%" });
+    opt.yAxis = axisY(p, { max: o.yMax || 100, formatter: "{value}%" });
     opt.series = o.series.map(function (s, i) {
       return {
         name: s.name,

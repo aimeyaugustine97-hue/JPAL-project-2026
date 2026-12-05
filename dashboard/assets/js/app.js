@@ -63,6 +63,21 @@
     });
   }
 
+  /* Missing learner-type values are retained, but belong after reported audiences
+     wherever learner types appear as filter options or chart categories. */
+  function sortLearnerTypes(values) {
+    return values.slice().sort(function (a, b) {
+      if (a === "Not reported") return b === "Not reported" ? 0 : 1;
+      if (b === "Not reported") return -1;
+      return String(a).localeCompare(String(b), undefined, { numeric: true });
+    });
+  }
+
+  function courseLegendLabel(name) {
+    var match = String(name).match(/^((?:[A-Za-z]+\s+)?\d+(?:\.\d+)?x)\b/);
+    return match ? match[1] : name;
+  }
+
   /* ---------------- micro helpers ---------------- */
 
   function animate(node, to, fmt) {
@@ -134,6 +149,7 @@
     dims.forEach(function (d) {
       var values = D.distinct(optionRows(d.key), d.field);
       if (d.key === "term") values = sortTermsByOrder(values);
+      if (d.key === "learner") values = sortLearnerTypes(values);
       if (values.length < 2) return;
       var wrap = DF.el("label", "field");
       wrap.appendChild(DF.el("span", null, d.label));
@@ -754,11 +770,12 @@
         : ["#eef6f9", "#cfe6ee", "#a9d0e0", "#7fb2ca", "#5a94b2"]
     }) : null);
 
-    var learners = D.distinct(rows, "learner_type");
+    var learners = sortLearnerTypes(D.distinct(rows, "learner_type"));
     var biggest = byVolume.slice(0, 4);
     var series = biggest.map(function (prog) {
       return {
-        name: prog.name,
+        name: courseLegendLabel(prog.name),
+        fullName: prog.name,
         data: learners.map(function (l) {
           var m = D.metrics(rows.filter(function (r) {
             return r.course === prog.name && r.learner_type === l;
@@ -778,6 +795,8 @@
             categories: learners,
             series: series,
             colors: biggest.map(function (_, i) { return DF.colorAt(state.theme, i); }),
+            gridTop: 68,
+            yMax: 112,
             labelFormatter: function (d) {
               var point = d.data;
               return point && point.low ? Number(point.value).toFixed(0) + "%\nLow n=" + DF.int(point.n) : "";
@@ -787,7 +806,7 @@
               params.forEach(function (item) {
                 var point = item.data;
                 if (!point || point.value === null || point.value === undefined) return;
-                lines.push(item.marker + " " + DF.escapeHtml(item.seriesName) + ": " +
+                lines.push(item.marker + " " + DF.escapeHtml(biggest[item.seriesIndex].name) + ": " +
                   Number(point.value).toFixed(1) + "% (n=" + DF.int(point.n) + ")" +
                   (point.low ? " <span style=\"color:#a36200\">Low n</span>" : ""));
               });
@@ -803,7 +822,7 @@
 
   function renderLearnersTab(rows) {
     var p = theme();
-    var learners = D.distinct(rows, "learner_type");
+    var learners = sortLearnerTypes(D.distinct(rows, "learner_type"));
     var schools = D.distinct(rows, "school");
 
     var entries = schools.map(function (s, i) {
