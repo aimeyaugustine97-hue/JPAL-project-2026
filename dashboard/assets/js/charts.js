@@ -338,6 +338,40 @@ window.CHARTS = (function () {
     return opt;
   }
 
+  /* Horizontal bars for counts such as enrollment volume. */
+  function countBars(o) {
+    var p = o.p;
+    var opt = base(p);
+    opt.grid = { left: 4, right: 42, top: 14, bottom: 4, containLabel: true };
+    opt.tooltip = tip(p, "item");
+    opt.tooltip.formatter = o.tooltipFormatter || function (d) {
+      return "<b>" + d.name + "</b><br/>" + Number(d.value).toLocaleString("en-GB") + " enrollments";
+    };
+    opt.xAxis = axisY(p, { min: 0, formatter: function (v) { return Number(v).toLocaleString("en-GB"); } });
+    opt.yAxis = {
+      type: "category",
+      inverse: true,
+      data: o.labels,
+      axisLine: { lineStyle: { color: p.line } },
+      axisTick: { show: false },
+      axisLabel: { color: p.ink2, fontSize: 11 }
+    };
+    opt.series = [{
+      type: "bar",
+      barMaxWidth: 20,
+      data: o.values,
+      itemStyle: {
+        borderRadius: [0, 4, 4, 0],
+        color: function (params) { return o.colors[params.dataIndex % o.colors.length]; }
+      },
+      label: {
+        show: true, position: "right", color: p.ink2, fontSize: 11,
+        formatter: function (d) { return Number(d.value).toLocaleString("en-GB"); }
+      }
+    }];
+    return opt;
+  }
+
   /* Doughnut chart for a category's share of the current enrollment total. */
   function doughnut(o) {
     var p = o.p;
@@ -391,6 +425,87 @@ window.CHARTS = (function () {
         };
       })
     }];
+    return opt;
+  }
+
+  /* Before-and-after pass rates for each school’s two latest available terms. */
+  function beforeAfter(o) {
+    var p = o.p;
+    var opt = base(p);
+    opt.grid = { left: 4, right: 100, top: 42, bottom: 8, containLabel: true };
+    opt.tooltip = tip(p, "item");
+    opt.tooltip.formatter = function (params) { return params.data.tooltip; };
+    opt.legend = {
+      top: 0,
+      left: 0,
+      itemWidth: 9,
+      itemHeight: 9,
+      itemGap: 14,
+      textStyle: { color: p.muted, fontSize: 11, fontFamily: FONT }
+    };
+    opt.xAxis = axisY(p, { min: 0, max: 100, formatter: "{value}%" });
+    opt.yAxis = {
+      type: "category",
+      inverse: true,
+      data: o.labels,
+      axisLine: { lineStyle: { color: p.line } },
+      axisTick: { show: false },
+      axisLabel: { color: p.ink2, fontSize: 11 }
+    };
+    var lines = o.items.map(function (item, i) {
+      return {
+        type: "line",
+        silent: true,
+        showSymbol: false,
+        lineStyle: { color: p.line, width: 3 },
+        data: [[item.previous, i], [item.latest, i]]
+      };
+    });
+    var previous = o.items.map(function (item, i) {
+      return {
+        value: [item.previous, i],
+        tooltip: item.tooltip,
+        label: item.previousLabel,
+        itemStyle: { color: item.lowPrevious ? p.warn : p.muted }
+      };
+    });
+    var latest = o.items.map(function (item, i) {
+      return {
+        value: [item.latest, i],
+        tooltip: item.tooltip,
+        label: item.latestLabel,
+        itemStyle: { color: item.lowLatest ? p.warn : p.accent }
+      };
+    });
+    lines.push({
+      name: "Previous term",
+      type: "scatter",
+      symbolSize: 10,
+      data: previous,
+      label: {
+        show: true,
+        position: "left",
+        distance: 7,
+        color: p.ink2,
+        fontSize: 9.5,
+        formatter: function (d) { return d.data.label; }
+      }
+    });
+    lines.push({
+      name: "Latest term",
+      type: "scatter",
+      symbolSize: 10,
+      data: latest,
+      label: {
+        show: true,
+        position: "right",
+        distance: 7,
+        color: p.ink2,
+        fontSize: 9.5,
+        formatter: function (d) { return d.data.label; }
+      }
+    });
+    opt.series = lines;
     return opt;
   }
 
@@ -472,7 +587,9 @@ window.CHARTS = (function () {
     heatmap: heatmap,
     grouped: grouped,
     hbars: hbars,
+    countBars: countBars,
     doughnut: doughnut,
+    beforeAfter: beforeAfter,
     diverging: diverging,
     spark: spark,
     tip: tip,

@@ -545,7 +545,6 @@
     { key: "passRate", label: "Pass rate", bar: true, format: asRatio },
     { key: "missedExamCount", label: "Missed exams", format: DF.int },
     { key: "missedExamRate", label: "Missed exam share", bar: true, format: asRatio },
-    { key: "passRateTested", label: "Pass rate among exam takers", bar: true, format: asRatio },
     { key: "delta", label: "Change vs prev. term", format: function (v) { return DF.signedPct(v); } },
     { key: "confidence", label: "Sample" }
   ];
@@ -677,41 +676,37 @@
       }
     }) : null);
 
-    mount("chart-school-tested-pass-rate", list.length ? C.hbars({
+    mount("chart-school-enrollment", list.length ? C.countBars({
       p: p,
-      labels: labels,
-      values: list.map(function (r) { return r.passRateTested === null ? 0 : +(r.passRateTested * 100).toFixed(1); }),
+      labels: list.map(function (r) { return r.school; }),
+      values: list.map(function (r) { return r.n; }),
       colors: colors,
       tooltipFormatter: function (d) {
         var r = list[d.dataIndex];
-        return "<b>" + r.school + "</b><br/>Pass rate among exam takers: " +
-          DF.pct(r.passRateTested, 1) + "<br/>Exam takers: " + DF.int(r.n - r.missedExamCount) +
-          " of " + DF.int(r.n) + " enrollments";
+        return "<b>" + r.school + "</b><br/>Enrollments: " + DF.int(r.n);
       }
     }) : null);
 
     var deltas = list.filter(function (r) { return r.delta !== null; });
-    mount("chart-school-term-change", deltas.length ? C.diverging({
+    mount("chart-school-term-change", deltas.length ? C.beforeAfter({
       p: p,
-      labels: deltas.map(function (r) {
-        return r.school + " · " + r.prevTerm + " → " + r.lastTerm +
-          " (n=" + DF.int(r.prevN) + " → " + DF.int(r.lastN) + ")";
-      }),
-      values: deltas.map(function (r) { return +(r.delta * 100).toFixed(1); }),
-      labelFormatter: function (d) {
-        var r = deltas[d.dataIndex];
+      labels: deltas.map(function (r) { return r.school; }),
+      items: deltas.map(function (r) {
         var low = r.prevN < lowConfidence() || r.lastN < lowConfidence();
-        return DF.signedPct(r.delta) + (low ? " · Low n" : "");
-      },
-      tooltipFormatter: function (d) {
-        var r = deltas[d.dataIndex];
-        var low = r.prevN < lowConfidence() || r.lastN < lowConfidence();
-        return "<b>" + r.school + "</b><br/>" +
-          r.prevTerm + ": " + DF.pct(r.prevPassRate, 1) + " (n=" + DF.int(r.prevN) + ")<br/>" +
-          r.lastTerm + ": " + DF.pct(r.lastPassRate, 1) + " (n=" + DF.int(r.lastN) + ")<br/>" +
-          "Change: " + DF.signedPct(r.delta) +
-          (low ? "<br/><span style=\"color:#a36200\">Low confidence: a compared term has fewer than " + DF.int(lowConfidence()) + " enrollments.</span>" : "");
-      }
+        return {
+          previous: +(r.prevPassRate * 100).toFixed(1),
+          latest: +(r.lastPassRate * 100).toFixed(1),
+          previousLabel: r.prevTerm + " " + DF.pct(r.prevPassRate, 0) + (r.prevN < lowConfidence() ? " · Low n" : ""),
+          latestLabel: r.lastTerm + " " + DF.pct(r.lastPassRate, 0) + (r.lastN < lowConfidence() ? " · Low n" : ""),
+          lowPrevious: r.prevN < lowConfidence(),
+          lowLatest: r.lastN < lowConfidence(),
+          tooltip: "<b>" + r.school + "</b><br/>" +
+            r.prevTerm + ": " + DF.pct(r.prevPassRate, 1) + " (n=" + DF.int(r.prevN) + ")<br/>" +
+            r.lastTerm + ": " + DF.pct(r.lastPassRate, 1) + " (n=" + DF.int(r.lastN) + ")<br/>" +
+            "Change: " + DF.signedPct(r.delta) +
+            (low ? "<br/><span style=\"color:#a36200\">Low confidence: a compared term has fewer than " + DF.int(lowConfidence()) + " enrollments.</span>" : "")
+        };
+      })
     }) : null);
   }
 
