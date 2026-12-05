@@ -924,7 +924,7 @@
       "Run <code>node dashboard/tools/build-data.mjs</code> to regenerate <code>data/data.js</code> from the cleaned CSV. Plain JavaScript, no dependencies and no build step: it only writes the data file the page loads.",
       "For a new term only, re-run that script - or drop the CSV onto this page. Headers are matched automatically and 0-1 grades are rescaled to 0-100 on load.",
       "Only <code>config/dashboard.config.js</code> describes the course dashboard: labels, dimensions, pass mark, exam weight, grade bands, special courses and the low-confidence threshold.",
-      "For another course set, copy the <code>dashboard/</code> folder, swap the config and the data. No component or chart code changes."
+      "For another course set, copy the root <code>index.html</code> and <code>dashboard/</code> folder, then swap the config and data. No component or chart code changes."
     ].forEach(function (step) {
       var li = document.createElement("li");
       li.innerHTML = step;

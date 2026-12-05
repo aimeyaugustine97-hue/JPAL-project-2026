@@ -5,9 +5,9 @@ from pathlib import Path
 import pandas as pd
 
 
-# This script is stored in JPAL-project-2026. The original source CSV is in
+# This script is stored in script/. The original source CSV is in
 # the parent folder and is never changed by this script.
-PROJECT_FOLDER = Path(__file__).resolve().parent
+PROJECT_FOLDER = Path(__file__).resolve().parent.parent
 SOURCE_FILE = (
     PROJECT_FOLDER.parent
     / "PA (Operations) - Performance Data - SchoolA.csv"

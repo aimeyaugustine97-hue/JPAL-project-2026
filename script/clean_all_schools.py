@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 
-PROJECT_FOLDER = Path(__file__).resolve().parent
+PROJECT_FOLDER = Path(__file__).resolve().parent.parent
 SOURCE_FOLDER = PROJECT_FOLDER.parent
 OUTPUT_FOLDER = PROJECT_FOLDER / "data"
 

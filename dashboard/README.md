@@ -1,7 +1,7 @@
 # Partnerships dashboard
 
 A static, no-build dashboard for monitoring partner-school and course
-performance. Plain HTML, CSS and JavaScript: open `index.html` in a browser -
+performance. Plain HTML, CSS and JavaScript: open the root `index.html` in a browser -
 no server, no npm, no build step.
 
 It answers three questions at a glance: how the partnership is doing overall, how
@@ -9,7 +9,7 @@ each school compares with that aggregate, and which courses need attention.
 
 ## Quick start
 
-1. Open `index.html` (double-click or drag into a browser tab).
+1. Open the root `index.html` (double-click or drag into a browser tab).
 2. Filter with the bar at the top: school, course, term, learner type. Every
    tab and chart follows the selection.
 3. Use the tabs: **Overview**, **Schools**, **Courses**, **Learners**,
@@ -24,8 +24,8 @@ C, terms 23T3 to 26Q3, nine courses.
 ## Files
 
 ```
+index.html                        page structure and script order
 dashboard/
-├── index.html                  page structure and script order
 ├── config/dashboard.config.js  the only file describing the dashboard
 ├── data/
 │   ├── data.js                 the dataset (generated - do not edit by hand)
@@ -70,7 +70,7 @@ work.
 
 ## Reuse for another course set
 
-1. Copy the `dashboard/` folder.
+1. Copy the root `index.html` and the `dashboard/` folder.
 2. Edit `config/dashboard.config.js`: title, labels, pass mark, exam weight,
    grade bands, special courses, low-confidence threshold, CSV aliases.
 3. Regenerate `data/data.js` (or drag a CSV onto the page).
