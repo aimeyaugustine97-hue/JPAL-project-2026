@@ -338,40 +338,6 @@ window.CHARTS = (function () {
     return opt;
   }
 
-  /* Horizontal bars for counts such as enrollment volume. */
-  function countBars(o) {
-    var p = o.p;
-    var opt = base(p);
-    opt.grid = { left: 4, right: 42, top: 14, bottom: 4, containLabel: true };
-    opt.tooltip = tip(p, "item");
-    opt.tooltip.formatter = o.tooltipFormatter || function (d) {
-      return "<b>" + d.name + "</b><br/>" + Number(d.value).toLocaleString("en-GB") + " enrollments";
-    };
-    opt.xAxis = axisY(p, { min: 0, formatter: function (v) { return Number(v).toLocaleString("en-GB"); } });
-    opt.yAxis = {
-      type: "category",
-      inverse: true,
-      data: o.labels,
-      axisLine: { lineStyle: { color: p.line } },
-      axisTick: { show: false },
-      axisLabel: { color: p.ink2, fontSize: 11 }
-    };
-    opt.series = [{
-      type: "bar",
-      barMaxWidth: 20,
-      data: o.values,
-      itemStyle: {
-        borderRadius: [0, 4, 4, 0],
-        color: function (params) { return o.colors[params.dataIndex % o.colors.length]; }
-      },
-      label: {
-        show: true, position: "right", color: p.ink2, fontSize: 11,
-        formatter: function (d) { return Number(d.value).toLocaleString("en-GB"); }
-      }
-    }];
-    return opt;
-  }
-
   /* Doughnut chart for a category's share of the current enrollment total. */
   function doughnut(o) {
     var p = o.p;
@@ -587,7 +553,6 @@ window.CHARTS = (function () {
     heatmap: heatmap,
     grouped: grouped,
     hbars: hbars,
-    countBars: countBars,
     doughnut: doughnut,
     beforeAfter: beforeAfter,
     diverging: diverging,

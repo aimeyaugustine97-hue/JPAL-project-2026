@@ -653,6 +653,16 @@
     var labels = list.map(function (r) { return r.school + " (n=" + DF.int(r.n) + ")"; });
     var colors = list.map(function (_, i) { return DF.colorAt(state.theme, i); });
 
+    mount("chart-school-enrollment", list.length ? C.doughnut({
+      p: p,
+      centerText: DF.int(D.metrics(rows).n),
+      centerSubtext: "total enrollments",
+      data: list.map(function (r) {
+        return { name: r.school, fullName: r.school, value: r.n };
+      }),
+      colors: colors
+    }) : null);
+
     mount("chart-school-pass-rate", list.length ? C.hbars({
       p: p,
       labels: labels,
@@ -673,17 +683,6 @@
         var r = list[d.dataIndex];
         return "<b>" + r.school + "</b><br/>Missed proctored exam: " + DF.int(r.missedExamCount) +
           " of " + DF.int(r.n) + " enrollments (" + DF.pct(r.missedExamRate, 1) + ")";
-      }
-    }) : null);
-
-    mount("chart-school-enrollment", list.length ? C.countBars({
-      p: p,
-      labels: list.map(function (r) { return r.school; }),
-      values: list.map(function (r) { return r.n; }),
-      colors: colors,
-      tooltipFormatter: function (d) {
-        var r = list[d.dataIndex];
-        return "<b>" + r.school + "</b><br/>Enrollments: " + DF.int(r.n);
       }
     }) : null);
 
