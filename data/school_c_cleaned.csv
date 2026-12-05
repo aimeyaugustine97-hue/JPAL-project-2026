@@ -1,0 +1,12 @@
+school,student_id,learner_type,course,term,final_grade,proctored_exam_grade,exam_status,grading_scheme,passed,final_grade_pct,proctored_exam_grade_pct
+School C,2,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.657,0.657,Numeric grade,Special grading,True,65.7,65.7
+School C,7,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.59,0.59,Numeric grade,Special grading,True,59.0,59.0
+School C,6,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.426,0.426,Numeric grade,Special grading,False,42.6,42.6
+School C,9,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.43,0.43,Numeric grade,Special grading,False,43.0,43.0
+School C,8,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.531,0.531,Numeric grade,Special grading,True,53.1,53.1
+School C,1,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.523,0.523,Numeric grade,Special grading,True,52.300000000000004,52.300000000000004
+School C,3,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.46,0.46,Numeric grade,Special grading,False,46.0,46.0
+School C,10,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.503,0.503,Numeric grade,Special grading,True,50.3,50.3
+School C,5,,JPAL 102x Designing and Running Randomized Evaluations,26T2,0.0,0.0,Numeric grade,Special grading,False,0.0,0.0
+School C,4,,14.009x Good Economics for Hard Times,26T2,0.808,0.772,Numeric grade,Standard 70/30,True,80.80000000000001,77.2
+School C,8,,14.310x Data Analysis for Social Scientists,26T2,0.663,0.702,Numeric grade,Standard 70/30,True,66.3,70.19999999999999

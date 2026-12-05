@@ -1,0 +1,533 @@
+school,student_id,learner_type,course,term,final_grade,proctored_exam_grade,exam_status,grading_scheme,passed,final_grade_pct,proctored_exam_grade_pct
+School A,238,Civil Servant,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.03,0.0,Numeric grade,Standard 70/30,False,3.0,0.0
+School A,106,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.263,0.0,Numeric grade,Standard 70/30,False,26.3,0.0
+School A,100,Student,14.750x Political Economy and Economic Development,24T2,0.293,0.0,Numeric grade,Standard 70/30,False,29.299999999999997,0.0
+School A,100,Student,14.100x Microeconomics,24T2,0.294,0.0,Numeric grade,Standard 70/30,False,29.4,0.0
+School A,224,Student,14.100x Microeconomics,24T2,0.294,0.0,Numeric grade,Standard 70/30,False,29.4,0.0
+School A,26,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.196,0.0,Numeric grade,Standard 70/30,False,19.6,0.0
+School A,213,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.027,0.012,Numeric grade,Standard 70/30,False,2.7,1.2
+School A,21,Student,14.310x Data Analysis for Social Scientists,25T3,0.291,0.032,Numeric grade,Standard 70/30,False,29.099999999999998,3.2
+School A,67,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.053,0.037,Numeric grade,Standard 70/30,False,5.3,3.6999999999999997
+School A,226,Student,14.310x Data Analysis for Social Scientists,23T3,0.326,0.05,Numeric grade,Standard 70/30,False,32.6,5.0
+School A,40,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.125,0.179,Numeric grade,Standard 70/30,False,12.5,17.9
+School A,167,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.411,0.23,Numeric grade,Standard 70/30,False,41.099999999999994,23.0
+School A,6,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.397,0.237,Numeric grade,Standard 70/30,False,39.7,23.7
+School A,100,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.434,0.242,Numeric grade,Standard 70/30,False,43.4,24.2
+School A,257,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.231,0.243,Numeric grade,Standard 70/30,False,23.1,24.3
+School A,136,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.407,0.245,Numeric grade,Standard 70/30,False,40.699999999999996,24.5
+School A,102,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.466,0.246,Numeric grade,Standard 70/30,False,46.6,24.6
+School A,203,Faculty,14.100x Microeconomics,26T2,0.414,0.247,Numeric grade,Standard 70/30,False,41.4,24.7
+School A,182,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.449,0.251,Numeric grade,Standard 70/30,False,44.9,25.1
+School A,148,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.396,0.258,Numeric grade,Standard 70/30,False,39.6,25.8
+School A,285,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.476,0.26,Numeric grade,Standard 70/30,False,47.599999999999994,26.0
+School A,30,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.436,0.265,Numeric grade,Standard 70/30,False,43.6,26.5
+School A,13,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.375,0.269,Numeric grade,Standard 70/30,False,37.5,26.900000000000002
+School A,46,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.439,0.27,Numeric grade,Standard 70/30,False,43.9,27.0
+School A,24,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.482,0.274,Numeric grade,Standard 70/30,False,48.199999999999996,27.400000000000002
+School A,186,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.317,0.274,Numeric grade,Standard 70/30,False,31.7,27.400000000000002
+School A,23,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.433,0.281,Numeric grade,Standard 70/30,False,43.3,28.1
+School A,136,Civil Servant,14.310x Data Analysis for Social Scientists,24T3,0.428,0.281,Numeric grade,Standard 70/30,False,42.8,28.1
+School A,169,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.505,0.281,Numeric grade,Standard 70/30,True,50.5,28.1
+School A,126,Student,14.100x Microeconomics,24T2,0.444,0.285,Numeric grade,Standard 70/30,False,44.4,28.499999999999996
+School A,140,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.43,0.286,Numeric grade,Standard 70/30,False,43.0,28.599999999999998
+School A,251,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.494,0.289,Numeric grade,Standard 70/30,False,49.4,28.9
+School A,222,Student,14.73x The Challenges of Global Poverty,25T1,0.53,0.294,Numeric grade,Standard 70/30,True,53.0,29.4
+School A,136,Civil Servant,14.100x Microeconomics,24T3,0.454,0.295,Numeric grade,Standard 70/30,False,45.4,29.5
+School A,134,Student,14.750x Political Economy and Economic Development,24T3,0.331,0.296,Numeric grade,Standard 70/30,False,33.1,29.599999999999998
+School A,69,Student,JPAL 102x Designing and Running Randomized Evaluations,25T1,0.472,0.3,Numeric grade,Standard 70/30,False,47.199999999999996,30.0
+School A,41,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.462,0.301,Numeric grade,Standard 70/30,False,46.2,30.099999999999998
+School A,265,Student,14.73x The Challenges of Global Poverty,25T1,0.454,0.302,Numeric grade,Standard 70/30,False,45.4,30.2
+School A,276,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.399,0.303,Numeric grade,Standard 70/30,False,39.900000000000006,30.3
+School A,115,Student,14.310x Data Analysis for Social Scientists,25T1,0.395,0.308,Numeric grade,Standard 70/30,False,39.5,30.8
+School A,189,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.54,0.308,Numeric grade,Standard 70/30,True,54.0,30.8
+School A,147,Student,JPAL 102x Designing and Running Randomized Evaluations,25T1,0.603,0.309,Numeric grade,Standard 70/30,True,60.3,30.9
+School A,195,Student,14.100x Microeconomics,25T2,0.501,0.314,Numeric grade,Standard 70/30,True,50.1,31.4
+School A,208,Student,14.750x Political Economy and Economic Development,26T2,0.481,0.316,Numeric grade,Standard 70/30,False,48.1,31.6
+School A,83,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.466,0.318,Numeric grade,Standard 70/30,False,46.6,31.8
+School A,191,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.42,0.319,Numeric grade,Standard 70/30,False,42.0,31.900000000000002
+School A,195,Student,14.73x The Challenges of Global Poverty,24T3,0.521,0.319,Numeric grade,Standard 70/30,True,52.1,31.900000000000002
+School A,267,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.423,0.321,Numeric grade,Standard 70/30,False,42.3,32.1
+School A,101,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.452,0.321,Numeric grade,Standard 70/30,False,45.2,32.1
+School A,96,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.494,0.322,Numeric grade,Standard 70/30,False,49.4,32.2
+School A,233,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.544,0.323,Numeric grade,Standard 70/30,True,54.400000000000006,32.300000000000004
+School A,219,Student,JPAL 102x Designing and Running Randomized Evaluations,25T1,0.541,0.327,Numeric grade,Standard 70/30,True,54.1,32.7
+School A,272,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.519,0.327,Numeric grade,Standard 70/30,True,51.9,32.7
+School A,210,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.304,0.329,Numeric grade,Standard 70/30,False,30.4,32.9
+School A,195,Student,14.750x Political Economy and Economic Development,25T2,0.551,0.329,Numeric grade,Standard 70/30,True,55.1,32.9
+School A,122,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.478,0.331,Numeric grade,Standard 70/30,False,47.8,33.1
+School A,199,Student,14.310x Data Analysis for Social Scientists,25T1,0.592,0.334,Numeric grade,Standard 70/30,True,59.199999999999996,33.4
+School A,214,Student,14.750x Political Economy and Economic Development,24T2,0.449,0.335,Numeric grade,Standard 70/30,False,44.9,33.5
+School A,181,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.459,0.335,Numeric grade,Standard 70/30,False,45.9,33.5
+School A,214,Student,14.310x Data Analysis for Social Scientists,24T2,0.579,0.336,Numeric grade,Standard 70/30,True,57.9,33.6
+School A,111,Student,JPAL 102x Designing and Running Randomized Evaluations,24T3,0.443,0.337,Numeric grade,Standard 70/30,False,44.3,33.7
+School A,42,Student,14.100x Microeconomics,25T3,0.522,0.338,Numeric grade,Standard 70/30,True,52.2,33.800000000000004
+School A,136,Civil Servant,JPAL 102x Designing and Running Randomized Evaluations,24T3,0.422,0.338,Numeric grade,Standard 70/30,False,42.199999999999996,33.800000000000004
+School A,244,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.519,0.341,Numeric grade,Standard 70/30,True,51.9,34.1
+School A,232,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.491,0.341,Numeric grade,Standard 70/30,False,49.1,34.1
+School A,160,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.451,0.342,Numeric grade,Standard 70/30,False,45.1,34.2
+School A,149,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.288,0.343,Numeric grade,Standard 70/30,False,28.799999999999997,34.300000000000004
+School A,222,Student,14.750x Political Economy and Economic Development,25T2,0.565,0.343,Numeric grade,Standard 70/30,True,56.49999999999999,34.300000000000004
+School A,121,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.457,0.344,Numeric grade,Standard 70/30,False,45.7,34.4
+School A,28,Student,14.003x Microeconomic Theory and Public Policy,25T3,0.499,0.344,Numeric grade,Standard 70/30,False,49.9,34.4
+School A,246,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.241,0.345,Numeric grade,Standard 70/30,False,24.099999999999998,34.5
+School A,66,Civil Servant,14.100x Microeconomics,25T2,0.546,0.346,Numeric grade,Standard 70/30,True,54.6,34.599999999999994
+School A,125,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.536,0.346,Numeric grade,Standard 70/30,True,53.6,34.599999999999994
+School A,206,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.485,0.348,Numeric grade,Standard 70/30,False,48.5,34.8
+School A,223,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.42,0.348,Numeric grade,Standard 70/30,False,42.0,34.8
+School A,137,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.579,0.355,Numeric grade,Standard 70/30,True,57.9,35.5
+School A,123,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.415,0.358,Numeric grade,Standard 70/30,False,41.5,35.8
+School A,158,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.477,0.36,Numeric grade,Standard 70/30,False,47.699999999999996,36.0
+School A,107,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.539,0.365,Numeric grade,Standard 70/30,True,53.900000000000006,36.5
+School A,18,Student,14.73x The Challenges of Global Poverty,24T1,0.516,0.369,Numeric grade,Standard 70/30,True,51.6,36.9
+School A,156,Student,14.750x Political Economy and Economic Development,24T2,0.582,0.369,Numeric grade,Standard 70/30,True,58.199999999999996,36.9
+School A,222,Student,JPAL 102x Designing and Running Randomized Evaluations,25T1,0.547,0.373,Numeric grade,Standard 70/30,True,54.7,37.3
+School A,240,Faculty,14.100x Microeconomics,26T2,0.509,0.375,Numeric grade,Standard 70/30,True,50.9,37.5
+School A,138,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.529,0.377,Numeric grade,Standard 70/30,True,52.900000000000006,37.7
+School A,238,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.364,0.379,Numeric grade,Standard 70/30,False,36.4,37.9
+School A,86,Student,JPAL 102x Designing and Running Randomized Evaluations,23T3,0.542,0.38,Numeric grade,Standard 70/30,True,54.2,38.0
+School A,16,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.467,0.382,Numeric grade,Standard 70/30,False,46.7,38.2
+School A,32,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.568,0.385,Numeric grade,Standard 70/30,True,56.8,38.5
+School A,252,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.624,0.386,Numeric grade,Standard 70/30,True,62.4,38.6
+School A,154,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.597,0.386,Numeric grade,Standard 70/30,True,59.699999999999996,38.6
+School A,11,Student,14.310x Data Analysis for Social Scientists,25T1,0.549,0.386,Numeric grade,Standard 70/30,True,54.900000000000006,38.6
+School A,261,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.508,0.387,Numeric grade,Standard 70/30,True,50.8,38.7
+School A,170,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.272,0.388,Numeric grade,Standard 70/30,False,27.200000000000003,38.800000000000004
+School A,220,Student,14.310x Data Analysis for Social Scientists,24T3,0.528,0.388,Numeric grade,Standard 70/30,True,52.800000000000004,38.800000000000004
+School A,104,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.496,0.392,Numeric grade,Standard 70/30,False,49.6,39.2
+School A,201,Student,14.100x Microeconomics,26T2,0.54,0.395,Numeric grade,Standard 70/30,True,54.0,39.5
+School A,112,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.529,0.397,Numeric grade,Standard 70/30,True,52.900000000000006,39.7
+School A,164,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.55,0.398,Numeric grade,Standard 70/30,True,55.00000000000001,39.800000000000004
+School A,195,Student,JPAL 102x Designing and Running Randomized Evaluations,25T1,0.668,0.398,Numeric grade,Standard 70/30,True,66.8,39.800000000000004
+School A,178,Student,JPAL 102x Designing and Running Randomized Evaluations,26T2,0.614,0.398,Numeric grade,Standard 70/30,True,61.4,39.800000000000004
+School A,141,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.512,0.398,Numeric grade,Standard 70/30,True,51.2,39.800000000000004
+School A,260,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.362,0.4,Numeric grade,Standard 70/30,False,36.199999999999996,40.0
+School A,264,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.57,0.402,Numeric grade,Standard 70/30,True,56.99999999999999,40.2
+School A,202,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.587,0.403,Numeric grade,Standard 70/30,True,58.699999999999996,40.300000000000004
+School A,19,Student,14.73x The Challenges of Global Poverty,26T1,0.57,0.403,Numeric grade,Standard 70/30,True,56.99999999999999,40.300000000000004
+School A,131,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.439,0.403,Numeric grade,Standard 70/30,False,43.9,40.300000000000004
+School A,190,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.622,0.404,Numeric grade,Standard 70/30,True,62.2,40.400000000000006
+School A,44,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.528,0.404,Numeric grade,Standard 70/30,True,52.800000000000004,40.400000000000006
+School A,49,Student,14.003x Microeconomic Theory and Public Policy,25T2,0.526,0.407,Numeric grade,Standard 70/30,True,52.6,40.699999999999996
+School A,124,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.576,0.41,Numeric grade,Standard 70/30,True,57.599999999999994,41.0
+School A,72,Student,14.750x Political Economy and Economic Development,24T3,0.379,0.41,Numeric grade,Standard 70/30,False,37.9,41.0
+School A,90,Student,14.100x Microeconomics,26T1,0.616,0.414,Numeric grade,Standard 70/30,True,61.6,41.4
+School A,85,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.416,0.414,Numeric grade,Standard 70/30,False,41.6,41.4
+School A,28,Student,14.310x Data Analysis for Social Scientists,25T1,0.503,0.417,Numeric grade,Standard 70/30,True,50.3,41.699999999999996
+School A,36,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.511,0.418,Numeric grade,Standard 70/30,True,51.1,41.8
+School A,215,Student,14.750x Political Economy and Economic Development,26T2,0.572,0.419,Numeric grade,Standard 70/30,True,57.199999999999996,41.9
+School A,20,Student,14.310x Data Analysis for Social Scientists,25T2,0.336,0.419,Numeric grade,Standard 70/30,False,33.6,41.9
+School A,75,Student,14.310x Data Analysis for Social Scientists,25T1,0.63,0.42,Numeric grade,Standard 70/30,True,63.0,42.0
+School A,274,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.552,0.422,Numeric grade,Standard 70/30,True,55.2,42.199999999999996
+School A,282,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.532,0.422,Numeric grade,Standard 70/30,True,53.2,42.199999999999996
+School A,265,Student,14.310x Data Analysis for Social Scientists,25T1,0.57,0.423,Numeric grade,Standard 70/30,True,56.99999999999999,42.3
+School A,192,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.65,0.424,Numeric grade,Standard 70/30,True,65.0,42.4
+School A,226,Student,JPAL 102x Designing and Running Randomized Evaluations,24T3,0.514,0.426,Numeric grade,Standard 70/30,True,51.4,42.6
+School A,224,Student,14.100x Microeconomics,24T1,0.433,0.426,Numeric grade,Standard 70/30,False,43.3,42.6
+School A,65,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.527,0.428,Numeric grade,Standard 70/30,True,52.7,42.8
+School A,171,Student,14.100x Microeconomics,25T2,0.514,0.429,Numeric grade,Standard 70/30,True,51.4,42.9
+School A,214,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.672,0.431,Numeric grade,Standard 70/30,True,67.2,43.1
+School A,204,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.542,0.433,Numeric grade,Standard 70/30,True,54.2,43.3
+School A,120,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.481,0.434,Numeric grade,Standard 70/30,False,48.1,43.4
+School A,11,Student,JPAL 102x Designing and Running Randomized Evaluations,26T2,0.6,0.436,Numeric grade,Standard 70/30,True,60.0,43.6
+School A,9,Student,14.750x Political Economy and Economic Development,24T2,0.362,0.437,Numeric grade,Standard 70/30,False,36.199999999999996,43.7
+School A,28,Student,14.100x Microeconomics,25T2,0.608,0.437,Numeric grade,Standard 70/30,True,60.8,43.7
+School A,183,Student,14.73x The Challenges of Global Poverty,25T3,0.526,0.438,Numeric grade,Standard 70/30,True,52.6,43.8
+School A,111,Student,14.73x The Challenges of Global Poverty,26T1,0.551,0.438,Numeric grade,Standard 70/30,True,55.1,43.8
+School A,84,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.581,0.438,Numeric grade,Standard 70/30,True,58.099999999999994,43.8
+School A,51,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.511,0.438,Numeric grade,Standard 70/30,True,51.1,43.8
+School A,193,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.555,0.439,Numeric grade,Standard 70/30,True,55.50000000000001,43.9
+School A,183,Student,14.100x Microeconomics,25T2,0.593,0.445,Numeric grade,Standard 70/30,True,59.3,44.5
+School A,52,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.546,0.445,Numeric grade,Standard 70/30,True,54.6,44.5
+School A,47,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.569,0.447,Numeric grade,Standard 70/30,True,56.89999999999999,44.7
+School A,277,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.496,0.447,Numeric grade,Standard 70/30,False,49.6,44.7
+School A,75,Student,14.73x The Challenges of Global Poverty,25T1,0.555,0.448,Numeric grade,Standard 70/30,True,55.50000000000001,44.800000000000004
+School A,225,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.546,0.449,Numeric grade,Standard 70/30,True,54.6,44.9
+School A,247,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.532,0.449,Numeric grade,Standard 70/30,True,53.2,44.9
+School A,243,Student,14.73x The Challenges of Global Poverty,25T1,0.548,0.45,Numeric grade,Standard 70/30,True,54.800000000000004,45.0
+School A,48,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.496,0.451,Numeric grade,Standard 70/30,False,49.6,45.1
+School A,188,Student,14.73x The Challenges of Global Poverty,25T1,0.532,0.451,Numeric grade,Standard 70/30,True,53.2,45.1
+School A,256,Student,14.310x Data Analysis for Social Scientists,25T1,0.674,0.455,Numeric grade,Standard 70/30,True,67.4,45.5
+School A,192,Student,14.310x Data Analysis for Social Scientists,24T2,0.546,0.455,Numeric grade,Standard 70/30,True,54.6,45.5
+School A,277,Civil Servant,14.310x Data Analysis for Social Scientists,25T1,0.547,0.457,Numeric grade,Standard 70/30,True,54.7,45.7
+School A,115,Student,14.73x The Challenges of Global Poverty,24T3,0.586,0.458,Numeric grade,Standard 70/30,True,58.599999999999994,45.800000000000004
+School A,235,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.524,0.459,Numeric grade,Standard 70/30,True,52.400000000000006,45.9
+School A,218,Student,14.003x Microeconomic Theory and Public Policy,25T2,0.578,0.459,Numeric grade,Standard 70/30,True,57.8,45.9
+School A,237,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.554,0.46,Numeric grade,Standard 70/30,True,55.400000000000006,46.0
+School A,230,Student,14.310x Data Analysis for Social Scientists,23T3,0.564,0.461,Numeric grade,Standard 70/30,True,56.39999999999999,46.1
+School A,127,Student,14.310x Data Analysis for Social Scientists,24T2,0.626,0.461,Numeric grade,Standard 70/30,True,62.6,46.1
+School A,179,Student,14.003x Microeconomic Theory and Public Policy,24T3,0.503,0.461,Numeric grade,Standard 70/30,True,50.3,46.1
+School A,157,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.615,0.462,Numeric grade,Standard 70/30,True,61.5,46.2
+School A,97,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.333,0.464,Numeric grade,Standard 70/30,False,33.300000000000004,46.400000000000006
+School A,73,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.466,0.464,Numeric grade,Standard 70/30,False,46.6,46.400000000000006
+School A,7,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.519,0.465,Numeric grade,Standard 70/30,True,51.9,46.5
+School A,119,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.356,0.466,Numeric grade,Standard 70/30,False,35.6,46.6
+School A,100,Student,14.310x Data Analysis for Social Scientists,24T1,0.683,0.466,Numeric grade,Standard 70/30,True,68.30000000000001,46.6
+School A,218,Student,14.310x Data Analysis for Social Scientists,25T1,0.688,0.467,Numeric grade,Standard 70/30,True,68.8,46.7
+School A,258,Student,14.100x Microeconomics,25T2,0.598,0.468,Numeric grade,Standard 70/30,True,59.8,46.800000000000004
+School A,14,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.564,0.469,Numeric grade,Standard 70/30,True,56.39999999999999,46.9
+School A,280,Student,JPAL 102x Designing and Running Randomized Evaluations,24T3,0.504,0.47,Numeric grade,Standard 70/30,True,50.4,47.0
+School A,192,Student,14.73x The Challenges of Global Poverty,24T1,0.664,0.47,Numeric grade,Standard 70/30,True,66.4,47.0
+School A,129,Student,14.73x The Challenges of Global Poverty,23T3,0.514,0.471,Numeric grade,Standard 70/30,True,51.4,47.099999999999994
+School A,76,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.56,0.471,Numeric grade,Standard 70/30,True,56.00000000000001,47.099999999999994
+School A,165,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.642,0.472,Numeric grade,Standard 70/30,True,64.2,47.199999999999996
+School A,43,Student,14.310x Data Analysis for Social Scientists,26T1,0.706,0.473,Numeric grade,Standard 70/30,True,70.6,47.3
+School A,69,Student,14.009x Good Economics for Hard Times,26T1,0.634,0.474,Numeric grade,Standard 70/30,True,63.4,47.4
+School A,155,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.627,0.475,Numeric grade,Standard 70/30,True,62.7,47.5
+School A,82,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.602,0.475,Numeric grade,Standard 70/30,True,60.199999999999996,47.5
+School A,262,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.539,0.476,Numeric grade,Standard 70/30,True,53.900000000000006,47.599999999999994
+School A,89,Student,14.310x Data Analysis for Social Scientists,26T1,0.583,0.476,Numeric grade,Standard 70/30,True,58.3,47.599999999999994
+School A,162,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.595,0.477,Numeric grade,Standard 70/30,True,59.5,47.699999999999996
+School A,243,Student,14.750x Political Economy and Economic Development,24T3,0.667,0.477,Numeric grade,Standard 70/30,True,66.7,47.699999999999996
+School A,183,Student,14.750x Political Economy and Economic Development,25T2,0.601,0.48,Numeric grade,Standard 70/30,True,60.099999999999994,48.0
+School A,3,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.535,0.481,Numeric grade,Standard 70/30,True,53.5,48.1
+School A,66,Civil Servant,14.310x Data Analysis for Social Scientists,25T1,0.549,0.484,Numeric grade,Standard 70/30,True,54.900000000000006,48.4
+School A,88,Student,14.73x The Challenges of Global Poverty,24T1,0.608,0.487,Numeric grade,Standard 70/30,True,60.8,48.699999999999996
+School A,62,Student,14.73x The Challenges of Global Poverty,25T1,0.538,0.487,Numeric grade,Standard 70/30,True,53.800000000000004,48.699999999999996
+School A,142,Student,14.003x Microeconomic Theory and Public Policy,24T2,0.554,0.487,Numeric grade,Standard 70/30,True,55.400000000000006,48.699999999999996
+School A,132,Student,14.750x Political Economy and Economic Development,26T2,0.64,0.487,Numeric grade,Standard 70/30,True,64.0,48.699999999999996
+School A,222,Student,14.100x Microeconomics,26T1,0.648,0.488,Numeric grade,Standard 70/30,True,64.8,48.8
+School A,172,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.435,0.489,Numeric grade,Standard 70/30,False,43.5,48.9
+School A,249,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.62,0.49,Numeric grade,Standard 70/30,True,62.0,49.0
+School A,92,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.521,0.491,Numeric grade,Standard 70/30,True,52.1,49.1
+School A,10,Student,14.310x Data Analysis for Social Scientists,25T1,0.602,0.492,Numeric grade,Standard 70/30,True,60.199999999999996,49.2
+School A,156,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.609,0.494,Numeric grade,Standard 70/30,True,60.9,49.4
+School A,81,Student,14.310x Data Analysis for Social Scientists,24T3,0.499,0.494,Numeric grade,Standard 70/30,False,49.9,49.4
+School A,61,Student,JPAL 102x Designing and Running Randomized Evaluations,25T1,0.719,0.495,Numeric grade,Standard 70/30,True,71.89999999999999,49.5
+School A,227,Student,14.310x Data Analysis for Social Scientists,25T3,0.627,0.496,Numeric grade,Standard 70/30,True,62.7,49.6
+School A,4,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.58,0.496,Numeric grade,Standard 70/30,True,57.99999999999999,49.6
+School A,177,Student,JPAL 102x Designing and Running Randomized Evaluations,25T1,0.651,0.497,Numeric grade,Standard 70/30,True,65.10000000000001,49.7
+School A,254,Student,14.310x Data Analysis for Social Scientists,26T2,0.573,0.498,Numeric grade,Standard 70/30,True,57.3,49.8
+School A,129,Student,14.310x Data Analysis for Social Scientists,24T1,0.682,0.498,Numeric grade,Standard 70/30,True,68.2,49.8
+School A,150,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.661,0.5,Numeric grade,Standard 70/30,True,66.10000000000001,50.0
+School A,129,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.591,0.501,Numeric grade,Standard 70/30,True,59.099999999999994,50.1
+School A,69,Student,14.003x Microeconomic Theory and Public Policy,25T2,0.588,0.501,Numeric grade,Standard 70/30,True,58.8,50.1
+School A,88,Student,14.750x Political Economy and Economic Development,24T2,0.592,0.502,Numeric grade,Standard 70/30,True,59.199999999999996,50.2
+School A,37,Student,14.310x Data Analysis for Social Scientists,26T1,0.716,0.502,Numeric grade,Standard 70/30,True,71.6,50.2
+School A,15,Student,JPAL 102x Designing and Running Randomized Evaluations,24T3,0.67,0.503,Numeric grade,Standard 70/30,True,67.0,50.3
+School A,279,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.557,0.504,Numeric grade,Standard 70/30,True,55.7,50.4
+School A,194,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.589,0.504,Numeric grade,Standard 70/30,True,58.9,50.4
+School A,98,Student,14.310x Data Analysis for Social Scientists,26T2,0.592,0.505,Numeric grade,Standard 70/30,True,59.199999999999996,50.5
+School A,116,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.707,0.506,Numeric grade,Standard 70/30,True,70.7,50.6
+School A,61,Student,14.73x The Challenges of Global Poverty,25T3,0.699,0.506,Numeric grade,Standard 70/30,True,69.89999999999999,50.6
+School A,2,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.603,0.507,Numeric grade,Standard 70/30,True,60.3,50.7
+School A,113,Faculty,14.310x Data Analysis for Social Scientists,26T2,0.568,0.507,Numeric grade,Standard 70/30,True,56.8,50.7
+School A,161,Student,14.310x Data Analysis for Social Scientists,26T2,0.606,0.509,Numeric grade,Standard 70/30,True,60.6,50.9
+School A,1,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.509,0.51,Numeric grade,Standard 70/30,True,50.9,51.0
+School A,275,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.539,0.512,Numeric grade,Standard 70/30,True,53.900000000000006,51.2
+School A,280,Student,14.310x Data Analysis for Social Scientists,25T1,0.541,0.512,Numeric grade,Standard 70/30,True,54.1,51.2
+School A,11,Student,14.009x Good Economics for Hard Times,26T1,0.647,0.512,Numeric grade,Standard 70/30,True,64.7,51.2
+School A,88,Student,14.100x Microeconomics,24T3,0.596,0.513,Numeric grade,Standard 70/30,True,59.599999999999994,51.300000000000004
+School A,12,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.442,0.513,Numeric grade,Standard 70/30,False,44.2,51.300000000000004
+School A,114,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.62,0.515,Numeric grade,Standard 70/30,True,62.0,51.5
+School A,99,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.61,0.515,Numeric grade,Standard 70/30,True,61.0,51.5
+School A,111,Student,14.100x Microeconomics,26T2,0.63,0.516,Numeric grade,Standard 70/30,True,63.0,51.6
+School A,5,Student,14.100x Microeconomics,26T2,0.656,0.517,Numeric grade,Standard 70/30,True,65.60000000000001,51.7
+School A,271,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.576,0.517,Numeric grade,Standard 70/30,True,57.599999999999994,51.7
+School A,56,Student,14.310x Data Analysis for Social Scientists,26T2,0.705,0.517,Numeric grade,Standard 70/30,True,70.5,51.7
+School A,266,Student,14.310x Data Analysis for Social Scientists,25T2,0.612,0.517,Numeric grade,Standard 70/30,True,61.199999999999996,51.7
+School A,270,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.508,0.518,Numeric grade,Standard 70/30,True,50.8,51.800000000000004
+School A,156,Student,14.73x The Challenges of Global Poverty,23T3,0.571,0.519,Numeric grade,Standard 70/30,True,57.099999999999994,51.9
+School A,256,Student,14.100x Microeconomics,25T2,0.624,0.52,Numeric grade,Standard 70/30,True,62.4,52.0
+School A,241,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.605,0.52,Numeric grade,Standard 70/30,True,60.5,52.0
+School A,103,Student,14.194x Frontiers of Applied Economics,26T2,0.69,0.522,Numeric grade,Standard 70/30,True,69.0,52.2
+School A,219,Student,14.310x Data Analysis for Social Scientists,24T2,0.639,0.522,Numeric grade,Standard 70/30,True,63.9,52.2
+School A,283,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.583,0.524,Numeric grade,Standard 70/30,True,58.3,52.400000000000006
+School A,77,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.595,0.524,Numeric grade,Standard 70/30,True,59.5,52.400000000000006
+School A,17,Student,14.100x Microeconomics,23T3,0.367,0.525,Numeric grade,Standard 70/30,False,36.7,52.5
+School A,147,Student,14.009x Good Economics for Hard Times,25T1,0.675,0.526,Numeric grade,Standard 70/30,True,67.5,52.6
+School A,178,Student,14.100x Microeconomics,26T1,0.654,0.526,Numeric grade,Standard 70/30,True,65.4,52.6
+School A,166,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.633,0.528,Numeric grade,Standard 70/30,True,63.3,52.800000000000004
+School A,129,Student,14.100x Microeconomics,23T3,0.602,0.529,Numeric grade,Standard 70/30,True,60.199999999999996,52.900000000000006
+School A,153,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.587,0.53,Numeric grade,Standard 70/30,True,58.699999999999996,53.0
+School A,11,Student,14.100x Microeconomics,25T2,0.666,0.53,Numeric grade,Standard 70/30,True,66.60000000000001,53.0
+School A,136,Civil Servant,14.003x Microeconomic Theory and Public Policy,24T3,0.491,0.533,Numeric grade,Standard 70/30,False,49.1,53.300000000000004
+School A,214,Student,14.100x Microeconomics,24T1,0.694,0.533,Numeric grade,Standard 70/30,True,69.39999999999999,53.300000000000004
+School A,171,Student,14.740x Foundations of Development Policy,25T2,0.614,0.533,Numeric grade,Standard 70/30,True,61.4,53.300000000000004
+School A,234,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.644,0.534,Numeric grade,Standard 70/30,True,64.4,53.400000000000006
+School A,230,Student,14.750x Political Economy and Economic Development,24T2,0.683,0.534,Numeric grade,Standard 70/30,True,68.30000000000001,53.400000000000006
+School A,185,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.613,0.534,Numeric grade,Standard 70/30,True,61.3,53.400000000000006
+School A,34,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.529,0.535,Numeric grade,Standard 70/30,True,52.900000000000006,53.5
+School A,108,Student,14.740x Foundations of Development Policy,25T2,0.673,0.535,Numeric grade,Standard 70/30,True,67.30000000000001,53.5
+School A,25,Student,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.627,0.537,Numeric grade,Standard 70/30,True,62.7,53.7
+School A,220,Student,JPAL 102x Designing and Running Randomized Evaluations,26T2,0.685,0.537,Numeric grade,Standard 70/30,True,68.5,53.7
+School A,199,Student,14.100x Microeconomics,25T2,0.606,0.538,Numeric grade,Standard 70/30,True,60.6,53.800000000000004
+School A,273,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.62,0.539,Numeric grade,Standard 70/30,True,62.0,53.900000000000006
+School A,268,Student,14.310x Data Analysis for Social Scientists,26T2,0.709,0.539,Numeric grade,Standard 70/30,True,70.89999999999999,53.900000000000006
+School A,18,Student,JPAL 102x Designing and Running Randomized Evaluations,23T3,0.658,0.54,Numeric grade,Standard 70/30,True,65.8,54.0
+School A,10,Student,14.003x Microeconomic Theory and Public Policy,24T3,0.568,0.541,Numeric grade,Standard 70/30,True,56.8,54.1
+School A,133,Student,14.750x Political Economy and Economic Development,24T3,0.711,0.543,Numeric grade,Standard 70/30,True,71.1,54.300000000000004
+School A,53,Student,14.750x Political Economy and Economic Development,26T2,0.716,0.544,Numeric grade,Standard 70/30,True,71.6,54.400000000000006
+School A,43,Student,14.009x Good Economics for Hard Times,26T2,0.723,0.545,Numeric grade,Standard 70/30,True,72.3,54.50000000000001
+School A,128,Student,JPAL 102x Designing and Running Randomized Evaluations,24T3,0.643,0.547,Numeric grade,Standard 70/30,True,64.3,54.7
+School A,195,Student,14.310x Data Analysis for Social Scientists,24T2,0.679,0.547,Numeric grade,Standard 70/30,True,67.9,54.7
+School A,10,Student,JPAL 102x Designing and Running Randomized Evaluations,26T2,0.694,0.547,Numeric grade,Standard 70/30,True,69.39999999999999,54.7
+School A,188,Student,14.100x Microeconomics,24T1,0.612,0.548,Numeric grade,Standard 70/30,True,61.199999999999996,54.800000000000004
+School A,130,Student,14.310x Data Analysis for Social Scientists,25T1,0.658,0.548,Numeric grade,Standard 70/30,True,65.8,54.800000000000004
+School A,61,Student,14.740x Foundations of Development Policy,25T2,0.718,0.552,Numeric grade,Standard 70/30,True,71.8,55.2
+School A,64,Student,14.310x Data Analysis for Social Scientists,26T2,0.682,0.552,Numeric grade,Standard 70/30,True,68.2,55.2
+School A,74,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.599,0.552,Numeric grade,Standard 70/30,True,59.9,55.2
+School A,71,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.591,0.553,Numeric grade,Standard 70/30,True,59.099999999999994,55.300000000000004
+School A,109,Student,14.100x Microeconomics,24T2,0.618,0.553,Numeric grade,Standard 70/30,True,61.8,55.300000000000004
+School A,59,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.683,0.554,Numeric grade,Standard 70/30,True,68.30000000000001,55.400000000000006
+School A,243,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.675,0.554,Numeric grade,Standard 70/30,True,67.5,55.400000000000006
+School A,86,Student,14.750x Political Economy and Economic Development,24T3,0.611,0.556,Numeric grade,Standard 70/30,True,61.1,55.60000000000001
+School A,220,Student,14.100x Microeconomics,26T1,0.669,0.556,Numeric grade,Standard 70/30,True,66.9,55.60000000000001
+School A,31,Student,14.310x Data Analysis for Social Scientists,24T2,0.575,0.556,Numeric grade,Standard 70/30,True,57.49999999999999,55.60000000000001
+School A,139,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.579,0.558,Numeric grade,Standard 70/30,True,57.9,55.800000000000004
+School A,147,Student,14.100x Microeconomics,24T1,0.653,0.559,Numeric grade,Standard 70/30,True,65.3,55.900000000000006
+School A,86,Student,14.310x Data Analysis for Social Scientists,24T2,0.752,0.56,Numeric grade,Standard 70/30,True,75.2,56.00000000000001
+School A,173,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.647,0.561,Numeric grade,Standard 70/30,True,64.7,56.10000000000001
+School A,255,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.65,0.562,Numeric grade,Standard 70/30,True,65.0,56.2
+School A,214,Student,14.73x The Challenges of Global Poverty,23T3,0.631,0.564,Numeric grade,Standard 70/30,True,63.1,56.39999999999999
+School A,284,Student,JPAL 102x Designing and Running Randomized Evaluations,26T2,0.642,0.565,Numeric grade,Standard 70/30,True,64.2,56.49999999999999
+School A,54,Student,JPAL 102x Designing and Running Randomized Evaluations,26T2,0.645,0.565,Numeric grade,Standard 70/30,True,64.5,56.49999999999999
+School A,8,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.601,0.565,Numeric grade,Standard 70/30,True,60.099999999999994,56.49999999999999
+School A,230,Student,14.73x The Challenges of Global Poverty,24T3,0.694,0.565,Numeric grade,Standard 70/30,True,69.39999999999999,56.49999999999999
+School A,239,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.609,0.566,Numeric grade,Standard 70/30,True,60.9,56.599999999999994
+School A,55,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.672,0.567,Numeric grade,Standard 70/30,True,67.2,56.699999999999996
+School A,94,Student,14.310x Data Analysis for Social Scientists,26T1,0.645,0.567,Numeric grade,Standard 70/30,True,64.5,56.699999999999996
+School A,250,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.671,0.567,Numeric grade,Standard 70/30,True,67.10000000000001,56.699999999999996
+School A,248,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.653,0.569,Numeric grade,Standard 70/30,True,65.3,56.89999999999999
+School A,163,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.577,0.571,Numeric grade,Standard 70/30,True,57.699999999999996,57.099999999999994
+School A,22,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.659,0.572,Numeric grade,Standard 70/30,True,65.9,57.199999999999996
+School A,10,Student,14.100x Microeconomics,25T2,0.568,0.572,Numeric grade,Standard 70/30,True,56.8,57.199999999999996
+School A,180,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.621,0.573,Numeric grade,Standard 70/30,True,62.1,57.3
+School A,28,Student,14.009x Good Economics for Hard Times,26T1,0.661,0.574,Numeric grade,Standard 70/30,True,66.10000000000001,57.4
+School A,33,Faculty,14.310x Data Analysis for Social Scientists,26T2,0.665,0.574,Numeric grade,Standard 70/30,True,66.5,57.4
+School A,126,Student,14.310x Data Analysis for Social Scientists,24T1,0.637,0.576,Numeric grade,Standard 70/30,True,63.7,57.599999999999994
+School A,134,Student,14.73x The Challenges of Global Poverty,26T1,0.746,0.577,Numeric grade,Standard 70/30,True,74.6,57.699999999999996
+School A,144,Student,14.100x Microeconomics,26T1,0.662,0.577,Numeric grade,Standard 70/30,True,66.2,57.699999999999996
+School A,243,Student,14.310x Data Analysis for Social Scientists,24T2,0.641,0.579,Numeric grade,Standard 70/30,True,64.1,57.9
+School A,98,Student,14.100x Microeconomics,26T1,0.738,0.58,Numeric grade,Standard 70/30,True,73.8,57.99999999999999
+School A,93,Student,14.73x The Challenges of Global Poverty,25T1,0.726,0.58,Numeric grade,Standard 70/30,True,72.6,57.99999999999999
+School A,221,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.687,0.581,Numeric grade,Standard 70/30,True,68.7,58.099999999999994
+School A,230,Student,14.100x Microeconomics,24T2,0.681,0.581,Numeric grade,Standard 70/30,True,68.10000000000001,58.099999999999994
+School A,175,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.738,0.581,Numeric grade,Standard 70/30,True,73.8,58.099999999999994
+School A,39,Student,14.310x Data Analysis for Social Scientists,25T3,0.627,0.582,Numeric grade,Standard 70/30,True,62.7,58.199999999999996
+School A,88,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.667,0.583,Numeric grade,Standard 70/30,True,66.7,58.3
+School A,111,Student,14.310x Data Analysis for Social Scientists,25T2,0.723,0.583,Numeric grade,Standard 70/30,True,72.3,58.3
+School A,176,Student,JPAL 102x Designing and Running Randomized Evaluations,25T1,0.59,0.585,Numeric grade,Standard 70/30,True,59.0,58.5
+School A,171,Student,14.73x The Challenges of Global Poverty,25T3,0.643,0.586,Numeric grade,Standard 70/30,True,64.3,58.599999999999994
+School A,243,Student,14.100x Microeconomics,24T3,0.657,0.587,Numeric grade,Standard 70/30,True,65.7,58.699999999999996
+School A,208,Student,14.100x Microeconomics,26T1,0.722,0.587,Numeric grade,Standard 70/30,True,72.2,58.699999999999996
+School A,62,Student,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.71,0.589,Numeric grade,Standard 70/30,True,71.0,58.9
+School A,230,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.678,0.589,Numeric grade,Standard 70/30,True,67.80000000000001,58.9
+School A,174,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.76,0.591,Numeric grade,Standard 70/30,True,76.0,59.099999999999994
+School A,68,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.707,0.591,Numeric grade,Standard 70/30,True,70.7,59.099999999999994
+School A,201,Student,14.73x The Challenges of Global Poverty,26T1,0.764,0.593,Numeric grade,Standard 70/30,True,76.4,59.3
+School A,19,Student,14.100x Microeconomics,26T1,0.684,0.595,Numeric grade,Standard 70/30,True,68.4,59.5
+School A,78,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.614,0.595,Numeric grade,Standard 70/30,True,61.4,59.5
+School A,236,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.509,0.596,Numeric grade,Standard 70/30,True,50.9,59.599999999999994
+School A,53,Student,14.310x Data Analysis for Social Scientists,26T1,0.671,0.596,Numeric grade,Standard 70/30,True,67.10000000000001,59.599999999999994
+School A,39,Student,14.750x Political Economy and Economic Development,26T2,0.687,0.599,Numeric grade,Standard 70/30,True,68.7,59.9
+School A,89,Student,JPAL 102x Designing and Running Randomized Evaluations,26T2,0.652,0.599,Numeric grade,Standard 70/30,True,65.2,59.9
+School A,184,Student,14.100x Microeconomics,24T1,0.634,0.6,Numeric grade,Standard 70/30,True,63.4,60.0
+School A,35,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.63,0.601,Numeric grade,Standard 70/30,True,63.0,60.099999999999994
+School A,179,Student,14.310x Data Analysis for Social Scientists,25T1,0.691,0.602,Numeric grade,Standard 70/30,True,69.1,60.199999999999996
+School A,168,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.59,0.603,Numeric grade,Standard 70/30,True,59.0,60.3
+School A,196,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.579,0.604,Numeric grade,Standard 70/30,True,57.9,60.4
+School A,129,Student,14.750x Political Economy and Economic Development,24T2,0.644,0.604,Numeric grade,Standard 70/30,True,64.4,60.4
+School A,263,Student,14.100x Microeconomics,25T3,0.68,0.604,Numeric grade,Standard 70/30,True,68.0,60.4
+School A,109,Student,14.310x Data Analysis for Social Scientists,24T1,0.69,0.604,Numeric grade,Standard 70/30,True,69.0,60.4
+School A,45,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.643,0.608,Numeric grade,Standard 70/30,True,64.3,60.8
+School A,245,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.742,0.609,Numeric grade,Standard 70/30,True,74.2,60.9
+School A,265,Student,14.750x Political Economy and Economic Development,25T2,0.766,0.61,Numeric grade,Standard 70/30,True,76.6,61.0
+School A,145,Student,JPAL 102x Designing and Running Randomized Evaluations,25T1,0.685,0.611,Numeric grade,Standard 70/30,True,68.5,61.1
+School A,43,Student,14.100x Microeconomics,25T3,0.646,0.612,Numeric grade,Standard 70/30,True,64.60000000000001,61.199999999999996
+School A,133,Student,14.100x Microeconomics,23T3,0.674,0.613,Numeric grade,Standard 70/30,True,67.4,61.3
+School A,134,Student,14.100x Microeconomics,26T2,0.43,0.614,Numeric grade,Standard 70/30,False,43.0,61.4
+School A,10,Student,14.009x Good Economics for Hard Times,26T1,0.584,0.614,Numeric grade,Standard 70/30,True,58.4,61.4
+School A,128,Student,14.310x Data Analysis for Social Scientists,24T2,0.678,0.616,Numeric grade,Standard 70/30,True,67.80000000000001,61.6
+School A,86,Student,14.100x Microeconomics,24T1,0.694,0.616,Numeric grade,Standard 70/30,True,69.39999999999999,61.6
+School A,15,Student,14.310x Data Analysis for Social Scientists,25T2,0.701,0.616,Numeric grade,Standard 70/30,True,70.1,61.6
+School A,207,Student,14.100x Microeconomics,26T2,0.679,0.617,Numeric grade,Standard 70/30,True,67.9,61.7
+School A,91,Student,14.100x Microeconomics,24T3,0.668,0.617,Numeric grade,Standard 70/30,True,66.8,61.7
+School A,86,Student,14.73x The Challenges of Global Poverty,24T3,0.71,0.619,Numeric grade,Standard 70/30,True,71.0,61.9
+School A,66,Civil Servant,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.666,0.619,Numeric grade,Standard 70/30,True,66.60000000000001,61.9
+School A,133,Student,14.73x The Challenges of Global Poverty,24T3,0.707,0.622,Numeric grade,Standard 70/30,True,70.7,62.2
+School A,58,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.635,0.625,Numeric grade,Standard 70/30,True,63.5,62.5
+School A,198,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.648,0.626,Numeric grade,Standard 70/30,True,64.8,62.6
+School A,39,Student,14.100x Microeconomics,26T1,0.67,0.628,Numeric grade,Standard 70/30,True,67.0,62.8
+School A,31,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.601,0.634,Numeric grade,Standard 70/30,True,60.099999999999994,63.4
+School A,79,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.622,0.636,Numeric grade,Standard 70/30,True,62.2,63.6
+School A,265,Student,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.696,0.636,Numeric grade,Standard 70/30,True,69.6,63.6
+School A,147,Student,14.003x Microeconomic Theory and Public Policy,24T3,0.714,0.637,Numeric grade,Standard 70/30,True,71.39999999999999,63.7
+School A,156,Student,14.100x Microeconomics,23T3,0.759,0.639,Numeric grade,Standard 70/30,True,75.9,63.9
+School A,192,Student,14.100x Microeconomics,24T2,0.742,0.64,Numeric grade,Standard 70/30,True,74.2,64.0
+School A,171,Student,14.310x Data Analysis for Social Scientists,25T1,0.741,0.641,Numeric grade,Standard 70/30,True,74.1,64.1
+School A,18,Student,14.100x Microeconomics,23T3,0.673,0.643,Numeric grade,Standard 70/30,True,67.30000000000001,64.3
+School A,17,Student,14.73x The Challenges of Global Poverty,23T3,0.452,0.646,Numeric grade,Standard 70/30,False,45.2,64.60000000000001
+School A,197,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.488,0.647,Numeric grade,Standard 70/30,False,48.8,64.7
+School A,62,Student,14.100x Microeconomics,25T2,0.639,0.647,Numeric grade,Standard 70/30,True,63.9,64.7
+School A,132,Student,14.310x Data Analysis for Social Scientists,26T1,0.764,0.648,Numeric grade,Standard 70/30,True,76.4,64.8
+School A,201,Student,14.310x Data Analysis for Social Scientists,25T3,0.67,0.648,Numeric grade,Standard 70/30,True,67.0,64.8
+School A,159,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.691,0.649,Numeric grade,Standard 70/30,True,69.1,64.9
+School A,88,Student,14.310x Data Analysis for Social Scientists,24T2,0.74,0.65,Numeric grade,Standard 70/30,True,74.0,65.0
+School A,152,Student,14.740x Foundations of Development Policy,25T1,0.804,0.651,Numeric grade,Standard 70/30,True,80.4,65.10000000000001
+School A,134,Student,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.706,0.653,Numeric grade,Standard 70/30,True,70.6,65.3
+School A,151,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.657,0.653,Numeric grade,Standard 70/30,True,65.7,65.3
+School A,69,Student,14.310x Data Analysis for Social Scientists,24T3,0.78,0.656,Numeric grade,Standard 70/30,True,78.0,65.60000000000001
+School A,110,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.734,0.656,Numeric grade,Standard 70/30,True,73.4,65.60000000000001
+School A,61,Student,14.100x Microeconomics,25T2,0.741,0.656,Numeric grade,Standard 70/30,True,74.1,65.60000000000001
+School A,205,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.724,0.658,Numeric grade,Standard 70/30,True,72.39999999999999,65.8
+School A,200,Student,14.310x Data Analysis for Social Scientists,25T3,0.628,0.659,Numeric grade,Standard 70/30,True,62.8,65.9
+School A,269,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.647,0.661,Numeric grade,Standard 70/30,True,64.7,66.10000000000001
+School A,103,Student,14.310x Data Analysis for Social Scientists,26T1,0.841,0.664,Numeric grade,Standard 70/30,True,84.1,66.4
+School A,212,Student,14.310x Data Analysis for Social Scientists,24T2,0.585,0.664,Numeric grade,Standard 70/30,True,58.5,66.4
+School A,93,Student,14.310x Data Analysis for Social Scientists,25T2,0.708,0.665,Numeric grade,Standard 70/30,True,70.8,66.5
+School A,103,Student,14.100x Microeconomics,26T1,0.695,0.667,Numeric grade,Standard 70/30,True,69.5,66.7
+School A,192,Student,14.750x Political Economy and Economic Development,23T3,0.655,0.668,Numeric grade,Standard 70/30,True,65.5,66.8
+School A,38,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.721,0.668,Numeric grade,Standard 70/30,True,72.1,66.8
+School A,69,Student,14.100x Microeconomics,25T3,0.728,0.669,Numeric grade,Standard 70/30,True,72.8,66.9
+School A,53,Student,14.100x Microeconomics,25T3,0.712,0.67,Numeric grade,Standard 70/30,True,71.2,67.0
+School A,95,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.674,0.671,Numeric grade,Standard 70/30,True,67.4,67.10000000000001
+School A,117,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.812,0.671,Numeric grade,Standard 70/30,True,81.2,67.10000000000001
+School A,253,Civil Servant,14.73x The Challenges of Global Poverty,24T1,0.734,0.672,Numeric grade,Standard 70/30,True,73.4,67.2
+School A,229,Student,14.310x Data Analysis for Social Scientists,25T2,0.683,0.675,Numeric grade,Standard 70/30,True,68.30000000000001,67.5
+School A,228,Student,14.310x Data Analysis for Social Scientists,25T2,0.819,0.676,Numeric grade,Standard 70/30,True,81.89999999999999,67.60000000000001
+School A,222,Student,14.310x Data Analysis for Social Scientists,24T3,0.791,0.682,Numeric grade,Standard 70/30,True,79.10000000000001,68.2
+School A,25,Student,14.310x Data Analysis for Social Scientists,25T1,0.766,0.684,Numeric grade,Standard 70/30,True,76.6,68.4
+School A,188,Student,JPAL 102x Designing and Running Randomized Evaluations,24T3,0.702,0.684,Numeric grade,Standard 70/30,True,70.19999999999999,68.4
+School A,152,Student,14.73x The Challenges of Global Poverty,24T3,0.748,0.688,Numeric grade,Standard 70/30,True,74.8,68.8
+School A,266,Student,14.003x Microeconomic Theory and Public Policy,25T3,0.821,0.689,Numeric grade,Standard 70/30,True,82.1,68.89999999999999
+School A,217,Student,14.100x Microeconomics,25T3,0.763,0.692,Numeric grade,Standard 70/30,True,76.3,69.19999999999999
+School A,152,Student,JPAL 102x Designing and Running Randomized Evaluations,24T3,0.727,0.693,Numeric grade,Standard 70/30,True,72.7,69.3
+School A,57,Student,14.100x Microeconomics,24T3,0.662,0.695,Numeric grade,Standard 70/30,True,66.2,69.5
+School A,87,Student,14.100x Microeconomics,26T2,0.74,0.695,Numeric grade,Standard 70/30,True,74.0,69.5
+School A,66,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.701,0.699,Numeric grade,Standard 70/30,True,70.1,69.89999999999999
+School A,91,Student,14.310x Data Analysis for Social Scientists,23T3,0.789,0.701,Numeric grade,Standard 70/30,True,78.9,70.1
+School A,91,Student,JPAL 102x Designing and Running Randomized Evaluations,24T1,0.803,0.702,Numeric grade,Standard 70/30,True,80.30000000000001,70.19999999999999
+School A,147,Student,14.310x Data Analysis for Social Scientists,24T2,0.793,0.705,Numeric grade,Standard 70/30,True,79.3,70.5
+School A,242,Civil Servant,14.73x The Challenges of Global Poverty,25T3,0.758,0.705,Numeric grade,Standard 70/30,True,75.8,70.5
+School A,183,Student,14.310x Data Analysis for Social Scientists,25T1,0.734,0.705,Numeric grade,Standard 70/30,True,73.4,70.5
+School A,187,Student,14.310x Data Analysis for Social Scientists,26T2,0.713,0.708,Numeric grade,Standard 70/30,True,71.3,70.8
+School A,179,Student,14.100x Microeconomics,25T3,0.496,0.708,Numeric grade,Standard 70/30,False,49.6,70.8
+School A,265,Student,14.100x Microeconomics,25T2,0.881,0.71,Numeric grade,Standard 70/30,True,88.1,71.0
+School A,62,Student,14.750x Political Economy and Economic Development,26T2,0.771,0.71,Numeric grade,Standard 70/30,True,77.10000000000001,71.0
+School A,278,Student,14.310x Data Analysis for Social Scientists,25T3,0.838,0.713,Numeric grade,Standard 70/30,True,83.8,71.3
+School A,60,Student,14.310x Data Analysis for Social Scientists,25T1,0.776,0.715,Numeric grade,Standard 70/30,True,77.60000000000001,71.5
+School A,70,Student,14.310x Data Analysis for Social Scientists,26T1,0.788,0.717,Numeric grade,Standard 70/30,True,78.8,71.7
+School A,54,Student,14.310x Data Analysis for Social Scientists,26T1,0.803,0.718,Numeric grade,Standard 70/30,True,80.30000000000001,71.8
+School A,61,Student,14.310x Data Analysis for Social Scientists,25T1,0.826,0.718,Numeric grade,Standard 70/30,True,82.6,71.8
+School A,22,Student,14.310x Data Analysis for Social Scientists,23T3,0.722,0.719,Numeric grade,Standard 70/30,True,72.2,71.89999999999999
+School A,135,Student,14.310x Data Analysis for Social Scientists,26T2,0.799,0.727,Numeric grade,Standard 70/30,True,79.9,72.7
+School A,130,Student,14.009x Good Economics for Hard Times,25T2,0.778,0.728,Numeric grade,Standard 70/30,True,77.8,72.8
+School A,134,Student,14.310x Data Analysis for Social Scientists,25T1,0.806,0.73,Numeric grade,Standard 70/30,True,80.60000000000001,73.0
+School A,188,Student,14.750x Political Economy and Economic Development,24T2,0.767,0.73,Numeric grade,Standard 70/30,True,76.7,73.0
+School A,93,Student,14.100x Microeconomics,25T3,0.856,0.73,Numeric grade,Standard 70/30,True,85.6,73.0
+School A,216,Student,14.310x Data Analysis for Social Scientists,24T3,0.771,0.742,Numeric grade,Standard 70/30,True,77.10000000000001,74.2
+School A,178,Student,14.310x Data Analysis for Social Scientists,25T3,0.791,0.745,Numeric grade,Standard 70/30,True,79.10000000000001,74.5
+School A,54,Student,14.100x Microeconomics,25T3,0.824,0.745,Numeric grade,Standard 70/30,True,82.39999999999999,74.5
+School A,75,Student,14.100x Microeconomics,25T2,0.773,0.745,Numeric grade,Standard 70/30,True,77.3,74.5
+School A,143,Student,14.100x Microeconomics,24T2,0.806,0.746,Numeric grade,Standard 70/30,True,80.60000000000001,74.6
+School A,133,Student,JPAL 102x Designing and Running Randomized Evaluations,23T3,0.74,0.747,Numeric grade,Standard 70/30,True,74.0,74.7
+School A,9,Student,14.310x Data Analysis for Social Scientists,25T1,0.698,0.75,Numeric grade,Standard 70/30,True,69.8,75.0
+School A,211,Student,14.310x Data Analysis for Social Scientists,26T2,0.829,0.75,Numeric grade,Standard 70/30,True,82.89999999999999,75.0
+School A,108,Student,14.310x Data Analysis for Social Scientists,25T1,0.793,0.751,Numeric grade,Standard 70/30,True,79.3,75.1
+School A,217,Student,14.310x Data Analysis for Social Scientists,26T2,0.86,0.752,Numeric grade,Standard 70/30,True,86.0,75.2
+School A,207,Student,14.310x Data Analysis for Social Scientists,26T1,0.831,0.757,Numeric grade,Standard 70/30,True,83.1,75.7
+School A,108,Student,14.100x Microeconomics,25T2,0.76,0.759,Numeric grade,Standard 70/30,True,76.0,75.9
+School A,231,Civil Servant,14.73x The Challenges of Global Poverty,26T1,0.835,0.766,Numeric grade,Standard 70/30,True,83.5,76.6
+School A,209,Civil Servant,14.73x The Challenges of Global Poverty,25T1,0.839,0.766,Numeric grade,Standard 70/30,True,83.89999999999999,76.6
+School A,281,Student,14.310x Data Analysis for Social Scientists,26T2,0.773,0.769,Numeric grade,Standard 70/30,True,77.3,76.9
+School A,22,Student,14.750x Political Economy and Economic Development,23T3,0.829,0.774,Numeric grade,Standard 70/30,True,82.89999999999999,77.4
+School A,188,Student,14.310x Data Analysis for Social Scientists,24T2,0.877,0.775,Numeric grade,Standard 70/30,True,87.7,77.5
+School A,19,Student,14.310x Data Analysis for Social Scientists,25T2,0.763,0.776,Numeric grade,Standard 70/30,True,76.3,77.60000000000001
+School A,22,Student,14.100x Microeconomics,23T3,0.783,0.777,Numeric grade,Standard 70/30,True,78.3,77.7
+School A,152,Student,14.310x Data Analysis for Social Scientists,24T1,0.718,0.777,Numeric grade,Standard 70/30,True,71.8,77.7
+School A,152,Student,14.100x Microeconomics,24T2,0.747,0.784,Numeric grade,Standard 70/30,True,74.7,78.4
+School A,91,Student,14.750x Political Economy and Economic Development,24T2,0.732,0.785,Numeric grade,Standard 70/30,True,73.2,78.5
+School A,215,Student,14.100x Microeconomics,26T1,0.847,0.793,Numeric grade,Standard 70/30,True,84.7,79.3
+School A,62,Student,14.310x Data Analysis for Social Scientists,24T3,0.741,0.793,Numeric grade,Standard 70/30,True,74.1,79.3
+School A,142,Student,14.310x Data Analysis for Social Scientists,24T2,0.832,0.797,Numeric grade,Standard 70/30,True,83.2,79.7
+School A,9,Student,JPAL 102x Designing and Running Randomized Evaluations,24T3,0.852,0.802,Numeric grade,Standard 70/30,True,85.2,80.2
+School A,27,Student,JPAL 102x Designing and Running Randomized Evaluations,24T3,0.781,0.804,Numeric grade,Standard 70/30,True,78.10000000000001,80.4
+School A,57,Student,14.310x Data Analysis for Social Scientists,25T2,0.811,0.812,Numeric grade,Standard 70/30,True,81.10000000000001,81.2
+School A,50,Student,14.310x Data Analysis for Social Scientists,25T3,0.858,0.814,Numeric grade,Standard 70/30,True,85.8,81.39999999999999
+School A,91,Student,14.73x The Challenges of Global Poverty,24T1,0.799,0.817,Numeric grade,Standard 70/30,True,79.9,81.69999999999999
+School A,215,Student,14.310x Data Analysis for Social Scientists,25T3,0.75,0.822,Numeric grade,Standard 70/30,True,75.0,82.19999999999999
+School A,284,Student,14.310x Data Analysis for Social Scientists,26T1,0.825,0.828,Numeric grade,Standard 70/30,True,82.5,82.8
+School A,89,Student,14.100x Microeconomics,25T3,0.78,0.842,Numeric grade,Standard 70/30,True,78.0,84.2
+School A,80,Student,14.310x Data Analysis for Social Scientists,25T2,0.854,0.843,Numeric grade,Standard 70/30,True,85.39999999999999,84.3
+School A,22,Student,14.740x Foundations of Development Policy,24T2,0.934,0.852,Numeric grade,Standard 70/30,True,93.4,85.2
+School A,133,Student,14.310x Data Analysis for Social Scientists,24T1,0.871,0.861,Numeric grade,Standard 70/30,True,87.1,86.1
+School A,143,Student,14.310x Data Analysis for Social Scientists,24T3,0.889,0.861,Numeric grade,Standard 70/30,True,88.9,86.1
+School A,208,Student,14.310x Data Analysis for Social Scientists,25T3,0.872,0.861,Numeric grade,Standard 70/30,True,87.2,86.1
+School A,105,Student,14.310x Data Analysis for Social Scientists,25T3,0.845,0.864,Numeric grade,Standard 70/30,True,84.5,86.4
+School A,105,Student,14.100x Microeconomics,26T2,0.889,0.883,Numeric grade,Standard 70/30,True,88.9,88.3
+School A,87,Student,14.310x Data Analysis for Social Scientists,26T2,0.931,0.886,Numeric grade,Standard 70/30,True,93.10000000000001,88.6
+School A,284,Student,14.100x Microeconomics,25T3,0.826,0.887,Numeric grade,Standard 70/30,True,82.6,88.7
+School A,29,Student,14.100x Microeconomics,26T2,0.94,0.894,Numeric grade,Standard 70/30,True,94.0,89.4
+School A,132,Student,14.100x Microeconomics,25T3,0.95,0.898,Numeric grade,Standard 70/30,True,95.0,89.8
+School A,50,Student,14.100x Microeconomics,26T2,0.847,0.903,Numeric grade,Standard 70/30,True,84.7,90.3
+School A,281,Student,14.100x Microeconomics,26T1,0.962,0.916,Numeric grade,Standard 70/30,True,96.2,91.60000000000001
+School A,156,Student,14.310x Data Analysis for Social Scientists,24T1,0.95,0.919,Numeric grade,Standard 70/30,True,95.0,91.9
+School A,29,Student,14.310x Data Analysis for Social Scientists,26T1,0.934,0.988,Numeric grade,Standard 70/30,True,93.4,98.8
+School A,63,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.0,,Not attempted,Standard 70/30,False,0.0,
+School A,118,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.144,,Not attempted,Standard 70/30,False,14.399999999999999,
+School A,146,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.185,,Not attempted,Standard 70/30,False,18.5,
+School A,259,Civil Servant,14.73x The Challenges of Global Poverty,24T3,0.045,,Not attempted,Standard 70/30,False,4.5,
+School B,21,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.0,0.0,Numeric grade,Standard 70/30,False,0.0,0.0
+School B,11,Master's,14.100x Microeconomics,26Q1,0.0,0.0,Numeric grade,Standard 70/30,False,0.0,0.0
+School B,4,Executive Education,14.100x Microeconomics,26Q1,0.064,0.0,Numeric grade,Standard 70/30,False,6.4,0.0
+School B,17,Master's,14.100x Microeconomics,26Q1,0.0,0.0,Numeric grade,Standard 70/30,False,0.0,0.0
+School B,14,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.014,0.019,Numeric grade,Standard 70/30,False,1.4000000000000001,1.9
+School B,1,Master's,14.740x Foundations of Development Policy,26Q2,0.059,0.034,Numeric grade,Standard 70/30,False,5.8999999999999995,3.4000000000000004
+School B,19,Master's,14.100x Microeconomics,26Q1,0.026,0.037,Numeric grade,Standard 70/30,False,2.6,3.6999999999999997
+School B,7,Executive Education,14.100x Microeconomics,26Q1,0.047,0.043,Numeric grade,Standard 70/30,False,4.7,4.3
+School B,22,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.035,0.05,Numeric grade,Standard 70/30,False,3.5000000000000004,5.0
+School B,22,Master's,14.100x Microeconomics,26Q1,0.064,0.051,Numeric grade,Standard 70/30,False,6.4,5.1
+School B,24,Executive Education,14.73x The Challenges of Global Poverty,26Q3,0.041,0.058,Numeric grade,Standard 70/30,False,4.1000000000000005,5.800000000000001
+School B,1,Master's,14.100x Microeconomics,26Q1,0.444,0.351,Numeric grade,Standard 70/30,False,44.4,35.099999999999994
+School B,6,Master's,14.100x Microeconomics,26Q1,0.53,0.453,Numeric grade,Standard 70/30,True,53.0,45.300000000000004
+School B,7,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.598,0.457,Numeric grade,Standard 70/30,True,59.8,45.7
+School B,3,Master's,14.740x Foundations of Development Policy,26Q2,0.61,0.483,Numeric grade,Standard 70/30,True,61.0,48.3
+School B,10,Master's,14.100x Microeconomics,26Q1,0.633,0.552,Numeric grade,Standard 70/30,True,63.3,55.2
+School B,10,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.655,0.556,Numeric grade,Standard 70/30,True,65.5,55.60000000000001
+School B,10,Master's,14.740x Foundations of Development Policy,26Q2,0.609,0.591,Numeric grade,Standard 70/30,True,60.9,59.099999999999994
+School B,15,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.635,0.615,Numeric grade,Standard 70/30,True,63.5,61.5
+School B,2,Master's,14.100x Microeconomics,26Q1,0.756,0.634,Numeric grade,Standard 70/30,True,75.6,63.4
+School B,9,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.663,0.639,Numeric grade,Standard 70/30,True,66.3,63.9
+School B,13,Master's,14.100x Microeconomics,26Q1,0.737,0.663,Numeric grade,Standard 70/30,True,73.7,66.3
+School B,9,Master's,14.740x Foundations of Development Policy,26Q2,0.732,0.668,Numeric grade,Standard 70/30,True,73.2,66.8
+School B,10,Master's,14.73x The Challenges of Global Poverty,26Q3,0.767,0.683,Numeric grade,Standard 70/30,True,76.7,68.30000000000001
+School B,13,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.789,0.685,Numeric grade,Standard 70/30,True,78.9,68.5
+School B,20,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.742,0.697,Numeric grade,Standard 70/30,True,74.2,69.69999999999999
+School B,2,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.806,0.738,Numeric grade,Standard 70/30,True,80.60000000000001,73.8
+School B,9,Master's,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.776,0.742,Numeric grade,Standard 70/30,True,77.60000000000001,74.2
+School B,12,Master's,14.100x Microeconomics,26Q1,0.771,0.746,Numeric grade,Standard 70/30,True,77.10000000000001,74.6
+School B,8,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.768,0.753,Numeric grade,Standard 70/30,True,76.8,75.3
+School B,14,Master's,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.683,0.76,Numeric grade,Standard 70/30,True,68.30000000000001,76.0
+School B,25,Master's,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.776,0.764,Numeric grade,Standard 70/30,True,77.60000000000001,76.4
+School B,2,Master's,14.73x The Challenges of Global Poverty,26Q3,0.828,0.767,Numeric grade,Standard 70/30,True,82.8,76.7
+School B,5,PhD,14.73x The Challenges of Global Poverty,26Q3,0.887,0.768,Numeric grade,Standard 70/30,True,88.7,76.8
+School B,23,Master's,14.73x The Challenges of Global Poverty,26Q3,0.855,0.77,Numeric grade,Standard 70/30,True,85.5,77.0
+School B,12,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.85,0.773,Numeric grade,Standard 70/30,True,85.0,77.3
+School B,18,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.839,0.775,Numeric grade,Standard 70/30,True,83.89999999999999,77.5
+School B,14,Master's,14.100x Microeconomics,26Q1,0.878,0.794,Numeric grade,Standard 70/30,True,87.8,79.4
+School B,13,Master's,14.740x Foundations of Development Policy,26Q2,0.748,0.797,Numeric grade,Standard 70/30,True,74.8,79.7
+School B,8,Master's,14.100x Microeconomics,26Q1,0.837,0.808,Numeric grade,Standard 70/30,True,83.7,80.80000000000001
+School B,9,Master's,14.100x Microeconomics,26Q1,0.831,0.809,Numeric grade,Standard 70/30,True,83.1,80.9
+School B,16,Master's,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.906,0.841,Numeric grade,Standard 70/30,True,90.60000000000001,84.1
+School B,12,Master's,14.73x The Challenges of Global Poverty,26Q3,0.858,0.858,Numeric grade,Standard 70/30,True,85.8,85.8
+School B,9,Master's,14.73x The Challenges of Global Poverty,26Q3,0.883,0.859,Numeric grade,Standard 70/30,True,88.3,85.9
+School B,16,Master's,14.73x The Challenges of Global Poverty,26Q3,0.996,0.866,Numeric grade,Standard 70/30,True,99.6,86.6
+School B,16,Master's,14.740x Foundations of Development Policy,26Q2,0.884,0.878,Numeric grade,Standard 70/30,True,88.4,87.8
+School B,6,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.777,0.906,Numeric grade,Standard 70/30,True,77.7,90.60000000000001
+School B,16,Master's,14.100x Microeconomics,26Q1,0.92,0.946,Numeric grade,Standard 70/30,True,92.0,94.6
+School B,8,Master's,14.73x The Challenges of Global Poverty,26Q3,0.997,0.946,Numeric grade,Standard 70/30,True,99.7,94.6
+School B,16,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.968,0.948,Numeric grade,Standard 70/30,True,96.8,94.8
+School B,13,Master's,14.73x The Challenges of Global Poverty,26Q3,0.894,0.963,Numeric grade,Standard 70/30,True,89.4,96.3
+School B,23,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.92,0.977,Numeric grade,Standard 70/30,True,92.0,97.7
+School B,23,Master's,14.100x Microeconomics,26Q1,0.911,0.989,Numeric grade,Standard 70/30,True,91.10000000000001,98.9
+School C,2,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.657,0.657,Numeric grade,Special grading,True,65.7,65.7
+School C,7,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.59,0.59,Numeric grade,Special grading,True,59.0,59.0
+School C,6,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.426,0.426,Numeric grade,Special grading,False,42.6,42.6
+School C,9,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.43,0.43,Numeric grade,Special grading,False,43.0,43.0
+School C,8,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.531,0.531,Numeric grade,Special grading,True,53.1,53.1
+School C,1,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.523,0.523,Numeric grade,Special grading,True,52.300000000000004,52.300000000000004
+School C,3,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.46,0.46,Numeric grade,Special grading,False,46.0,46.0
+School C,10,,JPAL 102x Designing and Running Randomized Evaluations,25T3,0.503,0.503,Numeric grade,Special grading,True,50.3,50.3
+School C,5,,JPAL 102x Designing and Running Randomized Evaluations,26T2,0.0,0.0,Numeric grade,Special grading,False,0.0,0.0
+School C,4,,14.009x Good Economics for Hard Times,26T2,0.808,0.772,Numeric grade,Standard 70/30,True,80.80000000000001,77.2
+School C,8,,14.310x Data Analysis for Social Scientists,26T2,0.663,0.702,Numeric grade,Standard 70/30,True,66.3,70.19999999999999

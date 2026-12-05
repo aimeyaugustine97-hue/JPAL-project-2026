@@ -1,0 +1,54 @@
+school,student_id,learner_type,course,term,final_grade,proctored_exam_grade,exam_status,grading_scheme,passed,final_grade_pct,proctored_exam_grade_pct
+School B,21,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.0,0.0,Numeric grade,Standard 70/30,False,0.0,0.0
+School B,11,Master's,14.100x Microeconomics,26Q1,0.0,0.0,Numeric grade,Standard 70/30,False,0.0,0.0
+School B,4,Executive Education,14.100x Microeconomics,26Q1,0.064,0.0,Numeric grade,Standard 70/30,False,6.4,0.0
+School B,17,Master's,14.100x Microeconomics,26Q1,0.0,0.0,Numeric grade,Standard 70/30,False,0.0,0.0
+School B,14,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.014,0.019,Numeric grade,Standard 70/30,False,1.4000000000000001,1.9
+School B,1,Master's,14.740x Foundations of Development Policy,26Q2,0.059,0.034,Numeric grade,Standard 70/30,False,5.8999999999999995,3.4000000000000004
+School B,19,Master's,14.100x Microeconomics,26Q1,0.026,0.037,Numeric grade,Standard 70/30,False,2.6,3.6999999999999997
+School B,7,Executive Education,14.100x Microeconomics,26Q1,0.047,0.043,Numeric grade,Standard 70/30,False,4.7,4.3
+School B,22,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.035,0.05,Numeric grade,Standard 70/30,False,3.5000000000000004,5.0
+School B,22,Master's,14.100x Microeconomics,26Q1,0.064,0.051,Numeric grade,Standard 70/30,False,6.4,5.1
+School B,24,Executive Education,14.73x The Challenges of Global Poverty,26Q3,0.041,0.058,Numeric grade,Standard 70/30,False,4.1000000000000005,5.800000000000001
+School B,1,Master's,14.100x Microeconomics,26Q1,0.444,0.351,Numeric grade,Standard 70/30,False,44.4,35.099999999999994
+School B,6,Master's,14.100x Microeconomics,26Q1,0.53,0.453,Numeric grade,Standard 70/30,True,53.0,45.300000000000004
+School B,7,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.598,0.457,Numeric grade,Standard 70/30,True,59.8,45.7
+School B,3,Master's,14.740x Foundations of Development Policy,26Q2,0.61,0.483,Numeric grade,Standard 70/30,True,61.0,48.3
+School B,10,Master's,14.100x Microeconomics,26Q1,0.633,0.552,Numeric grade,Standard 70/30,True,63.3,55.2
+School B,10,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.655,0.556,Numeric grade,Standard 70/30,True,65.5,55.60000000000001
+School B,10,Master's,14.740x Foundations of Development Policy,26Q2,0.609,0.591,Numeric grade,Standard 70/30,True,60.9,59.099999999999994
+School B,15,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.635,0.615,Numeric grade,Standard 70/30,True,63.5,61.5
+School B,2,Master's,14.100x Microeconomics,26Q1,0.756,0.634,Numeric grade,Standard 70/30,True,75.6,63.4
+School B,9,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.663,0.639,Numeric grade,Standard 70/30,True,66.3,63.9
+School B,13,Master's,14.100x Microeconomics,26Q1,0.737,0.663,Numeric grade,Standard 70/30,True,73.7,66.3
+School B,9,Master's,14.740x Foundations of Development Policy,26Q2,0.732,0.668,Numeric grade,Standard 70/30,True,73.2,66.8
+School B,10,Master's,14.73x The Challenges of Global Poverty,26Q3,0.767,0.683,Numeric grade,Standard 70/30,True,76.7,68.30000000000001
+School B,13,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.789,0.685,Numeric grade,Standard 70/30,True,78.9,68.5
+School B,20,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.742,0.697,Numeric grade,Standard 70/30,True,74.2,69.69999999999999
+School B,2,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.806,0.738,Numeric grade,Standard 70/30,True,80.60000000000001,73.8
+School B,9,Master's,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.776,0.742,Numeric grade,Standard 70/30,True,77.60000000000001,74.2
+School B,12,Master's,14.100x Microeconomics,26Q1,0.771,0.746,Numeric grade,Standard 70/30,True,77.10000000000001,74.6
+School B,8,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.768,0.753,Numeric grade,Standard 70/30,True,76.8,75.3
+School B,14,Master's,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.683,0.76,Numeric grade,Standard 70/30,True,68.30000000000001,76.0
+School B,25,Master's,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.776,0.764,Numeric grade,Standard 70/30,True,77.60000000000001,76.4
+School B,2,Master's,14.73x The Challenges of Global Poverty,26Q3,0.828,0.767,Numeric grade,Standard 70/30,True,82.8,76.7
+School B,5,PhD,14.73x The Challenges of Global Poverty,26Q3,0.887,0.768,Numeric grade,Standard 70/30,True,88.7,76.8
+School B,23,Master's,14.73x The Challenges of Global Poverty,26Q3,0.855,0.77,Numeric grade,Standard 70/30,True,85.5,77.0
+School B,12,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.85,0.773,Numeric grade,Standard 70/30,True,85.0,77.3
+School B,18,Executive Education,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.839,0.775,Numeric grade,Standard 70/30,True,83.89999999999999,77.5
+School B,14,Master's,14.100x Microeconomics,26Q1,0.878,0.794,Numeric grade,Standard 70/30,True,87.8,79.4
+School B,13,Master's,14.740x Foundations of Development Policy,26Q2,0.748,0.797,Numeric grade,Standard 70/30,True,74.8,79.7
+School B,8,Master's,14.100x Microeconomics,26Q1,0.837,0.808,Numeric grade,Standard 70/30,True,83.7,80.80000000000001
+School B,9,Master's,14.100x Microeconomics,26Q1,0.831,0.809,Numeric grade,Standard 70/30,True,83.1,80.9
+School B,16,Master's,JPAL 102x Designing and Running Randomized Evaluations,25Q4,0.906,0.841,Numeric grade,Standard 70/30,True,90.60000000000001,84.1
+School B,12,Master's,14.73x The Challenges of Global Poverty,26Q3,0.858,0.858,Numeric grade,Standard 70/30,True,85.8,85.8
+School B,9,Master's,14.73x The Challenges of Global Poverty,26Q3,0.883,0.859,Numeric grade,Standard 70/30,True,88.3,85.9
+School B,16,Master's,14.73x The Challenges of Global Poverty,26Q3,0.996,0.866,Numeric grade,Standard 70/30,True,99.6,86.6
+School B,16,Master's,14.740x Foundations of Development Policy,26Q2,0.884,0.878,Numeric grade,Standard 70/30,True,88.4,87.8
+School B,6,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.777,0.906,Numeric grade,Standard 70/30,True,77.7,90.60000000000001
+School B,16,Master's,14.100x Microeconomics,26Q1,0.92,0.946,Numeric grade,Standard 70/30,True,92.0,94.6
+School B,8,Master's,14.73x The Challenges of Global Poverty,26Q3,0.997,0.946,Numeric grade,Standard 70/30,True,99.7,94.6
+School B,16,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.968,0.948,Numeric grade,Standard 70/30,True,96.8,94.8
+School B,13,Master's,14.73x The Challenges of Global Poverty,26Q3,0.894,0.963,Numeric grade,Standard 70/30,True,89.4,96.3
+School B,23,Master's,14.310x Data Analysis for Social Scientists,26Q2,0.92,0.977,Numeric grade,Standard 70/30,True,92.0,97.7
+School B,23,Master's,14.100x Microeconomics,26Q1,0.911,0.989,Numeric grade,Standard 70/30,True,91.10000000000001,98.9
