@@ -853,6 +853,7 @@
       ["Exam present", "Share of enrollments carrying a proctored exam grade. With a " + (exW * 100) + "% exam weight this is the operational lever behind pass rates, and low take-up is worth checking before reading a pass rate."],
       ["Pass rate of those tested", "Passes divided by enrollments that have a proctored exam grade - the academic signal, isolated from take-up."],
       ["Average final and exam grade", "Arithmetic mean over enrollments where the value is present. Missing values are excluded from the mean, never treated as zero."],
+      ["Learner type not reported", "The source data did not supply a learner-type value. These enrollments remain included in totals and charts; the dashboard does not infer another category."],
       ["Grade bands", (CFG.bands || []).map(function (b) { return b.label; }).join(" / ") + "."],
       ["Implied online score", "Reconstructed as (final - " + exW + " x exam) / " + onlineW + ". A value outside 0-100 signals a row that does not follow the stated weighting; those rows are counted rather than corrected."],
       ["Special grading", "Any row whose grading scheme contains \"special\" - or whose course is listed in the configuration as special - is reported separately and excluded from the exam-against-final scatter, because the weight boundaries do not apply to it."],

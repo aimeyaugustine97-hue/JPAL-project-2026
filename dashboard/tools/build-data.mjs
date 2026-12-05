@@ -137,7 +137,7 @@ function main() {
       school,
       student_id: studentId,
       /* School C does not report a learner type. Keep it blank so the dashboard
-         can label it "Unspecified" instead of inventing a category. */
+         can label it "Not reported" instead of inventing a category. */
       learner_type: text(record.learner_type),
       course,
       term,

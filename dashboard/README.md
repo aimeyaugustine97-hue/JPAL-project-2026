@@ -112,7 +112,8 @@ School B has 53, so both carry low-confidence labels. Course rates built on
   to `25T1` from School A. They are ordered by year and term number, never
   merged, since equality across partners is not documented.
 - **Learner type is not reported by School C**, so those 11 rows appear as
-  "Unspecified" rather than being assigned a category.
+  "Not reported". They remain included in totals and charts; the dashboard does
+  not assign them to another category.
 - **Student ids are only unique inside a school**; the same numeric id at two
   schools is two students (320 school-students across 532 enrollments).
 

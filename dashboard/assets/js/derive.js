@@ -130,7 +130,7 @@ window.DERIVE = (function () {
       rows.push({
         school: school || "Unspecified",
         student_id: sid || "__row" + i,
-        learner_type: learner || "Unspecified",
+        learner_type: learner || "Not reported",
         course: course || "Unspecified",
         term: term || "Unspecified",
         term_order: order === null ? -1 : order,

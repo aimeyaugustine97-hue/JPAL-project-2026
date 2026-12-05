@@ -12,7 +12,7 @@ is derived at load time.
 |---|---|---|---|
 | `school` | text | `School A` | partner / university. If your file has one school per sheet, add the column or name the file after the school. |
 | `student_id` | text | `A-0007` | stable identifier. Rows with the same id across courses form one student. Ids only need to be unique **inside a school** - the same numeric id at two partners is treated as two students. |
-| `learner_type` | text | `Flipped classroom` | audience the partner targets; may be empty, which is reported as "Unspecified" |
+| `learner_type` | text | `Flipped classroom` | audience the partner targets; may be empty, which is shown as "Not reported". These enrollments remain in totals and charts; the dashboard does not infer a category. |
 | `course` | text | `14.73x The Challenges of Global Poverty` | full course name, optionally including its code. The complete value is displayed throughout the dashboard. |
 | `term` | text | `2021-Q1` | any label carrying a year and a term number: `2021-Q1`, `24T1`, `25Q4`, or a season. Ordering is derived automatically. |
 | `final_grade` | number or empty | `72.5` | leave empty (or `NA`) when there is no final grade |
