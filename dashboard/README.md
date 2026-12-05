@@ -83,18 +83,18 @@ produces the data.
 
 - **Aggregate:** unique students, enrollments, pass rate, exam presence, average
   final and exam grade, and the change against the previous term.
-- **By school:** pass rate against the all-schools aggregate, grade distribution,
-  exam grade against final grade with the weight boundaries drawn in, credential
-  pathway, term movement with the enrollments behind each comparison.
+- **By school:** pass rate, missed proctored-exam count and share, pass rate among
+  exam takers, and change from the prior available term with enrollment counts.
 - **By course:** nine courses aggregated across schools - volume, pass rate
   against the aggregate on a reference line, exam presence, course x school
   heatmap, course x learner type, and a sortable table with the change between
   the last two terms that hold at least 30 enrollments.
 - **By learner type:** pass rate per audience and exam presence per school.
-- **Decision support:** a rule-based watchlist (below the pass mark, a school or
-  course more than 5 points under the aggregate, a pass-rate fall of 10 points
-  or more, one course carrying a quarter of enrollments), low-confidence labels
-  on rates built from fewer than 30 enrollments, and CSV export on every table.
+- **Decision support:** an operational watchlist for missed proctored exams,
+  high-failure school-course cohorts, and school pass-rate falls of 10 points or
+  more between available terms. Each alert includes its count and cohort size;
+  small cohorts are labelled rather than hidden. CSV export is available on every
+  table.
 
 ## Data notes for this dataset
 

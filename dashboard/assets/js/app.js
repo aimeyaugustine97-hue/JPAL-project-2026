@@ -319,77 +319,63 @@
 
   function buildFlags(rows) {
     var out = [];
-    var agg = D.metrics(rows);
-    var passMark = (CFG.passMark || 50) / 100;
-    var nMin = lowConfidence();
     var rank = { alert: 0, warn: 1, info: 2, ok: 3 };
+    var minCohort = 3;
+    var highFailureRate = 0.30;
+    var minFailureCount = 3;
+    var declinePoints = -0.10;
 
     function push(level, text) { out.push({ level: level, text: text }); }
-    function gap(a, b) { return (a === null || b === null) ? null : a - b; }
 
-    D.groupMetrics(rows, "school").forEach(function (g) {
-      var m = g.m;
-      if (m.passRate !== null && m.passRate < passMark) {
-        push("alert", g.key + " pass rate is " + DF.pct(m.passRate, 0) +
-          ", below the " + CFG.passMark + "% pass mark.");
-      }
-      var d = gap(m.passRate, agg.passRate);
-      if (d !== null && d <= -0.05) {
-        if (m.n >= nMin) {
-          push("warn", g.key + " is " + DF.signedPct(d) + " against the all-schools pass rate of " +
-            DF.pct(agg.passRate, 1) + ".");
-        } else {
-          push("info", g.key + " is " + DF.signedPct(d) + " against the all-schools pass rate, but on " +
-            DF.int(m.n) + " enrollments only - indicative.");
-        }
-      }
-      if (m.n && m.missing / m.n > 0.05) {
-        push("info", g.key + " has " + DF.pct(m.missing / m.n, 0) + " of enrollments without a final grade.");
-      }
-    });
+    function smallCohort(n) {
+      return n < lowConfidence() ? " Small cohort (n=" + DF.int(n) + ")." : "";
+    }
 
-    D.groupMetrics(rows, "course").forEach(function (g) {
-      var m = g.m;
-      if (m.n < nMin || m.passRate === null) return;
-      var d = gap(m.passRate, agg.passRate);
-      if (d !== null && d <= -0.05) {
-        push("alert", g.key + " is " + DF.signedPct(d) +
-          " against the all-schools pass rate on " + DF.int(m.n) + " enrollments.");
-      }
-      if (m.passRate < passMark) {
-        push("alert", g.key + " pass rate is " + DF.pct(m.passRate, 0) +
-          ", below the " + CFG.passMark + "% pass mark.");
-      }
-      if (m.takeup !== null && m.takeup < 0.9) {
-        push("warn", g.key + " has a proctored exam grade on " + DF.pct(m.takeup, 0) + " of enrollments.");
-      }
-    });
-
-    function falls(list, labelOf) {
-      list.forEach(function (d) {
-        if (d.delta === null || d.delta > -0.1) return;
-        push("alert", labelOf(d.key) + " pass rate fell " + DF.signedPct(d.delta) +
-          " between " + d.prevTerm + " and " + d.lastTerm + ".");
+    function groupsBy(fields) {
+      var groups = Object.create(null);
+      rows.forEach(function (r) {
+        var key = fields.map(function (field) { return r[field]; }).join("\u0001");
+        if (!groups[key]) groups[key] = { rows: [], values: fields.map(function (field) { return r[field]; }) };
+        groups[key].rows.push(r);
       });
-    }
-    falls(D.termDeltas(rows, "school", nMin), function (k) { return k; });
-    falls(D.termDeltas(rows, "course", nMin), function (k) { return k; });
-
-    var top = D.groupMetrics(rows, "course").sort(function (a, b) { return b.m.n - a.m.n; })[0];
-    if (top && agg.n && top.m.n / agg.n >= 0.25) {
-      push("info", top.key + " carries " + DF.pct(top.m.n / agg.n, 0) +
-        " of the enrollments in view (" + DF.int(top.m.n) + "), so its result moves the aggregate.");
+      return Object.keys(groups).map(function (key) { return groups[key]; });
     }
 
-    if (DATA.quality && DATA.quality.inconsistent > 0) {
-      push("info", DATA.quality.inconsistent + " rows imply an online score outside 0-100 under the " +
-        Math.round(CFG.examWeight * 100) + "/" + Math.round((1 - CFG.examWeight) * 100) +
-        " weighting; read the exam-vs-final funnel as indicative.");
-    }
+    /* Missing proctored exams are immediately actionable: they can mean a missed
+       sitting or a grade-upload issue. Keep the school, course and term together
+       so the partner has a specific cohort to investigate. */
+    groupsBy(["school", "course", "term"]).forEach(function (g) {
+      var m = D.metrics(g.rows);
+      var missed = m.n - m.tested;
+      if (m.n < minCohort || !missed) return;
+      push("alert", g.values[0] + " · " + g.values[2] + " · " + g.values[1] + ": " +
+        DF.int(missed) + " of " + DF.int(m.n) + " enrollments missed the proctored exam (" +
+        DF.pct(1 - m.takeup, 1) + ")." + smallCohort(m.n));
+    });
+
+    /* Pair the failure count with the rate so a large cohort and a small cohort
+       are both readable without treating either statistic as decisive alone. */
+    groupsBy(["school", "course"]).forEach(function (g) {
+      var m = D.metrics(g.rows);
+      var failed = m.n - m.passes;
+      var failRate = m.n ? failed / m.n : null;
+      if (m.n < minCohort || failed < minFailureCount || failRate === null || failRate < highFailureRate) return;
+      push("alert", g.values[0] + " · " + g.values[1] + ": " + DF.int(failed) +
+        " of " + DF.int(m.n) + " enrollments failed (" + DF.pct(failRate, 1) + ")." + smallCohort(m.n));
+    });
+
+    /* Use the latest two available terms, rather than excluding smaller partners.
+       Enrollment counts and the small-cohort note provide the needed context. */
+    D.termDeltas(rows, "school", 0).forEach(function (d) {
+      if (d.delta === null || d.delta > declinePoints) return;
+      push("warn", d.key + " pass rate fell " + DF.signedPct(d.delta) + " from " +
+        d.prevTerm + " (n=" + DF.int(d.prevN) + ") to " + d.lastTerm +
+        " (n=" + DF.int(d.lastN) + ")." + smallCohort(Math.min(d.prevN, d.lastN)));
+    });
 
     out.sort(function (a, b) { return rank[a.level] - rank[b.level]; });
-    if (!out.length) push("ok", "No threshold breaches in the current selection.");
-    return out.slice(0, 9);
+    if (!out.length) push("ok", "No missed exams, high-failure cohorts, or large recent declines in the current selection.");
+    return out.slice(0, 5);
   }
 
   function renderWatchlist(rows) {
@@ -838,9 +824,9 @@
       ["Grade bands", (CFG.bands || []).map(function (b) { return b.label; }).join(" / ") + "."],
       ["Implied online score", "Reconstructed as (final - " + exW + " x exam) / " + onlineW + ". A value outside 0-100 signals a row that does not follow the stated weighting; those rows are counted rather than corrected."],
       ["Special grading", "Any row whose grading scheme contains \"special\" - or whose course is listed in the configuration as special - is reported separately and excluded from the exam-against-final scatter, because the weight boundaries do not apply to it."],
-      ["Change vs previous term", "Pass rate in the latest term minus the previous one, in percentage points, comparing only terms that each hold at least " + lowConfidence() + " enrollments. Thin terms are excluded rather than reported as a trend."],
+      ["Change vs previous term", "Pass rate in the latest available term minus the previous one, in percentage points. Enrollment counts are shown so small cohorts can be interpreted in context."],
       ["Low confidence", "Schools and courses with fewer than " + lowConfidence() + " enrollments are labelled. Their rate is still reported, but it is indicative only."],
-      ["Watchlist", "Rule-based flags: pass rate below the pass mark, a school or course more than 5 points under the aggregate, exam present on under 90% of a course, a pass-rate fall of 10 points or more between terms, and one course carrying a quarter of all enrollments."],
+      ["Watchlist", "Rule-based operational flags: missed proctored exams in a school-course-term cohort, at least three failures and a failure rate of 30% or more in a school-course cohort, and school pass-rate falls of 10 points or more between available terms. Counts are shown in every alert."],
       ["Traceability", "Rows keep their school, course and term exactly as supplied. Quality counters are shown rather than silently repaired."]
     ];
 
