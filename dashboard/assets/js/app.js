@@ -43,6 +43,34 @@
 
   function theme() { return DF.palette(state.theme); }
 
+  /* Enrollment threshold below which a rate is reported as low confidence. */
+  function lowConfidence() {
+    var n = CFG.lowConfidenceN;
+    return (typeof n === "number" && n > 0) ? n : 30;
+  }
+
+  /* "14.73x The Challenges..." and "JPAL 102x Designing..." both carry a
+     course code. Charts and the filter use the code; tables keep the full name. */
+  function shortCourse(name) {
+    var s = String(name || "");
+    var m = s.match(/\b\d{2,3}(?:\.\d+)?x\b/i);
+    return m ? m[0] : s;
+  }
+
+  /* Term labels are free text ("24T1", "25Q4", "Spring 2024"), so order the
+     filter by the same sort key the charts use instead of alphabetically. */
+  function sortTermsByOrder(values) {
+    var order = Object.create(null);
+    DATA.rows.forEach(function (r) {
+      if (order[r.term] === undefined || r.term_order > order[r.term]) order[r.term] = r.term_order;
+    });
+    return values.slice().sort(function (a, b) {
+      var oa = order[a] === undefined ? -1 : order[a];
+      var ob = order[b] === undefined ? -1 : order[b];
+      return oa - ob || String(a).localeCompare(String(b));
+    });
+  }
+
   /* ---------------- micro helpers ---------------- */
 
   function animate(node, to, fmt) {
@@ -113,6 +141,7 @@
     ];
     dims.forEach(function (d) {
       var values = D.distinct(optionRows(d.key), d.field);
+      if (d.key === "term") values = sortTermsByOrder(values);
       if (values.length < 2) return;
       var wrap = DF.el("label", "field");
       wrap.appendChild(DF.el("span", null, d.label));
@@ -125,7 +154,8 @@
       values.forEach(function (v) {
         var o = document.createElement("option");
         o.value = v;
-        o.textContent = v;
+        /* Programme codes keep the filter short; the tabs carry full titles. */
+        o.textContent = d.key === "course" ? shortCourse(v) : v;
         sel.appendChild(o);
       });
       if (values.indexOf(state[d.key]) === -1) state[d.key] = "all";
@@ -172,7 +202,7 @@
     }
     var rows = filteredRows();
     if (id === "schools") renderSchoolsTab(rows);
-    else if (id === "courses") renderCoursesTab(rows);
+    else if (id === "programmes") renderProgrammesTab(rows);
     else if (id === "learners") renderLearnersTab(rows);
     else if (id === "methods") renderMethods();
     renderTabs();
@@ -220,8 +250,10 @@
 
     var m = D.metrics(rows);
     var terms = D.byTerm(rows);
-    var last = terms[terms.length - 1];
-    var prev = terms[terms.length - 2];
+    var nMin = lowConfidence();
+    var usable = terms.filter(function (t) { return t.m.n >= nMin; });
+    var last = usable[usable.length - 1];
+    var prev = usable[usable.length - 2];
     var delta = (last && prev && last.m.passRate !== null && prev.m.passRate !== null)
       ? last.m.passRate - prev.m.passRate : null;
     var passTrend = terms.map(function (t) {
@@ -235,7 +267,8 @@
         foot: DF.int(m.n) + " enrollments" },
       { id: "enr", label: "Enrollments", value: m.n, fmt: DF.int,
         foot: D.distinct(rows, "school").length + " schools \u00b7 " +
-              D.distinct(rows, "course").length + " courses" },
+              D.distinct(rows, "course").length + " " +
+              String(CFG.labels.course || "course").toLowerCase() + "s" },
       { id: "pass", label: "Pass rate",
         value: m.passRate === null ? null : m.passRate * 100,
         fmt: asPct, delta: delta, spark: passTrend, color: p.accent },
@@ -295,40 +328,76 @@
 
   function buildFlags(rows) {
     var out = [];
-    var groups = D.groupMetrics(rows, "school");
-    var medianTakeup = D.median(groups.map(function (g) { return g.m.takeup; }));
+    var agg = D.metrics(rows);
     var passMark = (CFG.passMark || 50) / 100;
+    var nMin = lowConfidence();
+    var rank = { alert: 0, warn: 1, info: 2, ok: 3 };
 
-    groups.forEach(function (g) {
+    function push(level, text) { out.push({ level: level, text: text }); }
+    function gap(a, b) { return (a === null || b === null) ? null : a - b; }
+
+    D.groupMetrics(rows, "school").forEach(function (g) {
       var m = g.m;
       if (m.passRate !== null && m.passRate < passMark) {
-        out.push({ level: "alert", text: g.key + " pass rate is " + DF.pct(m.passRate, 0) +
-          ", below the " + CFG.passMark + "% pass mark." });
+        push("alert", g.key + " pass rate is " + DF.pct(m.passRate, 0) +
+          ", below the " + CFG.passMark + "% pass mark.");
       }
-      if (m.takeup !== null && medianTakeup !== null && m.takeup < medianTakeup - 0.1) {
-        out.push({ level: "warn", text: g.key + " exam take-up is " + DF.pct(m.takeup, 0) +
-          " against a cross-school median of " + DF.pct(medianTakeup, 0) + "." });
+      var d = gap(m.passRate, agg.passRate);
+      if (d !== null && d <= -0.05) {
+        if (m.n >= nMin) {
+          push("warn", g.key + " is " + DF.signedPct(d) + " against the all-schools pass rate of " +
+            DF.pct(agg.passRate, 1) + ".");
+        } else {
+          push("info", g.key + " is " + DF.signedPct(d) + " against the all-schools pass rate, but on " +
+            DF.int(m.n) + " enrollments only - indicative.");
+        }
       }
       if (m.n && m.missing / m.n > 0.05) {
-        out.push({ level: "info", text: g.key + " has " + DF.pct(m.missing / m.n, 0) +
-          " of enrollments without a final grade." });
+        push("info", g.key + " has " + DF.pct(m.missing / m.n, 0) + " of enrollments without a final grade.");
       }
     });
 
-    D.termDeltas(rows, "school").forEach(function (d) {
-      if (d.delta !== null && d.delta <= -0.1) {
-        out.push({ level: "alert", text: d.key + " pass rate fell " + DF.signedPct(d.delta) +
-          " between " + d.prevTerm + " and " + d.lastTerm + "." });
+    D.groupMetrics(rows, "course").forEach(function (g) {
+      var m = g.m;
+      if (m.n < nMin || m.passRate === null) return;
+      var d = gap(m.passRate, agg.passRate);
+      if (d !== null && d <= -0.05) {
+        push("alert", shortCourse(g.key) + " is " + DF.signedPct(d) +
+          " against the all-schools pass rate on " + DF.int(m.n) + " enrollments.");
+      }
+      if (m.passRate < passMark) {
+        push("alert", shortCourse(g.key) + " pass rate is " + DF.pct(m.passRate, 0) +
+          ", below the " + CFG.passMark + "% pass mark.");
+      }
+      if (m.takeup !== null && m.takeup < 0.9) {
+        push("warn", shortCourse(g.key) + " has a proctored exam grade on " + DF.pct(m.takeup, 0) + " of enrollments.");
       }
     });
+
+    function falls(list, labelOf) {
+      list.forEach(function (d) {
+        if (d.delta === null || d.delta > -0.1) return;
+        push("alert", labelOf(d.key) + " pass rate fell " + DF.signedPct(d.delta) +
+          " between " + d.prevTerm + " and " + d.lastTerm + ".");
+      });
+    }
+    falls(D.termDeltas(rows, "school", nMin), function (k) { return k; });
+    falls(D.termDeltas(rows, "course", nMin), shortCourse);
+
+    var top = D.groupMetrics(rows, "course").sort(function (a, b) { return b.m.n - a.m.n; })[0];
+    if (top && agg.n && top.m.n / agg.n >= 0.25) {
+      push("info", shortCourse(top.key) + " carries " + DF.pct(top.m.n / agg.n, 0) +
+        " of the enrollments in view (" + DF.int(top.m.n) + "), so its result moves the aggregate.");
+    }
 
     if (DATA.quality && DATA.quality.inconsistent > 0) {
-      out.push({ level: "info", text: DATA.quality.inconsistent +
-        " rows imply an online score outside 0-100 and are worth reconciling with the source." });
+      push("info", DATA.quality.inconsistent + " rows imply an online score outside 0-100 under the " +
+        Math.round(CFG.examWeight * 100) + "/" + Math.round((1 - CFG.examWeight) * 100) +
+        " weighting; read the exam-vs-final funnel as indicative.");
     }
-    if (!out.length) {
-      out.push({ level: "ok", text: "No threshold breaches in the current selection." });
-    }
+
+    out.sort(function (a, b) { return rank[a.level] - rank[b.level]; });
+    if (!out.length) push("ok", "No threshold breaches in the current selection.");
     return out.slice(0, 9);
   }
 
@@ -355,21 +424,30 @@
       host.appendChild(DF.el("div", "empty", "No data for the current selection."));
       return;
     }
-    var passMark = (CFG.passMark || 50) / 100;
+    var aggregate = D.metrics(rows);
+    var nMin = lowConfidence();
     groups.forEach(function (g, i) {
       var card = DF.el("div", "school-card");
       var head = DF.el("div", "school-card-head");
       head.appendChild(DF.el("div", "school-card-name", g.key));
-      var level = g.m.passRate === null ? "info" : (g.m.passRate >= passMark ? "ok" : "alert");
+
+      /* Compare with the aggregate rather than the pass mark: the useful
+         question for the team is who sits above or below the group. */
+      var gap = (aggregate.passRate === null || g.m.passRate === null)
+        ? null : g.m.passRate - aggregate.passRate;
+      var level = gap === null ? "info" : (gap >= 0.02 ? "ok" : (gap <= -0.02 ? "alert" : "info"));
       head.appendChild(DF.el("span", "chip " + level,
-        level === "ok" ? "on track" : (level === "alert" ? "below mark" : "no data")));
+        gap === null ? "no data"
+          : (level === "ok" ? "ahead of average" : (level === "alert" ? "behind average" : "in line"))));
       card.appendChild(head);
 
       var metrics = DF.el("div", "school-metrics");
       [["Students", DF.int(g.m.students)],
        ["Enrollments", DF.int(g.m.n)],
        ["Pass rate", DF.pct(g.m.passRate, 1)],
-       ["Exam take-up", DF.pct(g.m.takeup, 1)]].forEach(function (pair) {
+       ["Vs all schools", DF.signedPct(gap)],
+       ["Exam present", DF.pct(g.m.takeup, 1)],
+       ["Sample", g.m.n >= nMin ? "OK" : "Low (" + DF.int(g.m.n) + ")"]].forEach(function (pair) {
         var cell = DF.el("div");
         cell.appendChild(DF.el("div", "mini-label", pair[0]));
         cell.appendChild(DF.el("div", "mini-value", pair[1]));
@@ -455,7 +533,8 @@
         } else {
           td.textContent = c.format ? c.format(value, row)
             : (value === null || value === undefined ? DF.DASH : value);
-          if (c.strong) td.className = "cell-strong";
+          if (c.strong) td.classList.add("cell-strong");
+          if (c.align === "left") td.classList.add("cell-left");
         }
         tr.appendChild(td);
       });
@@ -473,21 +552,28 @@
     { key: "students", label: "Students", format: DF.int },
     { key: "n", label: "Enrollments", format: DF.int },
     { key: "passRate", label: "Pass rate", bar: true, format: asRatio },
-    { key: "takeup", label: "Exam take-up", bar: true, format: asRatio },
+    { key: "passDelta", label: "Vs all schools", format: function (v) { return DF.signedPct(v); } },
+    { key: "takeup", label: "Exam present", bar: true, format: asRatio },
     { key: "avgFinal", label: "Avg final", format: asNum },
     { key: "avgExam", label: "Avg exam", format: asNum },
-    { key: "delta", label: "Change vs prev. term", format: function (v) { return DF.signedPct(v); } }
+    { key: "delta", label: "Change vs prev. term", format: function (v) { return DF.signedPct(v); } },
+    { key: "confidence", label: "Sample" }
   ];
 
-  var COURSE_COLUMNS = [
-    { key: "course", label: "Course" },
+  var PROGRAMME_COLUMNS = [
+    { key: "code", label: "Programme" },
+    { key: "name", label: "Title", align: "left" },
+    { key: "schools", label: "Schools", format: DF.int },
     { key: "students", label: "Students", format: DF.int },
     { key: "n", label: "Enrollments", format: DF.int },
     { key: "passRate", label: "Pass rate", bar: true, format: asRatio },
-    { key: "takeup", label: "Exam take-up", bar: true, format: asRatio },
+    { key: "passDelta", label: "Vs all schools", format: function (v) { return DF.signedPct(v); } },
+    { key: "termChange", label: "Latest term change", format: function (v) { return DF.signedPct(v); } },
+    { key: "takeup", label: "Exam present", format: function (v) { return DF.pct(v, 1); } },
     { key: "avgFinal", label: "Avg final", format: asNum },
     { key: "avgExam", label: "Avg exam", format: asNum },
-    { key: "grading", label: "Grading", format: function (v) { return v; } }
+    { key: "grading", label: "Grading" },
+    { key: "confidence", label: "Sample" }
   ];
 
   var LEARNER_COLUMNS = [
@@ -502,33 +588,49 @@
 
   function schoolRows(rows) {
     var deltas = {};
-    D.termDeltas(rows, "school").forEach(function (d) { deltas[d.key] = d.delta; });
+    D.termDeltas(rows, "school", lowConfidence()).forEach(function (d) { deltas[d.key] = d.delta; });
+    var aggregate = D.metrics(rows);
+    var nMin = lowConfidence();
     return D.groupMetrics(rows, "school").map(function (g) {
       return {
         school: g.key,
         students: g.m.students,
         n: g.m.n,
         passRate: g.m.passRate,
+        passDelta: (aggregate.passRate === null || g.m.passRate === null)
+          ? null : g.m.passRate - aggregate.passRate,
         takeup: g.m.takeup,
         avgFinal: g.m.avgFinal,
         avgExam: g.m.avgExam,
-        delta: deltas[g.key]
+        delta: deltas[g.key],
+        confidence: g.m.n >= nMin ? "OK" : "Low (n=" + g.m.n + ")"
       };
     });
   }
 
-  function courseRows(rows) {
+  function programmeRows(rows) {
+    var aggregate = D.metrics(rows);
+    var deltas = {};
+    D.termDeltas(rows, "course", lowConfidence()).forEach(function (d) { deltas[d.key] = d; });
+    var nMin = lowConfidence();
     return D.groupMetrics(rows, "course").map(function (g) {
+      var d = deltas[g.key] || {};
       var special = g.rows.some(function (r) { return r.special; });
       return {
-        course: g.key,
+        code: shortCourse(g.key),
+        name: g.key,
+        schools: D.distinct(g.rows, "school").length,
         students: g.m.students,
         n: g.m.n,
         passRate: g.m.passRate,
+        passDelta: (aggregate.passRate === null || g.m.passRate === null)
+          ? null : g.m.passRate - aggregate.passRate,
+        termChange: d.delta === undefined ? null : d.delta,
         takeup: g.m.takeup,
         avgFinal: g.m.avgFinal,
         avgExam: g.m.avgExam,
-        grading: special ? "special" : "standard"
+        grading: special ? "special" : "standard",
+        confidence: g.m.n >= nMin ? "OK" : "Low (n=" + g.m.n + ")"
       };
     });
   }
@@ -598,48 +700,103 @@
         DF.colorAt(state.theme, 3)
       ],
       steps: [
-        { name: "Passed 1+ course", value: pw.ge1 },
-        { name: "Passed 2+ courses", value: pw.ge2 },
-        { name: "Passed 3+ courses", value: pw.ge3 }
+        { name: "Passed 1+ programme", value: pw.ge1 },
+        { name: "Passed 2+ programmes", value: pw.ge2 },
+        { name: "Passed 3+ programmes", value: pw.ge3 }
       ]
     }) : null);
 
     var deltas = D.termDeltas(rows, "school").filter(function (d) { return d.delta !== null; });
     mount("chart-terms", deltas.length ? C.diverging({
       p: p,
-      labels: deltas.map(function (d) { return d.key; }),
+      labels: deltas.map(function (d) {
+        return d.key + " (" + DF.int(d.prevN) + " to " + DF.int(d.lastN) + ")";
+      }),
       values: deltas.map(function (d) { return +(d.delta * 100).toFixed(1); })
     }) : null);
   }
 
-  /* ---------------- tab: courses ---------------- */
+  /* ---------------- tab: programmes ---------------- */
 
-  function renderCoursesTab(rows) {
+  function renderProgrammesTab(rows) {
     var p = theme();
+    var aggregate = D.metrics(rows);
+    var list = programmeRows(rows);
+    var nMin = lowConfidence();
+
+    /* Ranked against the aggregate. Programmes under the threshold are left
+       out of the chart (their rate is still in the table, flagged). */
+    var comparable = list.filter(function (r) {
+      return r.n >= nMin && r.passRate !== null;
+    }).sort(function (a, b) { return b.passRate - a.passRate; });
+
+    mount("chart-programmes", comparable.length ? C.hbars({
+      p: p,
+      labels: comparable.map(function (r) { return r.code + " (n=" + DF.int(r.n) + ")"; }),
+      values: comparable.map(function (r) { return +(r.passRate * 100).toFixed(1); }),
+      colors: comparable.map(function (_, i) { return DF.colorAt(state.theme, i); }),
+      refValue: aggregate.passRate === null ? null : +(aggregate.passRate * 100).toFixed(1),
+      refLabel: "all schools " + DF.pct(aggregate.passRate, 1)
+    }) : null);
+
+    var byTakeup = list.filter(function (r) { return r.takeup !== null; })
+      .sort(function (a, b) { return b.n - a.n; });
+    mount("chart-programme-takeup", byTakeup.length ? C.hbars({
+      p: p,
+      labels: byTakeup.map(function (r) { return r.code + " (n=" + DF.int(r.n) + ")"; }),
+      values: byTakeup.map(function (r) { return +(r.takeup * 100).toFixed(1); }),
+      colors: byTakeup.map(function (_, i) { return DF.colorAt(state.theme, i); })
+    }) : null);
+
     var schools = D.distinct(rows, "school");
-    var courses = D.distinct(rows, "course");
-    var data = [];
-    courses.forEach(function (c, yi) {
-      var forCourse = rows.filter(function (r) { return r.course === c; });
+    var byVolume = list.slice().sort(function (a, b) { return b.n - a.n; });
+    var cells = [];
+    byVolume.forEach(function (prog, yi) {
       schools.forEach(function (s, xi) {
-        var m = D.metrics(forCourse.filter(function (r) { return r.school === s; }));
+        var m = D.metrics(rows.filter(function (r) {
+          return r.course === prog.name && r.school === s;
+        }));
         if (!m.n || m.passRate === null) return;
-        data.push([xi, yi, m.passRate * 100,
+        cells.push([xi, yi, +(m.passRate * 100).toFixed(1),
           m.avgFinal === null ? null : +m.avgFinal.toFixed(1), m.n]);
       });
     });
-
-    mount("chart-heatmap", data.length ? C.heatmap({
+    mount("chart-heatmap", cells.length ? C.heatmap({
       p: p,
       schools: schools,
-      courses: courses,
-      data: data,
+      courses: byVolume.map(function (r) { return r.name; }),
+      yLabels: byVolume.map(function (r) { return r.code + " (" + DF.int(r.n) + ")"; }),
+      data: cells,
       scale: state.theme === "dark"
         ? ["#16283a", "#1d3a52", "#27536f", "#356f92", "#4894b8"]
         : ["#eef6f9", "#cfe6ee", "#a9d0e0", "#7fb2ca", "#5a94b2"]
     }) : null);
 
-    buildTable("table-courses", "courses", COURSE_COLUMNS, courseRows(rows));
+    var learners = D.distinct(rows, "learner_type");
+    var biggest = byVolume.slice(0, 4);
+    var series = biggest.map(function (prog) {
+      return {
+        name: prog.code,
+        data: learners.map(function (l) {
+          var m = D.metrics(rows.filter(function (r) {
+            return r.course === prog.name && r.learner_type === l;
+          }));
+          return (m.n >= 3 && m.passRate !== null) ? +(m.passRate * 100).toFixed(1) : null;
+        })
+      };
+    });
+    mount("chart-programme-learner",
+      series.some(function (s) { return s.data.some(function (v) { return v !== null; }); })
+        ? C.grouped({
+            p: p,
+            categories: learners,
+            series: series,
+            colors: biggest.map(function (_, i) { return DF.colorAt(state.theme, i); })
+          })
+        : null);
+
+    if (!state.sort.programmes) state.sort.programmes = { key: "passRate", dir: "desc" };
+    buildTable("table-programmes", "programmes", PROGRAMME_COLUMNS, list);
   }
   /* ---------------- tab: learners ---------------- */
 
@@ -687,18 +844,21 @@
     var exW = CFG.examWeight;
     var onlineW = Math.round((1 - CFG.examWeight) * 1000) / 1000;
     var defs = [
-      ["Students", "Distinct student identifiers in the selection. A student enrolled in three courses counts once."],
-      ["Enrollments", "One row per student, course and term - the unit that drives every rate below."],
+      ["Students", "Distinct student identifiers in the selection, counted within each school: the same id at two schools is two students."],
+      ["Enrollments", "One row per student, programme and term - the unit that drives every rate below."],
+      ["Programme", "One course code, aggregated across every school that runs it. Use the Programme filter to work on a single programme."],
       ["Pass rate", "Enrollments with a final grade of at least " + CFG.passMark + ", divided by all enrollments. An enrollment without a final grade counts as not passed."],
-      ["Exam take-up", "Share of enrollments with a proctored exam grade. This is the operational lever behind pass rates: the exam carries " + (exW * 100) + "% of the final grade."],
+      ["Vs all schools", "Percentage-point difference between a school's or programme's pass rate and the aggregate across everything currently in view. Positive means above the group."],
+      ["Exam present", "Share of enrollments carrying a proctored exam grade. With a " + (exW * 100) + "% exam weight this is the operational lever behind pass rates, and low take-up is worth checking before reading a pass rate."],
       ["Pass rate of those tested", "Passes divided by enrollments that have a proctored exam grade - the academic signal, isolated from take-up."],
       ["Average final and exam grade", "Arithmetic mean over enrollments where the value is present. Missing values are excluded from the mean, never treated as zero."],
       ["Grade bands", (CFG.bands || []).map(function (b) { return b.label; }).join(" / ") + "."],
-      ["Implied online score", "Reconstructed as (final - " + exW + " x exam) / " + onlineW + ". A value outside 0-100 signals a row that does not follow the stated weighting."],
-      ["Special grading", "Courses listed in the configuration as special (" + (CFG.specialCourses || []).join(", ") + ") are reported separately and excluded from the exam-against-final scatter."],
-      ["Change vs previous term", "Pass rate in the latest term minus the term before, in percentage points, per school."],
-      ["Watchlist", "Rule-based flags: pass rate below the pass mark, exam take-up more than 10 points under the cross-school median, more than 5% of rows missing a final grade, or a pass-rate fall of 10 points or more."],
-      ["Traceability", "Rows keep their school, course and term exactly as supplied. Quality counters are shown rather than silently repaired."]
+      ["Implied online score", "Reconstructed as (final - " + exW + " x exam) / " + onlineW + ". A value outside 0-100 signals a row that does not follow the stated weighting; those rows are counted rather than corrected."],
+      ["Special grading", "Any row whose grading scheme contains \"special\" - or whose course is listed in the configuration as special - is reported separately and excluded from the exam-against-final scatter, because the weight boundaries do not apply to it."],
+      ["Change vs previous term", "Pass rate in the latest term minus the previous one, in percentage points, comparing only terms that each hold at least " + lowConfidence() + " enrollments. Thin terms are excluded rather than reported as a trend."],
+      ["Low confidence", "Schools and programmes with fewer than " + lowConfidence() + " enrollments are labelled. Their rate is still reported, but it is indicative only."],
+      ["Watchlist", "Rule-based flags: pass rate below the pass mark, a school or programme more than 5 points under the aggregate, exam present on under 90% of a programme, a pass-rate fall of 10 points or more between terms, and one programme carrying a quarter of all enrollments."],
+      ["Traceability", "Rows keep their school, programme and term exactly as supplied. Quality counters are shown rather than silently repaired."]
     ];
 
     var hostDefs = document.getElementById("defs");
@@ -710,14 +870,17 @@
 
     var rowsQ = [
       ["Rows received", DF.int(q.received)],
-      ["Rows dropped (no school or course)", DF.int(q.dropped)],
+      ["Rows dropped (no school or programme)", DF.int(q.dropped)],
       ["Duplicates removed", DF.int(q.duplicates)],
       ["Rows analysed", DF.int(q.rows)],
       ["Enrollments without a final grade", DF.int(q.missingFinal)],
       ["Enrollments without a proctored exam grade", DF.int(q.missingExam)],
       ["Grades outside 0-100", DF.int(q.outOfRange)],
       ["Implied online score outside 0-100", DF.int(q.inconsistent)],
-      ["Rows under a special grading scheme", DF.int(q.special)]
+      ["Rows under a special grading scheme", DF.int(q.special)],
+      ["Grade scale", q.scale === 100
+        ? "0-1 in the file, rescaled to 0-100 (" + DF.int(q.rescaled) + " rows)"
+        : "0-100 as supplied"]
     ];
     var hostQ = document.getElementById("table-quality");
     hostQ.innerHTML = "";
@@ -737,8 +900,9 @@
     var ol = document.createElement("ol");
     [
       "Put the incoming file in <code>data/raw/</code> untouched, then clean it into a tidy table with one row per student, course and term.",
-      "Save the cleaned table as <code>data/data.js</code> using the shape <code>window.DASHBOARD_DATA = { meta: {...}, rows: [...] }</code> - or simply drag the CSV onto this page, which maps the columns automatically.",
-      "Only <code>config/dashboard.config.js</code> describes the programme: labels, dimensions, pass mark, exam weight, grade bands and special courses.",
+      "Run <code>node dashboard/tools/build-data.mjs</code> to regenerate <code>data/data.js</code> from the cleaned CSV. Plain JavaScript, no dependencies and no build step: it only writes the data file the page loads.",
+      "For a new term only, re-run that script - or drop the CSV onto this page. Headers are matched automatically and 0-1 grades are rescaled to 0-100 on load.",
+      "Only <code>config/dashboard.config.js</code> describes the programme: labels, dimensions, pass mark, exam weight, grade bands, special courses and the low-confidence threshold.",
       "For another programme, copy the <code>dashboard/</code> folder, swap the config and the data. No component or chart code changes."
     ].forEach(function (step) {
       var li = document.createElement("li");
@@ -787,24 +951,32 @@
       { label: "students", key: "students" },
       { label: "enrollments", key: "n" },
       { label: "pass_rate", key: "passRate", format: fixed(4) },
-      { label: "exam_takeup", key: "takeup", format: fixed(4) },
+      { label: "pass_rate_vs_all_pts", key: "passDelta", format: function (v) { return v === null || v === undefined || isNaN(v) ? "" : (v * 100).toFixed(2); } },
+      { label: "exam_present", key: "takeup", format: fixed(4) },
       { label: "avg_final", key: "avgFinal", format: fixed(2) },
       { label: "avg_exam", key: "avgExam", format: fixed(2) },
-      { label: "pass_rate_change_pts", key: "delta", format: function (v) { return v === null || isNaN(v) ? "" : (v * 100).toFixed(2); } }
+      { label: "pass_rate_change_pts", key: "delta", format: function (v) { return v === null || isNaN(v) ? "" : (v * 100).toFixed(2); } },
+      { label: "sample", key: "confidence" }
     ], schoolRows(filteredRows()));
   }
 
-  function exportCourseCSV() {
-    exportTable("courses-" + DF.today() + ".csv", [
-      { label: "course", key: "course" },
-      { label: "grading", key: "grading" },
+  function exportProgrammeCSV() {
+    var pts = function (v) { return v === null || v === undefined || isNaN(v) ? "" : (v * 100).toFixed(2); };
+    exportTable("programmes-" + DF.today() + ".csv", [
+      { label: "code", key: "code" },
+      { label: "programme", key: "name" },
+      { label: "schools", key: "schools" },
       { label: "students", key: "students" },
       { label: "enrollments", key: "n" },
       { label: "pass_rate", key: "passRate", format: fixed(4) },
-      { label: "exam_takeup", key: "takeup", format: fixed(4) },
+      { label: "pass_rate_vs_all_pts", key: "passDelta", format: pts },
+      { label: "latest_term_change_pts", key: "termChange", format: pts },
+      { label: "exam_present", key: "takeup", format: fixed(4) },
       { label: "avg_final", key: "avgFinal", format: fixed(2) },
-      { label: "avg_exam", key: "avgExam", format: fixed(2) }
-    ], courseRows(filteredRows()));
+      { label: "avg_exam", key: "avgExam", format: fixed(2) },
+      { label: "grading", key: "grading" },
+      { label: "sample", key: "confidence" }
+    ], programmeRows(filteredRows()));
   }
 
   function exportLearnerCSV() {
@@ -947,7 +1119,7 @@
     renderSchoolCards(rows);
     buildTable("table-schools", "schools", SCHOOL_COLUMNS, schoolRows(rows));
     renderSchoolsTab(rows);
-    renderCoursesTab(rows);
+    renderProgrammesTab(rows);
     renderLearnersTab(rows);
     renderMethods();
     resizeAll();
@@ -987,7 +1159,7 @@
       if (b) b.addEventListener("click", fn);
     };
     bind("btn-export-schools", exportSchoolCSV);
-    bind("btn-export-courses", exportCourseCSV);
+    bind("btn-export-programmes", exportProgrammeCSV);
     bind("btn-export-learners", exportLearnerCSV);
     bind("btn-export-filtered", exportRowsCSV);
 
@@ -1050,6 +1222,7 @@
     render();
 
     var wanted = String(window.location.hash || "").replace("#", "");
+    if (wanted === "courses") wanted = "programmes"; /* links saved before the rename */
     var valid = (CFG.tabs || []).some(function (t) { return t.id === wanted; });
     setTab(valid ? wanted : "overview");
   }

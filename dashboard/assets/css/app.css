@@ -169,6 +169,17 @@ h1, h2, h3, p { margin: 0; }
   border-bottom-color: var(--accent);
 }
 
+/* ---------- read band ---------- */
+.read-band {
+  margin: 0 0 var(--gap);
+  max-width: 104ch;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.read-band b { color: var(--ink-2); font-weight: 620; }
+
 /* ---------- grid + cards ---------- */
 .grid {
   display: grid;
@@ -315,6 +326,7 @@ table.grid-table {
 .grid-table tbody tr:hover td { background: var(--surface-2); }
 .grid-table tbody tr:last-child td { border-bottom: 0; }
 .grid-table .cell-strong { color: var(--ink); font-weight: 600; }
+.grid-table td.cell-left { text-align: left; white-space: normal; }
 
 .cell-bar {
   display: flex;

@@ -5,7 +5,7 @@
  */
 window.DASHBOARD_CONFIG = {
   title: "Partnerships dashboard",
-  subtitle: "Student performance across partner universities",
+  subtitle: "Student performance across partner universities and programmes",
   org: "ADEPT",
   footer: "Built from the ADEPT partner dataset. Figures are derived from the loaded data.",
 
@@ -29,13 +29,19 @@ window.DASHBOARD_CONFIG = {
   },
   labels: {
     school: "School",
-    course: "Course",
+    course: "Programme",
     term: "Term",
     learner: "Learner type"
   },
 
-  // A course listed here is reported separately as "special grading"
-  specialCourses: ["102x"],
+  // Courses listed here are always reported as "special grading". Matching is
+  // exact, so when a course is only special at one partner, flag it on the row
+  // instead: any grading_scheme containing "special" sets the flag.
+  specialCourses: [],
+
+  // A rate built on fewer enrollments than this is labelled low confidence,
+  // so a school or programme with a handful of rows is not read as a trend.
+  lowConfidenceN: 30,
 
   // Grade bands used by the distribution chart (upper bound exclusive)
   bands: [
@@ -48,7 +54,7 @@ window.DASHBOARD_CONFIG = {
   tabs: [
     { id: "overview", label: "Overview" },
     { id: "schools", label: "Schools" },
-    { id: "courses", label: "Courses" },
+    { id: "programmes", label: "Programmes" },
     { id: "learners", label: "Learners" },
     { id: "methods", label: "Data & methods" }
   ],

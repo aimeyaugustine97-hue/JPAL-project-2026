@@ -91,6 +91,12 @@ window.CHARTS = (function () {
       itemGap: 14, textStyle: { color: p.muted, fontSize: 11.5, fontFamily: FONT }
     };
     opt.xAxis = axisX(p, o.categories);
+    if (o.categories.length > 8) {
+      /* Long histories (the partner data spans 13 terms) need slanted labels. */
+      opt.xAxis.axisLabel.interval = 0;
+      opt.xAxis.axisLabel.rotate = 38;
+      opt.xAxis.axisLabel.fontSize = 10;
+    }
     opt.yAxis = [
       axisY(p, {}),
       axisY(p, { min: 0, max: 100, formatter: "{value}%" })
@@ -220,7 +226,7 @@ window.CHARTS = (function () {
       axisLabel: { color: p.ink2, fontSize: 11 }
     };
     opt.yAxis = {
-      type: "category", data: o.courses,
+      type: "category", data: o.yLabels || o.courses,
       axisLine: { lineStyle: { color: p.line } },
       axisTick: { show: false },
       axisLabel: { color: p.ink2, fontSize: 11 }
@@ -260,6 +266,10 @@ window.CHARTS = (function () {
     };
     opt.xAxis = axisX(p, o.categories);
     opt.xAxis.axisLabel.interval = 0;
+    if (o.categories.length > 5) {
+      opt.xAxis.axisLabel.rotate = 28;
+      opt.xAxis.axisLabel.fontSize = 10;
+    }
     opt.yAxis = axisY(p, { max: 100, formatter: "{value}%" });
     opt.series = o.series.map(function (s, i) {
       return {
@@ -289,7 +299,7 @@ window.CHARTS = (function () {
       axisTick: { show: false },
       axisLabel: { color: p.ink2, fontSize: 11 }
     };
-    opt.series = [{
+    var bar = {
       type: "bar",
       barMaxWidth: 20,
       data: o.values,
@@ -301,7 +311,21 @@ window.CHARTS = (function () {
         show: true, position: "right", color: p.ink2, fontSize: 11,
         formatter: function (d) { return Number(d.value).toFixed(0) + "%"; }
       }
-    }];
+    };
+    /* Optional reference line, used to compare programmes with the aggregate. */
+    if (o.refValue !== undefined && o.refValue !== null) {
+      bar.markLine = {
+        silent: true,
+        symbol: "none",
+        lineStyle: { color: p.danger, type: "dashed", width: 1, opacity: 0.75 },
+        label: {
+          formatter: o.refLabel || "",
+          color: p.muted, fontSize: 10, position: "insideEndTop"
+        },
+        data: [{ xAxis: o.refValue }]
+      };
+    }
+    opt.series = [bar];
     return opt;
   }
 
